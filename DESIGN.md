@@ -107,7 +107,7 @@ Batasnya 4,5:1 untuk teks dan 3:1 untuk garis tepi. [kontras.test.ts](src/design
 
 ## 4. Huruf
 
-Semua huruf dihosting sendiri lewat Fontsource. Halaman depan memakai tiga keluarga dari Bagian 1.1, dan ketiganya diminta sejak awal di `index.html` supaya teks tidak berganti bentuk saat halaman dibuka. Archivo di bawah ini adalah huruf token dasar, dipakai di `gaya.html`.
+Semua huruf dihosting sendiri lewat Fontsource. Halaman depan memakai tiga keluarga dari Bagian 1.1, dan ketiganya diminta sejak awal di `index.html` supaya teks tidak berganti bentuk saat halaman dibuka. Archivo di bawah ini adalah huruf token dasar, sekarang hanya dipakai di halaman percobaan gestur.
 
 | Peran | Font | Pengaturan |
 | --- | --- | --- |
