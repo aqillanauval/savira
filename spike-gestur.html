@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/brand/ikon-32.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Percobaan gestur SAVIRA</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Jajarkan kromosom ke ekuator</h1>
+          <p id="status" role="status">Coba dulu dengan mouse, atau nyalakan kamera untuk memakai tangan.</p>
+        </div>
+        <div class="aksi">
+          <button id="kamera" type="button">Nyalakan kamera</button>
+          <button id="ulang" type="button" class="kedua">Mulai ulang</button>
+          <button id="salin" type="button" class="kedua">Salin hasil</button>
+        </div>
+      </header>
+      <div id="panggung">
+        <div id="ekuator"></div>
+        <div id="kursor" hidden></div>
+        <figure id="panel" hidden>
+          <canvas id="kerangka" width="240" height="180"></canvas>
+          <video id="video" playsinline muted></video>
+          <figcaption>Video tidak keluar dari perangkatmu</figcaption>
+        </figure>
+      </div>
+      <dl id="angka"></dl>
+    </main>
+    <script type="module" src="/src/spike-gestur/main.ts"></script>
+  </body>
+</html>

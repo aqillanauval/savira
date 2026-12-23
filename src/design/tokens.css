@@ -1,0 +1,135 @@
+/* Sumber angka: sampling piksel maskot dan referensi, lihat DESIGN.md.
+   Pasangan teks dan latar diuji otomatis di kontras.test.ts. */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/bodoni-moda/opsz.css';
+
+:root {
+  --navy: #082662;
+  --ink: #04143a;
+  --blue: #1967d6;
+  --sky: #6cc4f8;
+  --cyan: #99f2ff;
+  --kuning: #fec633;
+  --white: #ffffff;
+
+  --biologi: #8fddbf;
+  --kimia: #f6cc62;
+  --fisika: #7377fc;
+  --benar: #3ccb8f;
+  --keliru: #ffb3a8;
+  --coral: #f66554;
+
+  --malam: #071230;
+  --malam-kartu: #0f1d45;
+  --malam-teks: #e6eeff;
+  --malam-redup: #9fb3dc;
+
+  --bg: #e8f4fe;
+  --surface: #ffffff;
+  --text: #04143a;
+  --text-redup: #46608f;
+  --outline: #082662;
+  --bayang: #082662;
+  --aksen: #1967d6;
+  --di-aksen: #ffffff;
+
+  --brutal-intensity: 1;
+  --border: calc(1px + 1.5px * var(--brutal-intensity)) solid var(--outline);
+  --geser: calc(5px * var(--brutal-intensity));
+  --bayang-keras: var(--geser) var(--geser) 0 var(--bayang);
+
+  --font-ui: 'Archivo Variable', system-ui, sans-serif;
+  --font-sinema: 'Bodoni Moda Variable', 'Times New Roman', serif;
+
+  --t-1: 1rem;
+  --t-2: 1.25rem;
+  --t-3: clamp(1.4rem, 1.25rem + 0.6vw, 1.75rem);
+  --t-4: clamp(2.1rem, 1.6rem + 2.2vw, 3.4rem);
+  --t-5: clamp(2.9rem, 1.7rem + 5vw, 6rem);
+
+  --r-kecil: 8px;
+  --r-kartu: 16px;
+  --r-pil: 999px;
+
+  --d-mikro: 120ms;
+  --d-kecil: 200ms;
+  --d-sedang: 320ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme='dark'] {
+  --biologi: #8ccbb3;
+  --kimia: #e5c477;
+  --fisika: #8d90f2;
+  --benar: #54c295;
+  --keliru: #eba79d;
+
+  --bg: #071230;
+  --surface: #0f1d45;
+  --text: #e6eeff;
+  --text-redup: #9fb3dc;
+  --outline: #7c98d8;
+  --bayang: #1d4594;
+  --aksen: #5cb3f6;
+  --di-aksen: #04143a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--t-1) / 1.6 var(--font-ui);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--aksen);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
