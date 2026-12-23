@@ -36,7 +36,7 @@ const fibre = (points: THREE.Vector3[], r: number) =>
   new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 28, r, 5)
 
 const membrane = {
-  uniforms: { uTime: { value: 0 }, uHangat: { value: 0 } },
+  uniforms: { uTime: { value: 0 } },
   vertexShader: `
     uniform float uTime; varying vec3 vN; varying vec3 vV;
     void main() {
@@ -46,18 +46,18 @@ const membrane = {
       gl_Position = projectionMatrix * mv;
     }`,
   fragmentShader: `
-    uniform float uHangat; varying vec3 vN; varying vec3 vV;
+    varying vec3 vN; varying vec3 vV;
     void main() {
       float rim = pow(1. - abs(dot(normalize(vN), normalize(vV))), 2.4);
-      float warm = smoothstep(.1 - uHangat * .5, .9, vN.x * .75 + vN.y * .55);
-      vec3 col = mix(vec3(.16, .55, 1.), vec3(1., .82 - uHangat * .12, .62 - uHangat * .18), warm * .85);
-      rim *= 1. + uHangat * (warm - .35);
+      float warm = smoothstep(-.4, .9, vN.x * .75 + vN.y * .55);
+      vec3 col = mix(vec3(.16, .55, 1.), vec3(1., .7, .44), warm * .85);
+      rim *= .65 + warm;
       gl_FragColor = vec4(col * (.35 + rim * 1.25), .05 + rim * .8);
       #include <colorspace_fragment>
     }`,
 }
 
-export function Sel({ still, hangat }: { still: boolean; hangat: boolean }) {
+export function Sel({ still }: { still: boolean }) {
   const shell = useRef<THREE.ShaderMaterial>(null!)
   const parts = useMemo(() => {
     const kinetochore = (c: (typeof CHROMOSOMES)[number], side: number) => new THREE.Vector3(side * 0.15, c.y, c.z)
@@ -112,7 +112,6 @@ export function Sel({ still, hangat }: { still: boolean; hangat: boolean }) {
   )
 
   useFrame(({ clock }) => {
-    shell.current.uniforms.uHangat.value = hangat ? 1 : 0
     if (!still) shell.current.uniforms.uTime.value = clock.elapsedTime * 0.7
   })
 

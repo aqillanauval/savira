@@ -15,7 +15,8 @@ npm run dev
 
 | Alamat | Isi |
 | --- | --- |
-| `http://localhost:5173/` | Contoh gaya tampilan |
+| `http://localhost:5173/` | Halaman depan |
+| `http://localhost:5173/gaya.html` | Warna, huruf, loader, dan lencana |
 | `http://localhost:5173/spike-gestur.html` | Percobaan cubit dan geser |
 
 ## Memeriksa

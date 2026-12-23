@@ -4,7 +4,7 @@ import type { Subjek } from '../materi/peta.ts'
 // Ilustrasi spesimen bergaya maskot: garis navy tebal, isi datar, satu kilap.
 const line = { stroke: '#04143a', strokeWidth: 5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
-const Kromosom = ({ x, fill, r }: { x: number; fill: string; r: number }) => (
+export const Kromosom = ({ x, fill, r }: { x: number; fill: string; r: number }) => (
   <g transform={`translate(${x} 100) rotate(${r})`}>
     {[-1, 1].map((s) => (
       <g key={s} transform={`scale(${s} 1)`}>
@@ -78,7 +78,7 @@ const TITIK = [
   [100, 176], [72, 158], [54, 134], [46, 112], [58, 98], [78, 104], [70, 72], [66, 52], [63, 34], [98, 98],
   [97, 62], [96, 40], [96, 20], [117, 102], [122, 70], [125, 50], [127, 33], [134, 112], [145, 88], [151, 72], [156, 58],
 ]
-const RUAS = [
+export const RUAS = [
   [0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [5, 9, 13, 17, 0], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20],
 ]
 export const KerangkaTangan = () => (

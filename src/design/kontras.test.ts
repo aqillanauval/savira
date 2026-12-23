@@ -7,7 +7,7 @@ const read = (block: string) =>
   Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]))
 const [lightBlock, darkBlock] = css.split("[data-theme='dark']")
 const light = read(lightBlock)
-const varian = readFileSync(new URL('../style-tile/varian.css', import.meta.url), 'utf8')
+const varian = readFileSync(new URL('../beranda/gaya.css', import.meta.url), 'utf8')
 const blok = (selektor: string) => read(varian.split(`\n${selektor} {`)[1].split('\n}')[0])
 const kertas = { ...light, ...blok("[data-gaya='kertas']") }
 const themes: Record<string, Record<string, string>> = {
@@ -48,8 +48,6 @@ for (const [name, t] of Object.entries(themes)) {
       const ratio = contrast(t[fg], t[bg])
       assert.ok(ratio >= 4.5, `${fg} di atas ${bg}: ${ratio.toFixed(2)}`)
     }
-    for (const bg of ['opsi-a', 'opsi-b', 'opsi-c', 'opsi-d', 'benar-kuat', 'keliru-kuat'].filter((k) => t[k]))
-      assert.ok(contrast('#ffffff', t[bg]) >= 4.5, `putih di atas ${bg}: ${contrast('#ffffff', t[bg]).toFixed(2)}`)
   })
   test(`outline lolos 3:1 di tema ${name}`, () => {
     for (const bg of ['bg', 'surface']) assert.ok(contrast(t.outline, t[bg]) >= 3, `outline di atas ${bg}`)

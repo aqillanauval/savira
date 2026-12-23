@@ -1,7 +1,6 @@
 /* Sumber angka: sampling piksel maskot dan referensi, lihat DESIGN.md.
    Pasangan teks dan latar diuji otomatis di kontras.test.ts. */
 @import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource-variable/bodoni-moda/opsz.css';
 
 :root {
   --navy: #082662;
@@ -40,7 +39,6 @@
 
   --font-ui: 'Archivo Variable', system-ui, sans-serif;
   --font-judul: 'Archivo Variable', system-ui, sans-serif;
-  --font-sinema: 'Bodoni Moda Variable', 'Times New Roman', serif;
 
   --t-1: 1rem;
   --t-2: 1.25rem;
@@ -130,6 +128,7 @@ input {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

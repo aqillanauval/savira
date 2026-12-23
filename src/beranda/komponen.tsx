@@ -17,6 +17,7 @@ import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, us
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type PointerEvent, type ReactNode } from 'react'
 import type { Subjek } from '../materi/peta.ts'
 import { KerangkaTangan, Spesimen } from './gambar.tsx'
+import { Lapis } from './gerak.tsx'
 
 const pegas = { type: 'spring', stiffness: 300, damping: 24 } as const
 const pointerHalus = () => window.matchMedia('(pointer: fine)').matches
@@ -54,11 +55,11 @@ export function Magnetik({ children }: { children: ReactNode }) {
 
 /** Lampu konsep, bentuknya bola antena Vira. */
 export const Lampu = ({ nyala, total = 5 }: { nyala: number; total?: number }) => (
-  <span className="lampu" role="img" aria-label={`${nyala} dari ${total} konsep menyala`}>
+  <motion.span className="lampu" role="img" aria-label={`${nyala} dari ${total} konsep menyala`} initial="padam" whileInView="nyala" viewport={{ once: true, amount: 1 }} transition={{ delayChildren: 0.3, staggerChildren: 0.22 }}>
     {Array.from({ length: total }, (_, i) => (
-      <i key={i} className={i < nyala ? 'nyala' : ''} />
+      <i key={i}>{i < nyala && <motion.b variants={{ padam: { opacity: 0, scale: 0.4 }, nyala: { opacity: 1, scale: 1 } }} transition={pegas} />}</i>
     ))}
-  </span>
+  </motion.span>
 )
 
 type PintuProps = { subjek: Subjek; nama: string; isi: string; modul: string; nyala: number; onLihat: () => void }
@@ -92,7 +93,9 @@ export function PintuLab({ subjek, nama, isi, modul, nyala, onLihat }: PintuProp
     >
       <motion.div className="sorot" style={{ background: sorot }} />
       <div className="jendela">
-        <Spesimen subjek={subjek} />
+        <Lapis jarak={34}>
+          <Spesimen subjek={subjek} />
+        </Lapis>
       </div>
       <h3>{nama}</h3>
       <p>{isi}</p>
@@ -101,9 +104,9 @@ export function PintuLab({ subjek, nama, isi, modul, nyala, onLihat }: PintuProp
           Mulai dari {modul}
           <Lampu nyala={nyala} />
         </span>
-        <Tombol jenis="kedua" onClick={onLihat}>
+        <a className="tombol kedua" href="#materi" onClick={onLihat}>
           Lihat topik
-        </Tombol>
+        </a>
       </div>
     </motion.article>
   )
@@ -239,8 +242,10 @@ function Angka({ nilai }: { nilai: number }) {
   return <span ref={ref}>{nilai}</span>
 }
 
+const muncul = { variants: { tunggu: { opacity: 0, y: 18, scale: 0.96 }, tampil: { opacity: 1, y: 0, scale: 1 } }, transition: pegas }
+
 export const PanelVira = () => (
-  <section className="vira" aria-label="Contoh panel Vira">
+  <motion.section className="vira" aria-label="Contoh panel Vira" initial="tunggu" whileInView="tampil" viewport={{ once: true, amount: 0.45 }} transition={{ staggerChildren: 0.6 }}>
     <header>
       <img src="/brand/vira-laptop.webp" alt="" width="72" height="72" />
       <div>
@@ -248,21 +253,23 @@ export const PanelVira = () => (
         <p>Sedang membahas kiasma</p>
       </div>
     </header>
-    <p className="gelembung siswa">Kenapa anak kandung bisa beda-beda, padahal orang tuanya sama?</p>
-    <div className="gelembung">
+    <motion.p className="gelembung siswa" {...muncul}>
+      Kenapa anak kandung bisa beda-beda, padahal orang tuanya sama?
+    </motion.p>
+    <motion.div className="gelembung" {...muncul}>
       <p>
         Pertanyaan bagus. Salah satu sebabnya terjadi saat profase I: kromosom homolog dari ayah dan ibu saling bertukar
         potongan. Tempat bertukarnya disebut kiasma.
       </p>
       <p>Menurutmu, apa yang terjadi kalau pertukaran itu tidak ada?</p>
-    </div>
-    <div className="chip-baris">
+    </motion.div>
+    <motion.div className="chip-baris" {...muncul}>
       {['Jelaskan lebih sederhana', 'Beri contoh', 'Uji aku'].map((t) => (
         <button key={t} type="button" className="chip">
           {t}
         </button>
       ))}
-    </div>
+    </motion.div>
     <form className="tulis" onSubmit={(e) => e.preventDefault()}>
       <label htmlFor="tanya-vira" className="sr">
         Pertanyaan untuk Vira
@@ -273,7 +280,7 @@ export const PanelVira = () => (
       </button>
     </form>
     <small>Vira bisa keliru. Periksa dengan buku atau gurumu.</small>
-  </section>
+  </motion.section>
 )
 
 const PEMAIN = [
@@ -294,7 +301,7 @@ export function Peringkat() {
       </header>
       <ol>
         {urut.map((p, i) => (
-          <motion.li key={p.nama} layout transition={pegas} className={p.saya ? 'saya' : ''}>
+          <motion.li key={p.nama} layout initial={{ opacity: 0, x: 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ ...pegas, opacity: { delay: i * 0.08 }, x: { ...pegas, delay: i * 0.08 } }} className={p.saya ? 'saya' : ''}>
             <b className="nomor">{i + 1}</b>
             <span>
               {p.nama}

@@ -1,8 +1,8 @@
 # DESIGN.md
 
-Panduan tampilan SAVIRA. Nilai yang berlaku ada di [tokens.css](src/design/tokens.css); dokumen ini menjelaskan asal dan alasannya. Contoh hidupnya: `npm run dev`, lalu buka `http://localhost:5173`.
+Panduan tampilan SAVIRA. Nilai yang berlaku ada di [tokens.css](src/design/tokens.css); dokumen ini menjelaskan asal dan alasannya. Contoh hidupnya: `npm run dev`, lalu buka `http://localhost:5173` (halaman depan) atau `http://localhost:5173/gaya.html` (komponen lepas).
 
-**Status:** usulan saat ini adalah **Gabungan**, menunggu persetujuan pemilik. Bagian 3 sampai 5 menjelaskan token dasar (gaya Es yang pertama). Nilai yang ditimpa Gabungan ada di Bagian 1.1 dan [varian.css](src/style-tile/varian.css).
+**Status:** halaman depan memakai **Gabungan**, menunggu persetujuan pemilik. Bagian 3 sampai 5 menjelaskan token dasar (gaya Es yang pertama). Nilai yang ditimpa Gabungan ada di Bagian 1.1 dan [gaya.css](src/beranda/gaya.css).
 
 **Perlu dikonfirmasi pemilik:** nama maskot "Vira". Sampai ada keputusan lain, nama ini dipakai di seluruh aplikasi.
 
@@ -31,7 +31,7 @@ Peta semua topik digambar seperti tabel periodik. Ini hiasan khas SAVIRA, jadi b
 
 - Satu petak berisi nomor, simbol dua huruf, nama, warna mata pelajaran, dan ikon bentuk modul.
 - 9 kolom di layar lebar, 6 di tablet, 3 di ponsel. Nama topik tidak pernah dipotong dengan elipsis.
-- Saringan menyembunyikan petak yang tidak cocok. Meredupkannya sudah dicoba, tetapi hasilnya sering jatuh di luar layar.
+- Saringan menghilangkan petak yang tidak cocok. Meredupkannya sudah dicoba, tetapi hasilnya sering jatuh di luar layar.
 - Simbol harus unik dan dijaga oleh [peta.test.ts](src/materi/peta.test.ts).
 
 Lampu yang menandai konsep terkuasai digambar seperti ujung antena Vira. Itu satu-satunya hiasan yang berulang di semua halaman.
@@ -107,16 +107,14 @@ Batasnya 4,5:1 untuk teks dan 3:1 untuk garis tepi. [kontras.test.ts](src/design
 
 ## 4. Huruf
 
-Dua keluarga, dihosting sendiri lewat Fontsource, keduanya variabel.
+Semua huruf dihosting sendiri lewat Fontsource. Halaman depan memakai tiga keluarga dari Bagian 1.1, dan ketiganya diminta sejak awal di `index.html` supaya teks tidak berganti bentuk saat halaman dibuka. Archivo di bawah ini adalah huruf token dasar, dipakai di `gaya.html`.
 
 | Peran | Font | Pengaturan |
 | --- | --- | --- |
 | Judul antarmuka | Archivo | Lebar 62%, tebal 850 |
 | Teks dan tombol | Archivo | Lebar normal, 400 sampai 700 |
-| Judul sinematik | Bodoni Moda | Tebal 500, ukuran optik 24 sampai 30 |
 
 - **Archivo** mewakili judul kondensed di gambar 2 dan 3 sekaligus menjadi teks bacaan, jadi cukup satu berkas font.
-- **Bodoni Moda** dipilih karena kontras tebal tipisnya mengingatkan pada lembar ilustrasi buku sejarah alam. Ukuran optiknya ditahan supaya garis tipisnya tetap terbaca di latar gelap.
 
 | Token | Ukuran | Dipakai untuk |
 | --- | --- | --- |
@@ -136,7 +134,7 @@ Penulisan: huruf kapital hanya di awal kalimat, tanpa emoji. Jawaban keliru dise
 - **Jarak:** kelipatan 4 px. Antarbagian 72 sampai 128 px.
 - **Sasaran sentuh:** minimal 44 px, kartu jawaban minimal 76 px.
 
-`--brutal-intensity` bernilai 0 sampai 1. Penggeser "Ketebalan gaya" di contoh gaya mengubahnya langsung.
+`--brutal-intensity` bernilai 0 sampai 1. Bagian sinematik memakai 0, bagian belajar 1.
 
 ## 6. Gerak
 
@@ -147,7 +145,29 @@ Penulisan: huruf kapital hanya di awal kalimat, tanpa emoji. Jawaban keliru dise
 | `--d-sedang` | 320 ms | Panel masuk |
 | `--ease` | `cubic-bezier(0.2, 0, 0, 1)` | Semua transisi |
 
-Gerak dipakai untuk menjawab tindakan siswa. Yang bergerak sendiri hanya adegan 3D, penunjuk hotspot, dan loader. Saat `prefers-reduced-motion` aktif, putaran otomatis dan parallax mati, tetapi siswa tetap bisa memutar model.
+Gerak dipakai untuk tiga hal: menjawab tindakan siswa, menunjukkan kedalaman saat menggulir, dan memperagakan cara memakai SAVIRA. Yang bergerak sendiri hanya adegan 3D, penunjuk hotspot, dan loader.
+
+### 6.1 Gulir
+
+| Bagian | Yang terjadi |
+| --- | --- |
+| Seluruh halaman | Lenis menghaluskan roda mouse dan touchpad. Layar sentuh memakai gulir bawaan |
+| Pembuka | Layar menempel selama 410svh. Kamera menembus lampu ke sel, lalu menembus sitoplasma ke molekul air. Penggaris di kanan menunjukkan ukurannya, dari 5 cm sampai 0,3 nm |
+| Lembar belajar | Naik menutupi adegan 3D seperti kertas |
+| Gestur | Layar menempel selama 240svh. Tangan memperagakan arahkan, cubit, dan seret mengikuti gulir, memakai ambang cubit yang sama dengan pelacak aslinya |
+| Tabel materi | Petak masuk sekali secara diagonal, dan berpindah tempat saat disaring |
+| Kuis | Papan berdiri dari posisi rebah |
+| Penutup | Tersingkap dari bawah lembar belajar |
+
+### 6.2 Parallax
+
+Lapisannya, dari yang paling jauh: debu, model 3D, teks, cahaya depan. Di pembuka, ketiga baris judul pergi dengan kecepatan berbeda. Di bagian belajar yang bergeser adalah kartu dan stiker spesimen (`Lapis` di [gerak.tsx](src/beranda/gerak.tsx)), bukan paragraf.
+
+### 6.3 Batas
+
+- Paling banyak dua bagian yang menempel di satu halaman.
+- Hanya `transform` dan `opacity` yang digerakkan. Tidak ada `backdrop-filter` atau `blur` di atas kanvas 3D.
+- Pada `prefers-reduced-motion`, parallax, putaran otomatis, dan gulir halus mati. Adegan berganti langsung di tiap kedalaman, dan siswa tetap bisa memutar model.
 
 ## 7. Maskot dan logo
 

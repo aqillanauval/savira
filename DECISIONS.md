@@ -27,11 +27,36 @@ Keputusan yang menyimpang dari master prompt atau yang akan memengaruhi fase ber
 | Hero | Sel, magnet, dan molekul bergantian di satu kanvas | Hero berisi sel saja memberi kesan situs Biologi |
 | Gaya | Usulan Gabungan: hero Semesta, bagian belajar Kertas | Mengikuti pembagian lapisan di master prompt. Es tidak lagi ada di pemilih; tersimpan di commit `104f2f5` |
 
+## Halaman depan dan gerak, 23 Desember 2026
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Gulir | Lenis, dijalankan oleh putaran bingkai Motion | Gulir lama melompat 100 px lalu diam. Satu putaran untuk keduanya membuat gulir dan animasi selalu sebingkai |
+| GSAP | Belum dipasang. Animasi gulir memakai Motion | Motion sudah ada dan mencakup semua yang dibutuhkan. Dua pustaka animasi menambah unduhan tanpa hasil yang terlihat |
+| Pembuka | Satu penyelaman menerus: magnet, sel, molekul air | Menunjukkan tiga mata pelajaran sekaligus satu gagasan: alam yang sama dilihat pada skala berbeda |
+| Pemilih gaya | Dihapus bersama varian Semesta dan Kertas yang murni | Halaman sungguhan tidak bisa dirancang untuk tiga gaya sekaligus. Ketiganya masih ada di commit `92b6098` |
+| Resolusi 3D | Turun sendiri bila rata-rata bingkai di atas 24 ms | Laptop sekolah umumnya memakai grafis terintegrasi |
+
+### Kehalusan gulir
+
+Chrome 1440 x 900, roda mouse dari atas sampai bawah, AMD Radeon terintegrasi, build produksi. Baris "sebelum" diukur di server pengembangan.
+
+| Kondisi | Bingkai tanpa gerakan | Lompatan terbesar | Bingkai di atas 20 ms |
+| --- | --- | --- | --- |
+| Sebelum | 372 dari 424 | 100 px | 4 |
+| Kunjungan pertama | 9 dari 1.107 | 80 px | 6, terlama 250 ms |
+| Kunjungan berikutnya | 14 dari 1.118 | 19 px | 1, terlama 33 ms |
+| CPU diperlambat 4 kali | 2 dari 1.020 | 44 px | 449, terlama 133 ms |
+
+Jeda 250 ms pada kunjungan pertama adalah Chrome yang menyusun shader gambar 2D. Hasilnya disimpan Chrome, jadi tidak terulang.
+
+**Belum diuji:** HP sungguhan, touchpad, layar 120 Hz, dan laptop RAM 4 GB.
+
 ## Terbuka
 
 | Topik | Yang perlu diputuskan | Tenggat |
 | --- | --- | --- |
-| Arah gaya | Setujui Gabungan, atau pilih Semesta atau Kertas untuk seluruh halaman. Setelah dipilih, `tokens.css` mengikuti, lalu `varian.css` dan font yang kalah dihapus | Sebelum Fase 1 |
+| Arah gaya | Setujui Gabungan di halaman depan. Setelah itu `tokens.css` mengikuti dan Archivo dihapus | Sebelum Fase 1 |
 | Peta 54 topik | Guru memeriksa topik yang kurang dan kelas tiap topik. Dokumen kurikulum resmi belum bisa dibuka | Sebelum Fase 9 |
 | Penyedia AI untuk Vira | Ketentuan Gemini API melarang aplikasi untuk pengguna di bawah 18 tahun. OpenAI dan Anthropic mengizinkan dengan syarat, tetapi baru dibaca lewat ringkasan pencarian. Baca ketentuan aslinya sebelum memilih | Sebelum fase Vira |
 | Akun tamu Supabase | Batas bawaan login anonim 30 per jam per alamat IP. Satu kelas di Wi-Fi sekolah bisa melewatinya | Sebelum fase akun |
@@ -57,7 +82,15 @@ Pertanyaannya: apakah cubit lalu geser cukup andal dan cepat di laptop kelas men
 
 `src/spike-gestur/` adalah kode sekali pakai. Yang dibawa ke Fase 4 hanya `src/engine/tangan.ts` dan angka di atas.
 
-## Angka awal Lighthouse
+## Lighthouse
+
+### Halaman depan sekarang
+
+Lima kali pengukuran selama perbaikan: performa 57 sampai 60, aksesibilitas 100, praktik baik 100, LCP 2,4 sampai 2,6 detik, CLS 0 sampai 0,002, Total Blocking Time 5,3 sampai 7,9 detik.
+
+Sebagian besar waktu tertahan itu adalah satu tugas tanpa skrip dan tanpa tata letak dari halaman. Pada rekaman terpisah, tugas serupa adalah Chrome yang membongkar tab kosong sebelumnya. Tanpa tugas itu, sisanya sekitar 1,8 detik. Target 80 **belum tercapai**: berikutnya coba gambar diam di HP sampai pengguna mulai menggulir.
+
+### Angka awal
 
 Contoh gaya, build produksi, Lighthouse 13.9.1, simulasi HP, dijalankan di laptop pengembang.
 

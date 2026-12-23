@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { gglRelatif } from './fisika.ts'
@@ -71,11 +71,11 @@ function pendaran() {
   return new THREE.CanvasTexture(c)
 }
 
-export function Magnet({ still }: { still: boolean }) {
+/** `cahaya` dipasang di Panggung: jumlah lampu yang berubah membuat three menyusun ulang semua shader. */
+export function Magnet({ still, cahaya }: { still: boolean; cahaya: RefObject<THREE.PointLight> }) {
   const magnet = useRef<THREE.Group>(null!)
   const lampu = useRef<THREE.MeshStandardMaterial>(null!)
   const pendar = useRef<THREE.SpriteMaterial>(null!)
-  const cahaya = useRef<THREE.PointLight>(null!)
 
   const g = useMemo(() => {
     const heliks = Array.from({ length: LILITAN * 24 + 1 }, (_, i) => {
@@ -89,7 +89,7 @@ export function Magnet({ still }: { still: boolean }) {
   }, [])
   useEffect(() => () => [g.koil, ...g.kabel, g.medan, g.u, g.s, g.pendar].forEach((x) => x.dispose()), [g])
 
-  const fase = useRef(still ? Math.PI / 2 : 0.6)
+  const fase = useRef(still ? -Math.PI / 2 : 0.6)
   useFrame((_, dt) => {
     if (!still) fase.current += Math.min(dt, 0.05) * 1.15
     const x = AYUN * Math.sin(fase.current)
@@ -128,7 +128,6 @@ export function Magnet({ still }: { still: boolean }) {
         <sprite position={[0, 0.3, 0]} scale={2.1}>
           <spriteMaterial ref={pendar} map={g.pendar} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
         </sprite>
-        <pointLight ref={cahaya} position={[0, 0.3, 0.3]} color="#ffc67a" intensity={0} distance={5} />
       </group>
       <group ref={magnet}>
         {([[-1, g.u, '#e8493f'], [1, g.s, '#2f86ee']] as const).map(([sisi, peta, warna]) => (
