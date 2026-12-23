@@ -15,7 +15,8 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type PointerEvent, type ReactNode } from 'react'
-import { KerangkaTangan, Spesimen, type Subjek } from './gambar.tsx'
+import type { Subjek } from '../materi/peta.ts'
+import { KerangkaTangan, Spesimen } from './gambar.tsx'
 
 const pegas = { type: 'spring', stiffness: 300, damping: 24 } as const
 const pointerHalus = () => window.matchMedia('(pointer: fine)').matches
@@ -60,7 +61,8 @@ export const Lampu = ({ nyala, total = 5 }: { nyala: number; total?: number }) =
   </span>
 )
 
-export function PintuLab({ subjek, nama, modul, nyala }: { subjek: Subjek; nama: string; modul: string; nyala: number }) {
+type PintuProps = { subjek: Subjek; nama: string; isi: string; modul: string; nyala: number; onLihat: () => void }
+export function PintuLab({ subjek, nama, isi, modul, nyala, onLihat }: PintuProps) {
   const reduce = useReducedMotion()
   const rx = useSpring(0, pegas)
   const ry = useSpring(0, pegas)
@@ -93,10 +95,15 @@ export function PintuLab({ subjek, nama, modul, nyala }: { subjek: Subjek; nama:
         <Spesimen subjek={subjek} />
       </div>
       <h3>{nama}</h3>
-      <p>{modul}</p>
+      <p>{isi}</p>
       <div className="pintu-kaki">
-        <Lampu nyala={nyala} />
-        <Tombol jenis="kedua">Masuk lab</Tombol>
+        <span className="pintu-modul">
+          Mulai dari {modul}
+          <Lampu nyala={nyala} />
+        </span>
+        <Tombol jenis="kedua" onClick={onLihat}>
+          Lihat topik
+        </Tombol>
       </div>
     </motion.article>
   )

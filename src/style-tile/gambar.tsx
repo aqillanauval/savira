@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react'
+import type { Subjek } from '../materi/peta.ts'
+
 // Ilustrasi spesimen bergaya maskot: garis navy tebal, isi datar, satu kilap.
 const line = { stroke: '#04143a', strokeWidth: 5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
@@ -64,8 +67,7 @@ const Kimia = () => (
   </svg>
 )
 
-const SPESIMEN = { biologi: Biologi, fisika: Fisika, kimia: Kimia }
-export type Subjek = keyof typeof SPESIMEN
+const SPESIMEN: Record<Subjek, () => ReactNode> = { biologi: Biologi, fisika: Fisika, kimia: Kimia }
 
 export const Spesimen = ({ subjek }: { subjek: Subjek }) => {
   const S = SPESIMEN[subjek]

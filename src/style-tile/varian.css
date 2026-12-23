@@ -5,6 +5,23 @@
 @import '@fontsource/instrument-serif/latin-400-italic.css';
 @import '@fontsource-variable/plus-jakarta-sans/wght.css';
 
+/* Varian dipasang di pembungkus bagian, bukan di <html>, supaya bisa digabung.
+   Token turunan dihitung ulang di sini karena var() di :root sudah beku. */
+[data-gaya] {
+  --border: calc(1px + 1.5px * var(--brutal-intensity)) solid var(--outline);
+  --geser: calc(5px * var(--brutal-intensity));
+  --bayang-keras: var(--geser) var(--geser) 0 var(--bayang);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+/* Lembar kertas yang naik menutupi hero */
+.lembar {
+  position: relative;
+  z-index: 1;
+  border-top: var(--border);
+}
+
 /* ---------- Kertas: poster lab, gambar 1 sampai 3 ---------- */
 [data-gaya='kertas'] {
   --ink: #1f1c1d;
@@ -454,25 +471,25 @@
   gap: 12px;
   margin-top: clamp(36px, 7vh, 72px);
 }
-[data-gaya='semesta'] .pemilih a {
+[data-gaya='semesta'] .pemilih button {
   display: grid;
   justify-items: center;
   gap: 4px;
   width: 96px;
   padding: 10px 10px 8px;
+  cursor: pointer;
   border: var(--tepi);
   border-radius: 16px;
   background: rgb(8 12 24 / 0.5);
   color: var(--text-redup);
   font-size: 0.9375rem;
   font-weight: 600;
-  text-decoration: none;
   backdrop-filter: blur(10px);
 }
-[data-gaya='semesta'] .pemilih a:hover {
+[data-gaya='semesta'] .pemilih button:hover {
   color: var(--text);
 }
-[data-gaya='semesta'] .pemilih [aria-current] {
+[data-gaya='semesta'] .pemilih [aria-pressed='true'] {
   border-color: var(--aksen);
   color: var(--text);
 }
@@ -678,7 +695,7 @@
     max-height: 640px;
     margin: -20px -60px -20px;
   }
-  [data-gaya='semesta'] .pemilih a {
+  [data-gaya='semesta'] .pemilih button {
     flex: 1;
   }
   [data-gaya='semesta'] .hero-petunjuk {
@@ -688,4 +705,39 @@
   [data-gaya='semesta'] .skala {
     top: auto;
   }
+}
+
+/* ---------- Tabel materi per varian ---------- */
+[data-gaya='kertas'] .unsur > b {
+  font-weight: 400;
+  font-stretch: normal;
+}
+[data-gaya='kertas'] .unsur,
+[data-gaya='kertas'] .kartu-materi {
+  border-color: var(--ink);
+}
+[data-gaya='kertas'] .tabel .unsur {
+  border-width: calc(1px + 1px * var(--brutal-intensity));
+}
+[data-gaya='semesta'] button.unsur {
+  border: 1px solid color-mix(in srgb, var(--warna) 34%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--warna) 24%, var(--surface)), var(--surface) 78%);
+  color: var(--text);
+}
+[data-gaya='semesta'] .unsur > b {
+  font-weight: 400;
+  font-stretch: normal;
+}
+[data-gaya='semesta'] button.unsur > b {
+  color: var(--warna);
+}
+[data-gaya='semesta'] button.unsur:hover {
+  border-color: var(--warna);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--warna) 30%, transparent);
+}
+[data-gaya='semesta'] .kartu-materi {
+  border: var(--tepi);
+}
+[data-gaya='semesta'] .kartu-teks h3 {
+  font: 400 2.1rem / 1.1 var(--font-judul);
 }

@@ -16,11 +16,23 @@ Keputusan yang menyimpang dari master prompt atau yang akan memengaruhi fase ber
 | Bonus kecepatan di kuis | Dihapus | Menghukum siswa yang berpikir pelan dan yang memakai gestur |
 | Urutan kerja | Misi mitosis diuji ke 5 siswa sebelum landing page penuh | Risiko terbesar ada di cara belajar, bukan di halaman depan |
 
+## Cakupan materi, 23 Desember 2026
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Cakupan | Seluruh Biologi, Fisika, dan Kimia SMA: 54 topik di [peta.ts](src/materi/peta.ts) | Permintaan pemilik. Tiga modul awal hanya percobaan |
+| Bentuk modul | Lab 3D, simulasi, atau cerita visual, dipilih per topik | 3D mahal dibuat dan tidak selalu membantu. Tiga bentuk ini membuat 54 topik masuk akal dikerjakan |
+| Susunan menu | Per topik, kelas sebagai saringan | Penempatan kelas berbeda antara Kurikulum Merdeka dan K13 |
+| Topik tambahan | 10 topik di luar PDF pemilik, ditandai `tambahan` di data | Diajarkan di SMA tetapi belum ada di PDF. Perlu dikonfirmasi guru |
+| Hero | Sel, magnet, dan molekul bergantian di satu kanvas | Hero berisi sel saja memberi kesan situs Biologi |
+| Gaya | Usulan Gabungan: hero Semesta, bagian belajar Kertas | Mengikuti pembagian lapisan di master prompt. Es tidak lagi ada di pemilih; tersimpan di commit `104f2f5` |
+
 ## Terbuka
 
 | Topik | Yang perlu diputuskan | Tenggat |
 | --- | --- | --- |
-| Arah gaya | Pemilik ingin mengubah hero, warna, huruf, serta kartu dan kuis. Tiga varian dibandingkan di contoh gaya: Es (awal), Kertas (gambar 1 sampai 3), Semesta (gambar 6 sampai 8). Setelah dipilih, DESIGN.md dan `tokens.css` mengikuti, lalu `varian.css` dan font yang kalah dihapus | Sebelum Fase 1 |
+| Arah gaya | Setujui Gabungan, atau pilih Semesta atau Kertas untuk seluruh halaman. Setelah dipilih, `tokens.css` mengikuti, lalu `varian.css` dan font yang kalah dihapus | Sebelum Fase 1 |
+| Peta 54 topik | Guru memeriksa topik yang kurang dan kelas tiap topik. Dokumen kurikulum resmi belum bisa dibuka | Sebelum Fase 9 |
 | Penyedia AI untuk Vira | Ketentuan Gemini API melarang aplikasi untuk pengguna di bawah 18 tahun. OpenAI dan Anthropic mengizinkan dengan syarat, tetapi baru dibaca lewat ringkasan pencarian. Baca ketentuan aslinya sebelum memilih | Sebelum fase Vira |
 | Akun tamu Supabase | Batas bawaan login anonim 30 per jam per alamat IP. Satu kelas di Wi-Fi sekolah bisa melewatinya | Sebelum fase akun |
 | Nama maskot | "Vira" menunggu konfirmasi pemilik | Sebelum rilis |

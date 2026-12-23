@@ -1,10 +1,12 @@
 # SAVIRA: pengembangan konsep (tambahan untuk master prompt)
 
-Versi 23 Desember 2026. Status: usulan, menunggu persetujuan.
+Versi 23 Desember 2026, revisi 2. Revisi 1 sudah disetujui. Revisi 2 memperluas cakupan dari tiga modul menjadi seluruh IPA SMA (Bagian 1.1, 3, 4, 7.4, dan 8).
 
 **Cara memakai.** Dokumen ini melengkapi "Master prompt SAVIRA" (PDF, 40 halaman) dan tidak menggantikannya. Lampirkan keduanya. Bila isinya berbeda, dokumen ini yang berlaku. Bagian PDF yang tidak disebut di sini tetap berlaku.
 
 ## 1. Tujuan pengembangan
+
+SAVIRA adalah situs belajar untuk **semua materi Biologi, Fisika, dan Kimia SMA**. Mitosis dan meiosis, induksi elektromagnetik, dan geometri molekul hanya modul percobaan yang dibuat pertama.
 
 Master prompt sudah kuat di visual, kontrol, keamanan, dan teknis. Yang belum dijawab: **apa yang membuat siswa benar-benar paham, dan ingat minggu depan?** Di versi sekarang siswa bisa menyentuh 80% hotspot, menebak kuis, naik peringkat, lalu lupa.
 
@@ -12,12 +14,40 @@ Master prompt sudah kuat di visual, kontrol, keamanan, dan teknis. Yang belum di
 
 - Setiap misi mengubah pemahaman siswa, tidak hanya menunjukkan objek 3D.
 - Siswa punya alasan untuk kembali selain peringkat.
-- Tiga modul terasa sebagai satu dunia.
+- Semua topik terasa sebagai satu dunia, dan topik baru bisa ditambah tanpa merombak situs.
 - Bisa dipakai satu kelas penuh, dengan satu wifi sekolah.
 
-**Bukan tujuan versi awal:** dashboard guru, pemain lain bergerak real-time di Hub, headset VR, mapel selain tiga modul awal.
+**Bukan tujuan versi awal:** dashboard guru, pemain lain bergerak real-time di Hub, headset VR, mata pelajaran di luar IPA.
 
 **Tanda gagal walau semua fitur jalan:** siswa memuji tampilannya tetapi nilai pasca-tes tidak naik dari pra-tes.
+
+### 1.1 Cakupan: 54 topik
+
+Daftar lengkapnya ada di [peta.ts](../src/materi/peta.ts) dan tampil di situs sebagai **Tabel Periodik Materi**. Sebanyak 44 topik berasal dari dokumen "Memetakan materi IPA SMA" [8]. Sepuluh topik ditambahkan karena belum ada di sana: usaha dan energi, momentum dan impuls, rotasi benda tegar, elastisitas, getaran harmonik, alat optik, redoks dan elektrolit, bakteri-protista-jamur, jaringan, serta materi genetik.
+
+| Mata pelajaran | Topik |
+|---|---|
+| Biologi | 15 |
+| Fisika | 25 |
+| Kimia | 14 |
+
+**Tidak semua topik dibuat 3D.** 3D dipakai bila bentuk ruang atau hal yang tak terlihat memang inti materinya. Dokumen [8] juga mencatat bahwa model 3D tanpa interaksi yang berarti belum tentu menaikkan hasil belajar.
+
+| Bentuk modul | Dipakai untuk | Jumlah |
+|---|---|---|
+| Lab 3D | ruang dan hal tak terlihat: sel, medan, molekul | 20 |
+| Simulasi | hubungan antarbesaran: gerak, pH, rangkaian listrik | 29 |
+| Cerita visual | klasifikasi, urutan, dan contoh nyata | 5 |
+
+Ketiganya memakai siklus enam langkah, kuis, dan lampu yang sama, sehingga siswa cukup belajar cara pakainya sekali.
+
+**Urutan pembuatan**
+
+1. Tiga modul percobaan: pembelahan sel, induksi magnet, bentuk molekul.
+2. Sembilan modul prioritas: transpor membran, sintesis protein, metabolisme, termodinamika, medan listrik, gelombang elektromagnetik, relativitas, elektrokimia, dan kimia organik.
+3. Sebanyak 42 topik lainnya.
+
+**Menu disusun per topik, kelas hanya sebagai saringan.** Penempatan kelas berbeda antara Kurikulum Merdeka dan K13. Contohnya, pembelahan sel ditulis kelas XI di [8], tetapi muncul sebagai KD 3.4 kelas XII di K13 [9]. Karena itu kelas di situs ditulis sebagai perkiraan sampai diperiksa guru.
 
 ## 2. Pendekatan yang dipertimbangkan
 
@@ -29,7 +59,9 @@ Master prompt sudah kuat di visual, kontrol, keamanan, dan teknis. Yang belum di
 
 ## 3. Gagasan inti: Kampus yang Hidup
 
-Saat siswa pertama datang, Kampus Lab SAVIRA masih redup. **Setiap konsep yang dikuasai menyalakan satu lampu.** Ada 5 konsep per modul, jadi 15 lampu untuk versi awal. Kampus yang terang adalah gambaran nyata isi kepala siswa.
+Saat siswa pertama datang, Kampus Lab SAVIRA masih redup. **Setiap konsep yang dikuasai menyalakan satu lampu.** Tiap modul punya sekitar 5 konsep. Tiga modul pertama berarti 15 lampu, dan setiap modul baru menambah satu ruang di labnya. Kampus yang terang adalah gambaran nyata isi kepala siswa.
+
+Ruang yang modulnya belum dibuat tampil sebagai ruang yang sedang disiapkan, bukan deretan lampu padam. Siswa tidak perlu melihat ratusan lampu mati pada hari pertama.
 
 ### 3.1 Pohon Induk: contoh tumbuhanmu menjadi pusat dunia
 
@@ -41,6 +73,19 @@ Di tengah plaza berdiri tumbuhan 3D besar. Tumbuhan ini menjadi pintu masuk ke m
 | Bunga (kepala sari) | sel yang membentuk serbuk sari | Modul 1, meiosis |
 | Daun (stomata) | CO₂ masuk, uap air keluar | Modul 3, bentuk CO₂ dan H₂O |
 | Kincir angin di samping pohon | koil dan magnet di dalam generator | Modul 2, induksi |
+
+Dunia yang sama menampung topik berikutnya. Contoh pintu yang ditambahkan saat modulnya siap:
+
+| Penanda | Tembus ke |
+|---|---|
+| Rambut akar menyerap air | Transpor membran |
+| Kloroplas di daun | Metabolisme |
+| Inti sel | Materi genetik, sintesis protein |
+| Awan petir | Medan listrik |
+| Buah yang jatuh | Gerak, usaha dan energi, gravitasi |
+| Matahari | Gelombang elektromagnetik, fisika inti |
+
+Topik yang tidak punya tempat wajar di dunia ini cukup dibuka dari Tabel Periodik Materi. Jangan memaksakan penanda.
 
 Perjalanannya berupa **zoom skala**: tumbuhan, organ, jaringan, sel, molekul. Penunjuk di sisi layar menampilkan skala saat ini (m, mm, µm, nm), sehingga siswa paham seberapa kecil objek yang dilihat. Tiga pintu lab tetap ada sebagai jalan pintas.
 
@@ -71,7 +116,7 @@ Perjalanannya berupa **zoom skala**: tumbuhan, organ, jaringan, sel, molekul. Pe
 - Ini menggantikan syarat "80% hotspot" di Bagian 6 PDF, karena syarat itu mengukur jumlah klik. Kuis terbuka setelah misi inti selesai. Mode Latihan selalu terbuka.
 - Streak harian dihapus. Lampu yang meredup sudah memberi alasan untuk kembali tanpa rasa bersalah.
 
-### 3.3 Lima belas konsep
+### 3.3 Konsep tiga modul pertama
 
 | Mitosis dan meiosis | Induksi elektromagnetik | Geometri molekul |
 |---|---|---|
@@ -91,6 +136,14 @@ Satu misi 5 sampai 8 menit, selalu lewat enam langkah ini. Siswa cukup belajar p
 4. **Bandingkan.** Layar menampilkan "Tebakanmu" di samping "Yang terjadi".
 5. **Jelaskan.** Penjelasan singkat muncul **setelah** percobaan, lalu siswa menyusun kesimpulan dari potongan kalimat.
 6. **Uji.** Dua soal pendek tentang konsep itu.
+
+Langkah 3 berbeda menurut bentuk modulnya. Lima langkah lain sama.
+
+| Bentuk | Yang dilakukan siswa di langkah "Coba" |
+|---|---|
+| Lab 3D | memutar, menarik, dan merakit objek dengan tangan, mouse, atau sentuhan |
+| Simulasi | mengubah satu besaran, lalu membaca grafik dan gambarnya |
+| Cerita visual | mengurutkan atau mengelompokkan kartu, lalu melihat akibatnya |
 
 | Modul | Pertanyaan pancingan |
 |---|---|
@@ -159,6 +212,8 @@ Siswa di wifi sekolah biasanya terlihat sebagai satu alamat IP.
 
 Kuis berisi 10 soal, sedangkan bank hanya 15 per modul. Kuis kedua pasti mengulang minimal 5 soal. Usulan per modul: 24 soal Tantangan, 12 soal pra dan pasca-tes, serta soal Latihan dari templat berparameter (misalnya nilai 2n atau jumlah lilitan yang berubah). Soal Latihan tidak boleh sama dengan soal Tantangan, karena Latihan menampilkan pembahasan.
 
+Untuk 54 topik, itu berarti sekitar 1.900 soal yang harus diperiksa guru (36 per modul). Pemeriksaan materi, bukan kode, yang akan menentukan kecepatan rilis. Modul baru dibuka hanya bila materinya sudah diperiksa.
+
 ### 7.5 Ketepatan sains
 
 Semua butir ini tetap berstatus `needs-review` sampai diperiksa guru.
@@ -180,15 +235,17 @@ PDF belum menempatkan panduan awal di fase mana pun, dan landing lengkap dibangu
 | Fase | Isi | Selesai bila |
 |---|---|---|
 | 0. Fondasi | repo, analisis gambar, `DESIGN.md`, style tile; percobaan singkat hand tracking | style tile disetujui; gestur genggam terbukti atau masalahnya diketahui |
-| 1. Mesin 3D | input mouse dan sentuh, hotspot, kamera, Pohon Induk dengan zoom skala | pohon bisa dijelajahi sampai deep-dive di HP |
+| 1. Mesin 3D | input mouse dan sentuh, hotspot, kamera, Pohon Induk dengan zoom skala; satu format data modul untuk semua topik | pohon bisa dijelajahi sampai deep-dive di HP |
 | 2. Misi mitosis | siklus enam langkah, kuis, umpan balik miskonsepsi | misi selesai tanpa dibantu |
 | 3. Akun dan skor | tamu, Kode Lanjut, penilaian server, lampu, leaderboard | skor tidak bisa dipalsukan; 36 tamu bisa masuk dari satu IP |
 | **Uji 1** | **5 siswa, 1 guru** | **pasca-tes dibandingkan pra-tes; perbaiki sebelum lanjut** |
 | 4. Hand tracking | kalibrasi, panel kamera, kursor tangan | kriteria Fase 3 di PDF |
 | 5. Landing dan panduan awal | parallax, 23 aturan, onboarding 5 langkah (langkah Vira menyusul di Fase 7) | siswa baru sampai ke misi pertama tanpa bantuan |
-| 6. Modul lengkap | meiosis, induksi, molekul, penyegaran, Buku Lab | isi ditinjau guru |
+| 6. Tiga modul percobaan lengkap | meiosis, induksi, molekul, penyegaran, Buku Lab | isi ditinjau guru; modul ketiga selesai tanpa mengubah kode mesin |
 | 7. Vira | tanya jawab, penyedia AI, Ajari Vira | kasus uji Bagian 10 PDF lulus |
 | 8. Hub dan QA | plaza, lampu kampus, aksesibilitas, performa, uji 2 | anggaran performa terukur |
+| 9. Sembilan modul prioritas | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
+| 10. Seluruh IPA SMA | 42 topik lainnya, bertahap per mata pelajaran | peta materi penuh |
 
 **Kalau waktu mepet** (misalnya untuk lomba), Fase 0 sampai 4 ditambah landing sederhana sudah menjadi demo utuh: satu dunia, satu misi, gestur, kuis, dan leaderboard.
 
@@ -209,7 +266,7 @@ Uji 5 siswa hanya untuk menemukan masalah, belum cukup untuk mengklaim SAVIRA te
 
 1. Pilihan penyedia AI (Bagian 7.1), sebelum Fase 7.
 2. Berkas logo asli, PNG transparan atau vektor, untuk Fase 0.
-3. Satu guru peninjau untuk tiap mapel, paling lambat Uji 1 untuk Biologi.
+3. Satu guru peninjau untuk tiap mapel, paling lambat Uji 1 untuk Biologi. Tugas pertamanya memeriksa peta 54 topik: yang kurang, yang berlebih, dan kelasnya.
 4. Persetujuan sekolah dan orang tua untuk uji dengan siswa.
 
 ## Sumber
@@ -221,3 +278,5 @@ Uji 5 siswa hanya untuk menemukan masalah, belum cukup untuk mengklaim SAVIRA te
 5. [Supabase, harga dan batas paket](https://supabase.com/pricing)
 6. [Vanta.js](https://github.com/tengbao/vanta)
 7. [FAQ Healing119, Kemenkes](https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/FAQ_Cegah_Bunuh_Diri%2C_Dukung_Kesehatan_Jiwa__Kenali_Layanan_Healing119.id.pdf). Dibaca lewat ringkasan pencarian.
+8. "Memetakan materi IPA SMA", PDF 15 halaman dari pemilik proyek. Banyak butirnya ditandai belum diverifikasi oleh penulisnya, termasuk seluruh penempatan kelas Kimia.
+9. Permendikbud 24/2016: [Biologi](https://sma.kemdikbud.go.id/data/files/Permendikbud%20Nomor%2024%20Tahun%202016%20Lampiran%207.pdf), [Fisika](https://sma.kemdikbud.go.id/data/files/Permendikbud%20Nomor%2024%20Tahun%202016%20Lampiran%208.pdf), [Kimia](https://sma.kemdikbud.go.id/data/files/Permendikbud%20Nomor%2024%20Tahun%202016%20Lampiran%209.pdf). Situsnya tidak bisa dibuka saat dokumen ini ditulis, jadi isinya baru dibaca lewat ringkasan pencarian.

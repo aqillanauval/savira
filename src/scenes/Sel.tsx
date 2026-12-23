@@ -1,5 +1,5 @@
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
 // Metafase mitosis, 2n = 4: kromosom berjejer satu-satu di ekuator dan tiap
@@ -11,11 +11,6 @@ const CHROMOSOMES = [
   { color: '#2f86ee', half: 0.44, y: -0.3, z: 0.42, tilt: 0.9 },
   { color: '#e8493f', half: 0.28, y: -0.98, z: -0.05, tilt: -0.25 },
 ]
-const LABELS = [
-  { text: 'Kromosom', at: [0.1, 1.2, 0.2] },
-  { text: 'Serat gelendong', at: [0.95, -0.42, 0.2] },
-] as const
-
 function chromatid(half: number, side: 1 | -1) {
   const curve = new THREE.CatmullRomCurve3(
     [-1, -0.6, -0.2, 0, 0.2, 0.6, 1].map(
@@ -62,49 +57,8 @@ const membrane = {
     }`,
 }
 
-function Cell({ still, labels, hangat, onSiap }: { still: boolean; labels: RefObject<(HTMLElement | null)[]>; hangat: boolean; onSiap: () => void }) {
-  const group = useRef<THREE.Group>(null!)
+export function Sel({ still, hangat }: { still: boolean; hangat: boolean }) {
   const shell = useRef<THREE.ShaderMaterial>(null!)
-  const spin = useRef({ x: 0.12, y: -0.42, vx: 0, vy: 0, held: false })
-  const { gl, scene, camera, size, invalidate } = useThree()
-
-  // Shader dikompilasi di latar belakang; tanpa ini bingkai pertama membekukan halaman.
-  useEffect(() => {
-    let hidup = true
-    gl.compileAsync(scene, camera).finally(() => hidup && onSiap())
-    return () => {
-      hidup = false
-    }
-  }, [gl, scene, camera, onSiap])
-
-  useEffect(() => {
-    const el = gl.domElement
-    const s = spin.current
-    const down = (e: PointerEvent) => {
-      s.held = true
-      el.setPointerCapture(e.pointerId)
-    }
-    const move = (e: PointerEvent) => {
-      if (!s.held) return
-      s.vy = e.movementX * 0.006
-      s.vx = e.movementY * 0.004
-      s.y += s.vy
-      s.x = THREE.MathUtils.clamp(s.x + s.vx, -0.8, 0.8)
-      invalidate()
-    }
-    const up = () => (s.held = false)
-    el.addEventListener('pointerdown', down)
-    el.addEventListener('pointermove', move)
-    el.addEventListener('pointerup', up)
-    el.addEventListener('pointercancel', up)
-    return () => {
-      el.removeEventListener('pointerdown', down)
-      el.removeEventListener('pointermove', move)
-      el.removeEventListener('pointerup', up)
-      el.removeEventListener('pointercancel', up)
-    }
-  }, [gl, invalidate])
-
   const parts = useMemo(() => {
     const kinetochore = (c: (typeof CHROMOSOMES)[number], side: number) => new THREE.Vector3(side * 0.15, c.y, c.z)
     const fibres = [-1, 1].flatMap((side) => {
@@ -157,32 +111,13 @@ function Cell({ still, labels, hangat, onSiap }: { still: boolean; labels: RefOb
     [grains],
   )
 
-  const v = useMemo(() => new THREE.Vector3(), [])
-  useFrame(({ camera, clock }, dt) => {
-    const s = spin.current
-    if (!s.held) {
-      s.vy *= 0.94
-      s.vx *= 0.9
-      s.y += s.vy + (still ? 0 : Math.min(dt, 0.05) * 0.07)
-      s.x = THREE.MathUtils.clamp(s.x + s.vx, -0.8, 0.8)
-      if (still && Math.abs(s.vy) > 0.0002) invalidate()
-    }
-    group.current.rotation.set(s.x, s.y, 0)
+  useFrame(({ clock }) => {
     shell.current.uniforms.uHangat.value = hangat ? 1 : 0
     if (!still) shell.current.uniforms.uTime.value = clock.elapsedTime * 0.7
-    LABELS.forEach((l, i) => {
-      const el = labels.current[i]
-      if (!el) return
-      v.fromArray(l.at).applyEuler(group.current.rotation).project(camera)
-      const x = ((v.x + 1) / 2) * size.width
-      el.style.transform = `translate(${x}px, ${((1 - v.y) / 2) * size.height}px)`
-      el.classList.toggle('bawah', x > size.width - 170)
-      el.parentElement!.classList.add('siap')
-    })
   })
 
   return (
-    <group ref={group}>
+    <>
       {CHROMOSOMES.map((c, i) => (
         <group key={i} position={[0, c.y, c.z]} rotation={[c.tilt, 0, 0]}>
           {parts.chromatids[i].map((g, j) => (
@@ -239,41 +174,6 @@ function Cell({ still, labels, hangat, onSiap }: { still: boolean; labels: RefOb
         <sphereGeometry args={[2.05, 72, 48]} />
         <shaderMaterial ref={shell} {...membrane} transparent depthWrite={false} />
       </mesh>
-    </group>
-  )
-}
-
-export default function SelMetafase({ still, hangat }: { still: boolean; hangat: boolean }) {
-  const box = useRef<HTMLDivElement>(null)
-  const labels = useRef<(HTMLElement | null)[]>([])
-  const [visible, setVisible] = useState(true)
-  const [siap, setSiap] = useState(false)
-  const onSiap = useCallback(() => setSiap(true), [])
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
-    io.observe(box.current!)
-    return () => io.disconnect()
-  }, [])
-  return (
-    <div className="sel" ref={box} role="img" aria-label="Sel pada tahap metafase: empat kromosom berjejer di tengah, terhubung serat gelendong ke dua kutub">
-      <Canvas
-        dpr={[1, window.innerWidth < 768 ? 1.5 : 2]}
-        camera={{ position: [0, -0.1, 7.3], fov: 42 }}
-        frameloop={!visible || !siap ? 'never' : still ? 'demand' : 'always'}
-        gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
-      >
-        <hemisphereLight args={['#dff1ff', '#2a3f7a', 1.1]} />
-        <directionalLight position={[-3, 4, 5]} intensity={1.6} color="#dff1ff" />
-        <directionalLight position={[4, 2.5, -3]} intensity={hangat ? 7 : 3.2} color="#ffcf9e" />
-        <pointLight position={[-3, -2, -2]} intensity={14} color="#2f86ee" />
-        <Cell still={still} labels={labels} hangat={hangat} onSiap={onSiap} />
-      </Canvas>
-      {LABELS.map((l, i) => (
-        <span key={l.text} className="sel-label" aria-hidden ref={(el) => void (labels.current[i] = el)}>
-          <i />
-          <b>{l.text}</b>
-        </span>
-      ))}
-    </div>
+    </>
   )
 }

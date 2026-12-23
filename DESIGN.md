@@ -2,7 +2,7 @@
 
 Panduan tampilan SAVIRA. Nilai yang berlaku ada di [tokens.css](src/design/tokens.css); dokumen ini menjelaskan asal dan alasannya. Contoh hidupnya: `npm run dev`, lalu buka `http://localhost:5173`.
 
-**Status:** arah gaya sedang dipilih. Isi dokumen ini menjelaskan varian Es; varian Kertas dan Semesta ada di [varian.css](src/style-tile/varian.css).
+**Status:** usulan saat ini adalah **Gabungan**, menunggu persetujuan pemilik. Bagian 3 sampai 5 menjelaskan token dasar (gaya Es yang pertama). Nilai yang ditimpa Gabungan ada di Bagian 1.1 dan [varian.css](src/style-tile/varian.css).
 
 **Perlu dikonfirmasi pemilik:** nama maskot "Vira". Sampai ada keputusan lain, nama ini dipakai di seluruh aplikasi.
 
@@ -15,6 +15,24 @@ SAVIRA memakai tiga lapisan. Tiap bagian halaman memakai tepat satu lapisan, sup
 | Sinematik | Hero, hub, adegan 3D | Navy gelap, cahaya tepi biru dan hangat, judul serif besar, kaca tipis |
 | Antarmuka belajar | Lab, kuis, papan peringkat, Vira | Warna subjek penuh, garis navy tebal, bayangan keras, judul kondensed |
 | Karakter | Maskot, lencana, keadaan kosong | Gambar maskot apa adanya |
+
+### 1.1 Gabungan
+
+| Lapisan | Varian | Judul | Latar | Aksen |
+| --- | --- | --- | --- | --- |
+| Sinematik | Semesta | Instrument Serif miring | `#080C18` | `#FFD3A8` |
+| Antarmuka belajar | Kertas | Anton, kapital | `#F3EEE3`, kartu `#FFFCF4` | `#1967D6` |
+
+Teks di keduanya memakai Plus Jakarta Sans, jadi totalnya tiga keluarga font. Krem menjadi penghubung: warna judul di bagian gelap dan warna latar di bagian terang. Varian dipasang lewat `data-gaya` pada pembungkus bagian, bukan pada `<html>`, supaya dua lapisan bisa hidup di satu halaman.
+
+### 1.2 Tabel Periodik Materi
+
+Peta semua topik digambar seperti tabel periodik. Ini hiasan khas SAVIRA, jadi bagian di sekitarnya dibuat tenang.
+
+- Satu petak berisi nomor, simbol dua huruf, nama, warna mata pelajaran, dan ikon bentuk modul.
+- 9 kolom di layar lebar, 6 di tablet, 3 di ponsel. Nama topik tidak pernah dipotong dengan elipsis.
+- Saringan menyembunyikan petak yang tidak cocok. Meredupkannya sudah dicoba, tetapi hasilnya sering jatuh di luar layar.
+- Simbol harus unik dan dijaga oleh [peta.test.ts](src/materi/peta.test.ts).
 
 Lampu yang menandai konsep terkuasai digambar seperti ujung antena Vira. Itu satu-satunya hiasan yang berulang di semua halaman.
 

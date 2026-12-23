@@ -1,9 +1,13 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react'
+import type { Subjek } from '../materi/peta.ts'
+import { PETA, jumlah } from '../materi/peta.ts'
+import type { Objek } from '../scenes/Panggung.tsx'
 import { Spesimen } from './gambar.tsx'
 import { Kuis, Lencana, LoaderMerek, Magnetik, MuatModul, PanelVira, Peringkat, PintuLab, Tombol } from './komponen.tsx'
+import { TabelMateri } from './TabelMateri.tsx'
 
-const SelMetafase = lazy(() => import('../scenes/SelMetafase.tsx'))
+const Panggung = lazy(() => import('../scenes/Panggung.tsx'))
 
 const WARNA = [
   ['Latar', '--bg', 'Halaman', '--text'],
@@ -17,16 +21,23 @@ const WARNA = [
   ['Coral', '--coral', 'Energi', '--ink'],
 ]
 
+// Gabungan: hero memakai Semesta, bagian belajar memakai Kertas.
 const GAYA = [
-  ['es', 'Es'],
-  ['kertas', 'Kertas'],
+  ['gabungan', 'Gabungan'],
   ['semesta', 'Semesta'],
+  ['kertas', 'Kertas'],
 ] as const
 type Gaya = (typeof GAYA)[number][0]
 
-const SKALA = ['m', 'mm', 'µm', 'nm']
+const SKALA = ['m', 'cm', 'µm', 'nm']
+const PILIHAN: { objek: Objek; subjek: Subjek; nama: string; skala: string; aria: string }[] = [
+  { objek: 'sel', subjek: 'biologi', nama: 'Sel', skala: 'µm', aria: 'mikrometer' },
+  { objek: 'magnet', subjek: 'fisika', nama: 'Magnet', skala: 'cm', aria: 'sentimeter' },
+  { objek: 'molekul', subjek: 'kimia', nama: 'Molekul', skala: 'nm', aria: 'nanometer' },
+]
 
-function Hero({ still, gaya }: { still: boolean; gaya: Gaya }) {
+function Hero({ still, hangat }: { still: boolean; hangat: boolean }) {
+  const [kini, setKini] = useState(PILIHAN[0])
   const px = useMotionValue(0)
   const py = useMotionValue(0)
   const sx = useSpring(px, { stiffness: 60, damping: 18 })
@@ -58,6 +69,7 @@ function Hero({ still, gaya }: { still: boolean; gaya: Gaya }) {
         </span>
         <span className="nav-tautan">
           <a href="#lab">Lab</a>
+          <a href="#materi">Materi</a>
           <a href="#kuis">Kuis</a>
           <a href="#vira">Tanya Vira</a>
         </span>
@@ -67,7 +79,7 @@ function Hero({ still, gaya }: { still: boolean; gaya: Gaya }) {
       <div className="hero-3d">
         {siap ? (
           <Suspense fallback={<div className="sel-kosong" />}>
-            <SelMetafase still={still} hangat={gaya === 'semesta'} />
+            <Panggung objek={kini.objek} still={still} hangat={hangat} />
           </Suspense>
         ) : (
           <div className="sel-kosong" />
@@ -80,37 +92,33 @@ function Hero({ still, gaya }: { still: boolean; gaya: Gaya }) {
           <span>bisa kamu </span>
           <span>pegang</span>
         </h1>
-        <p>Putar sel, gerakkan magnet, dan rakit molekul dalam 3D. Pakai tangan, mouse, atau layar sentuh.</p>
+        <p>Semua Biologi, Fisika, dan Kimia SMA, dari kelas X sampai XII. Pakai tangan, mouse, atau layar sentuh.</p>
         <div className="hero-aksi">
           <Magnetik>
             <Tombol>Mulai belajar</Tombol>
           </Magnetik>
           <Tombol jenis="kaca">Lihat cara kerjanya</Tombol>
         </div>
-        <nav className="pemilih" aria-label="Pilih objek">
-          <a href="#lab" aria-current="true">
-            <Spesimen subjek="biologi" /> Sel
-          </a>
-          <a href="#lab">
-            <Spesimen subjek="fisika" /> Magnet
-          </a>
-          <a href="#lab">
-            <Spesimen subjek="kimia" /> Molekul
-          </a>
-        </nav>
+        <div className="pemilih" role="group" aria-label="Pilih model">
+          {PILIHAN.map((p) => (
+            <button key={p.objek} type="button" aria-pressed={kini === p} onClick={() => setKini(p)}>
+              <Spesimen subjek={p.subjek} /> {p.nama}
+            </button>
+          ))}
+        </div>
       </div>
 
       <motion.div className="depan" style={{ x: dekatX, y: dekatY }} aria-hidden />
-      <motion.img className="hero-vira" src="/brand/vira.webp" alt="Vira, robot ilmuwan kecil, menunjuk ke sel" width="800" height="604" style={{ x: dekatX, y: dekatY }} />
+      <motion.img className="hero-vira" src="/brand/vira.webp" alt="Vira, robot ilmuwan kecil, menunjuk ke model" width="800" height="604" style={{ x: dekatX, y: dekatY }} />
 
-      <ol className="skala" aria-label="Skala tampilan: mikrometer">
+      <ol className="skala" aria-label={`Skala model: ${kini.aria}`}>
         {SKALA.map((s) => (
-          <li key={s} className={s === 'µm' ? 'kini' : ''}>
+          <li key={s} className={s === kini.skala ? 'kini' : ''}>
             {s}
           </li>
         ))}
       </ol>
-      <p className="hero-petunjuk">Seret sel untuk memutarnya</p>
+      <p className="hero-petunjuk">Seret untuk memutarnya</p>
     </header>
   )
 }
@@ -121,10 +129,9 @@ export function StyleTile() {
   const [tebal, setTebal] = useState(1)
   const [gaya, setGaya] = useState<Gaya>(() => {
     const g = new URLSearchParams(location.search).get('gaya')
-    return GAYA.find(([id]) => id === g)?.[0] ?? 'kertas'
+    return GAYA.find(([id]) => id === g)?.[0] ?? 'gabungan'
   })
   useLayoutEffect(() => {
-    document.documentElement.dataset.gaya = gaya
     history.replaceState(null, '', `?gaya=${gaya}${location.hash}`)
   }, [gaya])
   useEffect(() => {
@@ -134,18 +141,36 @@ export function StyleTile() {
     document.documentElement.style.setProperty('--brutal-intensity', String(tebal))
   }, [tebal])
 
+  const [mapel, setMapel] = useState<Subjek | null>(null)
+  const lihat = (s: Subjek) => () => {
+    setMapel(s)
+    document.getElementById('materi')!.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+  }
+  const gayaHero = gaya === 'gabungan' ? 'semesta' : gaya
+  const gayaIsi = gaya === 'gabungan' ? 'kertas' : gaya
+  const theme = gelap ? 'dark' : 'light'
+
   return (
     <>
-      <Hero still={reduce} gaya={gaya} />
+      <div data-gaya={gayaHero} data-theme={theme}>
+        <Hero still={reduce} hangat={gayaHero === 'semesta'} />
+      </div>
+      <div className={gaya === 'gabungan' ? 'lembar' : ''} data-gaya={gayaIsi} data-theme={theme}>
       <main>
         <section id="lab" className="blok">
-          <h2>Tiga lab, lima belas lampu</h2>
+          <h2>Tiga lab untuk seluruh IPA SMA</h2>
           <p className="pengantar">Setiap konsep yang kamu kuasai menyalakan satu lampu, sampai seluruh kampus terang.</p>
           <div className="pintu-baris">
-            <PintuLab subjek="biologi" nama="Biologi" modul="Mitosis dan meiosis" nyala={3} />
-            <PintuLab subjek="fisika" nama="Fisika" modul="Induksi elektromagnetik" nyala={1} />
-            <PintuLab subjek="kimia" nama="Kimia" modul="Geometri molekul" nyala={0} />
+            <PintuLab subjek="biologi" nama="Biologi" isi={`${jumlah('biologi')} topik, dari virus sampai evolusi`} modul="pembelahan sel" nyala={3} onLihat={lihat('biologi')} />
+            <PintuLab subjek="fisika" nama="Fisika" isi={`${jumlah('fisika')} topik, dari vektor sampai relativitas`} modul="induksi magnet" nyala={1} onLihat={lihat('fisika')} />
+            <PintuLab subjek="kimia" nama="Kimia" isi={`${jumlah('kimia')} topik, dari atom sampai polimer`} modul="bentuk molekul" nyala={0} onLihat={lihat('kimia')} />
           </div>
+        </section>
+
+        <section id="materi" className="blok">
+          <h2>Tabel periodik materi</h2>
+          <p className="pengantar">{PETA.length} topik IPA SMA. Pilih satu untuk melihat cara mempelajarinya.</p>
+          <TabelMateri subjek={mapel} onSubjek={setMapel} />
         </section>
 
         <section id="kuis" className="blok">
@@ -208,6 +233,7 @@ export function StyleTile() {
           <input type="range" min="0" max="1" step="0.1" value={tebal} onChange={(e) => setTebal(+e.target.value)} />
         </label>
       </aside>
+      </div>
     </>
   )
 }

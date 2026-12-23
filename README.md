@@ -1,6 +1,6 @@
 # SAVIRA
 
-Situs belajar sains SMA dengan model 3D yang bisa dipegang lewat gerakan tangan, mouse, atau layar sentuh.
+Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa dipegang lewat gerakan tangan, mouse, atau layar sentuh. Tiga modul pertama: pembelahan sel, induksi magnet, dan bentuk molekul.
 
 **Status:** Fase 0 (fondasi dan desain). Belum ada materi yang diperiksa guru.
 
@@ -30,6 +30,7 @@ npm run build
 
 - [DESIGN.md](DESIGN.md): warna, huruf, gerak, dan maskot
 - [DECISIONS.md](DECISIONS.md): keputusan, hal yang masih terbuka, dan hasil percobaan
+- [src/materi/peta.ts](src/materi/peta.ts): peta 54 topik, bentuk modul, dan urutan pembuatannya
 - [docs/konsep.md](docs/konsep.md): pengembangan konsep dan urutan fase
 
 ## Aturan repositori
