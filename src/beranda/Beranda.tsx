@@ -8,8 +8,9 @@ import { Gestur } from './Gestur.tsx'
 import { Penutup } from './Penutup.tsx'
 import { Selam } from './Selam.tsx'
 import { TabelMateri } from './TabelMateri.tsx'
-import { Lapis, useGulirHalus } from './gerak.tsx'
+import { Lapis, useGulirHalus, useTema } from './gerak.tsx'
 import { Tiga } from './Tiga.tsx'
+import { nyala } from '../modul/kemajuan.ts'
 import { Kuis, PanelVira, Peringkat, PintuLab } from './komponen.tsx'
 
 const BAGIAN = [
@@ -71,19 +72,23 @@ function Navigasi({ gelap, onGelap }: { gelap: boolean; onGelap: () => void }) {
 }
 
 export function Beranda() {
-  const [gelap, setGelap] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
+  const [gelap, balikTema] = useTema()
   const [mapel, setMapel] = useState<Subjek | null>(null)
+  const [lampu, setLampu] = useState(() => nyala('pembelahan-sel'))
   useGulirHalus()
+  // Tombol kembali bisa menampilkan halaman yang tersimpan, jadi lampunya dibaca ulang.
   useEffect(() => {
-    document.documentElement.dataset.theme = gelap ? 'dark' : 'light'
-  }, [gelap])
+    const baca = () => setLampu(nyala('pembelahan-sel'))
+    window.addEventListener('pageshow', baca)
+    return () => window.removeEventListener('pageshow', baca)
+  }, [])
 
   return (
     <MotionConfig reducedMotion="user">
       <a className="tombol lompat" href="#lab">
         Lewati pembuka
       </a>
-      <Navigasi gelap={gelap} onGelap={() => setGelap((g) => !g)} />
+      <Navigasi gelap={gelap} onGelap={balikTema} />
       <Selam gelap={gelap} />
       <div className="permukaan">
         <main className="lembar">
@@ -95,10 +100,10 @@ export function Beranda() {
             <p className="pengantar">Setiap konsep yang kamu kuasai menyalakan satu lampu, sampai seluruh kampus terang.</p>
             <div className="pintu-baris">
               <Lapis jarak={10}>
-                <PintuLab subjek="biologi" nama="Biologi" isi={`${jumlah('biologi')} topik, dari virus sampai evolusi`} modul="pembelahan sel" nyala={3} onLihat={() => setMapel('biologi')} />
+                <PintuLab subjek="biologi" nama="Biologi" isi={`${jumlah('biologi')} topik, dari virus sampai evolusi`} modul="pembelahan sel" nyala={lampu} mulai="/pembelahan-sel.html" onLihat={() => setMapel('biologi')} />
               </Lapis>
               <Lapis jarak={-60}>
-                <PintuLab subjek="fisika" nama="Fisika" isi={`${jumlah('fisika')} topik, dari vektor sampai relativitas`} modul="induksi magnet" nyala={1} onLihat={() => setMapel('fisika')} />
+                <PintuLab subjek="fisika" nama="Fisika" isi={`${jumlah('fisika')} topik, dari vektor sampai relativitas`} modul="induksi magnet" nyala={0} onLihat={() => setMapel('fisika')} />
               </Lapis>
               <Lapis jarak={-130}>
                 <PintuLab subjek="kimia" nama="Kimia" isi={`${jumlah('kimia')} topik, dari atom sampai polimer`} modul="bentuk molekul" nyala={0} onLihat={() => setMapel('kimia')} />

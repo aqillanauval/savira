@@ -3,5 +3,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  build: { rolldownOptions: { input: ['index.html', 'gaya.html', 'spike-gestur.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'pembelahan-sel.html', 'jelajah-sel.html', 'gaya.html', 'spike-gestur.html'] } },
 })

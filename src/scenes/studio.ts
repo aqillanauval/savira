@@ -5,7 +5,7 @@ import { aturTepi, lampu } from './tinta.ts'
 import { buatVira, type NamaPose, type Vira } from './vira.ts'
 
 type Arah = { x: number; y: number }
-type Isi = {
+export type Isi = {
   grup: THREE.Object3D
   /** Bidang yang selalu muat di kanvas: lebar, tinggi, dan titik tengahnya. */
   kotak: [lebar: number, tinggi: number, tengah: number]
@@ -14,6 +14,10 @@ type Isi = {
   vira?: Vira
   /** Kena sinar kursor. `tekan` benar saat diklik. */
   kena?: (sinar: THREE.Raycaster, tekan: boolean) => void
+  /** Model pelajaran: tidak berayun, dan tetap di posisi terakhir setelah diputar. */
+  tetap?: boolean
+  /** Dipanggil setelah tiap gambar, untuk menempelkan label. Ukuran dalam piksel CSS. */
+  usai?: (kamera: THREE.Camera, lebar: number, tinggi: number) => void
 }
 
 const benda = (b: Benda, kotak: Isi['kotak'], awal: Isi['awal']): Isi => ({ grup: b.grup, kotak, awal, detak: (dt, waktu, hidup) => b.detak(dt, waktu, hidup) })
@@ -130,10 +134,10 @@ export async function siapkan() {
  * Menyalakan satu kanvas kecil. Semua kanvas dilukis oleh satu konteks WebGL yang sama,
  * dan hanya yang sedang terlihat di layar yang digambar.
  */
-export async function pasang(kanvas: HTMLCanvasElement, nama: NamaIsi, still: boolean) {
+export async function pasang(kanvas: HTMLCanvasElement, nama: NamaIsi | Isi, still: boolean) {
   const gl = ambilPelukis()
-  const isi = persediaan[nama] ?? ISI[nama]()
-  delete persediaan[nama]
+  const isi = typeof nama === 'object' ? nama : (persediaan[nama] ?? ISI[nama]())
+  if (typeof nama === 'string') delete persediaan[nama]
   const adegan = new THREE.Scene()
   lampu(adegan)
   adegan.add(isi.grup)
@@ -174,7 +178,7 @@ export async function pasang(kanvas: HTMLCanvasElement, nama: NamaIsi, still: bo
       s.vy *= 0.94
       s.vx *= 0.9
       s.y += s.vy
-      s.x = damp(s.x + s.vx, 0, 1.5, dt)
+      s.x = isi.tetap ? clamp(s.x + s.vx, -0.9, 0.9) : damp(s.x + s.vx, 0, 1.5, dt)
     }
     s.hidup = damp(s.hidup, s.seret || performance.now() < s.sampai ? 1 : 0, 6, dt)
     let arah: Arah = { x: Math.sin(waktu * 0.6) * 0.35, y: 0.05 }
@@ -189,7 +193,7 @@ export async function pasang(kanvas: HTMLCanvasElement, nama: NamaIsi, still: bo
     }
     if (still) isi.vira?.diam()
     if (!still || !isi.vira) isi.detak(still ? 0 : dt, waktu, still ? 0 : s.hidup, arah)
-    const ayun = isi.vira || still ? 0 : Math.sin(waktu * 0.5) * 0.18
+    const ayun = isi.vira || isi.tetap || still ? 0 : Math.sin(waktu * 0.5) * 0.18
     isi.grup.rotation.set(isi.awal[0] + s.x, isi.awal[1] + s.y + ayun, 0)
 
     aturTepi(clamp(Math.min(w, h) / 105, 1.3 * rapat, 3 * rapat), h, FOV)
@@ -202,6 +206,7 @@ export async function pasang(kanvas: HTMLCanvasElement, nama: NamaIsi, still: bo
     gl.render(adegan, kamera)
     lukis.clearRect(0, 0, w, h)
     lukis.drawImage(gl.domElement, 0, gl.domElement.height - h, w, h, 0, 0, w, h)
+    isi.usai?.(kamera, w / rapat, h / rapat)
     if (still) tampilan.kotor = s.seret || Math.abs(s.vy) > 0.0005
   }
   const tampilan = { tampak: false, kotor: true, gambar }
@@ -247,6 +252,14 @@ export async function pasang(kanvas: HTMLCanvasElement, nama: NamaIsi, still: bo
       if (!isi.vira || isi.vira.pose === p) return
       isi.vira.pose = p
       if (p === 'sorak') isi.vira.sapa()
+      segar()
+    },
+    segar,
+    /** Memutar lewat tombol panah; tanpa angka berarti kembali menghadap depan. */
+    putar(x?: number, y = 0) {
+      s.vx = s.vy = 0
+      s.y = x === undefined ? 0 : s.y + x
+      s.x = x === undefined ? 0 : clamp(s.x + y, -0.9, 0.9)
       segar()
     },
     /** Vira melihat ke elemen ini; null berarti kembali mengikuti kursor. */

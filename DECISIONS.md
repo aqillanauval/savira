@@ -106,7 +106,80 @@ Pertanyaannya: apakah cubit lalu geser cukup andal dan cepat di laptop kelas men
 
 **Ukuran unduhan:** WASM 3,84 MB (gzip), model 7,82 MB, JavaScript 133 KB (gzip), totalnya sekitar 11,8 MB. Itu di atas anggaran 5 MB per modul. Karena itu pelacak hanya dimuat saat siswa menyalakan gestur, dan perlu di-cache setelah unduhan pertama.
 
-`src/spike-gestur/` adalah kode sekali pakai. Yang dibawa ke Fase 4 hanya `src/engine/tangan.ts` dan angka di atas.
+`src/spike-gestur/` adalah kode sekali pakai. Yang dipakai seterusnya hanya `src/engine/tangan.ts` dan angka di atas; pelacak untuk halaman lain ada di `src/engine/pelacak.ts`.
+
+## Modul pertama: pembelahan sel, 23 Desember 2026
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Fase 1 | Diganti menjadi tiga modul lengkap. Pohon Induk dibatalkan | Permintaan pemilik |
+| Alamat | Satu halaman HTML per modul, bagiannya memakai `#` | Tidak butuh pustaka rute, dan tombol kembali tetap bekerja |
+| Tebakan | Wajib sebelum model muncul, tidak dinilai | Menebak dulu membuat hasil percobaan lebih diingat (konsep.md Bagian 4) |
+| Tugas percobaan | Dicentang 0,4 detik setelah siswa berhenti menggeser | Tidak tercentang hanya karena terlewati saat waktu diputar |
+| Lewati percobaan | Boleh, tetapi lampunya tidak menyala kecil | Siswa yang mengulang tidak dipaksa, dan lampu tetap jujur |
+| Soal di bagian | Boleh mencoba lagi. Lampu hanya menghitung jawaban pertama tanpa petunjuk | Salah menjadi kesempatan belajar, bukan hukuman |
+| Kemajuan | Disimpan di `localStorage` | Akun baru ada di Fase 3. Berganti peranti berarti mulai lagi |
+| Jumlah kromosom di model | 4 (dua pasang), bukan 46 | Bisa dihitung dengan mata. Merah dari ibu, biru dari ayah |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari OpenStax Biology 2e (bab 10, 11, 13.2, dan 43.3). Panjang kromosom dari NCBI, GRCh38.p14. **Semuanya belum diperiksa guru.** Yang tidak berasal dari kedua sumber itu, jadi paling perlu diperiksa:
+
+- Tebal tiap tingkat gulungan (700, 30, 11, dan 2 nm), dan serat 30 nm sebagai tahap tersendiri
+- Letak sentromer dan cerita singkat tiap kromosom di kariotipe
+- Lima tahap profase I, dan urutan pembentukan sel kelamin pada tumbuhan
+- Jumlah kromosom padi (24) dan anjing (78), serta angka 70 triliun kombinasi
+
+### Pengukuran halaman modul
+
+Build produksi. Lighthouse simulasi HP, sekali ukur: performa 69, aksesibilitas 100, praktik baik 100, SEO 92, LCP 2,3 detik, CLS 0, Total Blocking Time 1,8 detik.
+
+| Menggulir bagian Mitosis | Median | p95 | Bingkai di atas 34 ms |
+| --- | --- | --- | --- |
+| Laptop, 1440 x 900 | 16,7 ms | 16,8 ms | 5 dari 671 |
+| Lebar HP, CPU diperlambat 4 kali | 16,7 ms | 33,4 ms | 23 dari 574 |
+
+Pada profil Chrome yang masih kosong, ada satu bingkai sekitar 0,4 detik saat pertama kali menggulir melewati fase M. Jedanya tetap ada walau model disembunyikan dan tidak berulang saat digulir lagi. Penyebabnya belum ditemukan.
+
+**Belum diuji:** HP sungguhan, pembaca layar, dan siswa sungguhan.
+
+## Permainan Jelajah Sel, 23 Desember 2026
+
+Diperbarui di hari yang sama setelah dicoba pemilik.
+
+Empat ruang yang dimasuki berurutan: sitoplasma, untai DNA, kromosom, lalu pembelahan. Siswa mencari bagian, membuka pilinan DNA, memasangkan basa, dan menjalankan keenam tahap pembelahan sendiri.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Waktu | Kendali tangan dipakai sekarang di satu permainan, tidak menunggu Fase 4 | Permintaan pemilik. Fase 4 tetap ada untuk kalibrasi dan modul lain |
+| Gerakan tangan | Enam gerakan, satu tugas untuk tiap gerakan: tunjuk, buka telapak, cubit, dua jari, kepal, jempol | Versi pertama hanya mencubit, dan pemilik merasa pergerakannya membingungkan. Cubit sebentar dan cubit lama dulu berarti dua hal berbeda |
+| Bergerak | Tunjuk satu bagian sampai garisnya penuh, lalu kamera terbang ke sana dan berhenti sendiri. Dua jari mengantar ke bagian berikutnya | Siswa memilih tujuan, bukan menyetir. Salah arah tidak mungkin membuatnya tersesat |
+| Mouse, sentuh, keyboard | Geser untuk menoleh, klik bagian untuk terbang ke sana, klik lagi untuk memeriksa. Ada tombol Maju, Mundur, dan Bagian berikutnya | Siswa tanpa kamera memainkan misi dan pertanyaan yang sama |
+| Latihan | Sebelum misi, tiap gerakan yang dipakai di ruang itu diminta satu per satu. Baru lanjut setelah terbaca, dan gerakan yang salah disebut namanya. Yang sudah dilatih tidak diulang di ruang yang sama, dan latihan bisa dilewati | Permintaan pemilik |
+| Gerakan dan materi | Di ruang pembelahan, gerakannya meniru tahapnya: kepal memadatkan kromosom, telapak membuka selubung inti, cubit menjejerkan, dua jari memisahkan kromatid, kepal menutup selubung baru, cubit menjepit sel | Tahapnya diingat lewat tangan, dan layar akhir mengulangnya sebagai ringkasan |
+| Terlalu cepat | Memisahkan kromatid sebelum keempat kromosom berjejer ditolak, dengan penjelasan bahwa sel masih menunggu | Menggambarkan pemeriksaan sebelum anafase |
+| Tersesat | Nama bagian di daftar misi mengantar kamera ke sana, dan kamera berputar balik di tepi ruang | Tujuannya mengenal bagian sel, bukan menguji kemampuan terbang |
+| Penilaian | Tidak ada waktu dan nyawa. Layar akhir menghitung jawaban yang tepat pada percobaan pertama | Sama dengan aturan soal di modul |
+| Lampu modul | Permainan tidak menyalakan lampu | Lampu hanya untuk percobaan dan soal di modul |
+| Headset VR dan suara | Tidak dibuat | Tidak diminta, dan HP siswa menjadi sasaran utama |
+| Kamera | Gambarnya diolah di peranti dan tidak dikirim. Model pelacaknya diunduh dari server Google saat kamera dinyalakan | Total sekitar 12 MB. Sekolah yang memblokir server itu tidak bisa memakai gerakan tangan |
+
+Yang berasal dari pengetahuan umum, bukan dari sumber modul, jadi paling perlu diperiksa guru: telomer sebagai ujung tali sepatu, jumlah ikatan hidrogen tiap pasangan basa, dan mitokondria yang terbagi ke kedua sel anak. Ukuran dan jarak di dalam ruang tidak sesuai skala.
+
+### Pengukuran permainan
+
+Server pengembangan, 1440 x 810, laptop pengembang, sekali ukur, dengan pelacak tangan tiruan. Beban pelacak aslinya tidak ikut terukur.
+
+| Kondisi | Median | p95 | Terlama |
+| --- | --- | --- | --- |
+| Latihan, dengan dua tangan 3D | 16,7 ms | 16,8 ms | 16,8 ms |
+| Terbang di dalam sel | 16,7 ms | 16,8 ms | 16,8 ms |
+| Memadatkan kromosom lalu membuka selubung | 16,7 ms | 16,8 ms | 16,8 ms |
+| Ketiganya, CPU diperlambat 4 kali | 16,7 sampai 33,3 ms | 33,3 sampai 66,7 ms | 233 ms |
+
+Keempat ruang diselesaikan otomatis dengan enam gerakan tangan tiruan, dan sekali lagi lewat daftar misi saat gerak dikurangi. Mouse diuji di ruang 1, 2, dan 4, keyboard di ruang 1 dan 4, dan sentuhan di awal ruang 1 dan seluruh ruang 4. Pelacak yang asli dicoba dengan foto contoh dan mengenali tunjuk, buka telapak, dua jari, dan kepal. Cubit belum dicoba dengan pelacak asli karena tidak ada fotonya.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
 ## Lighthouse
 

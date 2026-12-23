@@ -14,11 +14,12 @@ export const cat = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap:
 /** Benda yang sama, sedikit membesar dan dilihat dari dalam. Tebalnya diatur per kanvas, dalam piksel. */
 export const tepi = new THREE.ShaderMaterial({
   side: THREE.BackSide,
-  uniforms: { uTebal: { value: 0.003 }, uWarna: { value: new THREE.Color(TINTA) } },
+  uniforms: { uTebal: { value: 0.003 }, uWarna: { value: new THREE.Color(TINTA) }, uLatar: { value: new THREE.Color(TINTA) }, uKabut: { value: new THREE.Vector2(1e8, 1e9) } },
   vertexShader: `
-    uniform float uTebal;
+    uniform float uTebal; varying float vJauh;
     void main() {
       vec4 mv = modelViewMatrix * vec4(position, 1.);
+      vJauh = -mv.z;
       float skala = length(modelViewMatrix[0].xyz);
       float t = uTebal * -mv.z * min(1., skala * 2.2);
       mv.xy += normalize(normalMatrix * normal).xy * t;
@@ -26,9 +27,9 @@ export const tepi = new THREE.ShaderMaterial({
       gl_Position = projectionMatrix * mv;
     }`,
   fragmentShader: `
-    uniform vec3 uWarna;
+    uniform vec3 uWarna; uniform vec3 uLatar; uniform vec2 uKabut; varying float vJauh;
     void main() {
-      gl_FragColor = vec4(uWarna, 1.);
+      gl_FragColor = vec4(mix(uWarna, uLatar, smoothstep(uKabut.x, uKabut.y, vJauh)), 1.);
       #include <colorspace_fragment>
     }`,
 })
@@ -36,12 +37,18 @@ export function aturTepi(px: number, tinggi: number, fov: number) {
   tepi.uniforms.uTebal.value = (px * 2 * Math.tan((fov * Math.PI) / 360)) / tinggi
 }
 
+/** Garis tinta ikut memudar ke warna latar, sama seperti `THREE.Fog`. */
+export function aturKabut(warna: THREE.Color, dekat: number, jauh: number) {
+  tepi.uniforms.uLatar.value.copy(warna)
+  tepi.uniforms.uKabut.value.set(dekat, jauh)
+}
+
 /** Bahan bening untuk membran dan awan elektron. `garis`: seberapa tipis garis tepinya, 0 sampai 1. */
 export const selaput = (warna: string, garis: number, isi = 0.3) =>
   new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uWaktu: { value: 0 }, uGoyang: { value: 0 }, uWarna: { value: new THREE.Color(warna) }, uTinta: { value: new THREE.Color(TINTA) }, uGaris: { value: garis }, uIsi: { value: isi } },
+    uniforms: { uWaktu: { value: 0 }, uGoyang: { value: 0 }, uWarna: { value: new THREE.Color(warna) }, uTinta: { value: new THREE.Color(TINTA) }, uGaris: { value: garis }, uIsi: { value: isi }, uAda: { value: 1 } },
     vertexShader: `
       uniform float uWaktu; uniform float uGoyang; varying vec3 vN; varying vec3 vV;
       void main() {
@@ -51,14 +58,14 @@ export const selaput = (warna: string, garis: number, isi = 0.3) =>
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
-      uniform vec3 uWarna; uniform vec3 uTinta; uniform float uGaris; uniform float uIsi; varying vec3 vN; varying vec3 vV;
+      uniform vec3 uWarna; uniform vec3 uTinta; uniform float uGaris; uniform float uIsi; uniform float uAda; varying vec3 vN; varying vec3 vV;
       void main() {
         vec3 n = normalize(vN);
         float m = 1. - abs(dot(n, normalize(vV)));
         float tepi = smoothstep(uGaris - .03, uGaris + .02, m);
         float kilap = smoothstep(.55, .62, m) * (1. - smoothstep(.7, .76, m)) * smoothstep(.62, .74, dot(normalize(n.xy + 1e-4), normalize(vec2(-.8, .75))));
         vec3 c = mix(mix(uWarna, vec3(1.), kilap), uTinta, tepi);
-        gl_FragColor = vec4(c, max(max(uIsi + m * m * .35, kilap * .9), tepi));
+        gl_FragColor = vec4(c, uAda * max(max(uIsi + m * m * .35, kilap * .9), tepi));
         #include <colorspace_fragment>
       }`,
   })

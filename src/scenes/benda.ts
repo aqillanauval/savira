@@ -8,10 +8,10 @@ import { bola, cakram, cat, gambar, pipa, rakit, selaput, tepi, v3, type Bagian 
 export type Benda = { grup: THREE.Group; detak: (dt: number, waktu: number, hidup: number) => void }
 
 const TEMBAGA = '#ef9a4a'
-const MERAH = '#f66554'
-const BIRU = '#33a4f8'
-const KUNING = '#fec633'
-const datar = (warna: string, opacity = 1) => new THREE.MeshBasicMaterial({ color: warna, transparent: opacity < 1, opacity, depthWrite: opacity === 1 })
+export const MERAH = '#f66554'
+export const BIRU = '#33a4f8'
+export const KUNING = '#fec633'
+export const datar = (warna: string, opacity = 1) => new THREE.MeshBasicMaterial({ color: warna, transparent: opacity < 1, opacity, depthWrite: opacity === 1 })
 
 // ---------- Magnet di dalam kumparan ----------
 const KUTUB = 0.72 // jarak kutub dari pusat magnet
@@ -139,7 +139,7 @@ export function buatMagnet() {
 }
 
 // ---------- Kromosom dan sel ----------
-function kromatid(setengah: number, sisi: 1 | -1) {
+export function kromatid(setengah: number, sisi: 1 | -1) {
   const kurva = new THREE.CatmullRomCurve3([-1, -0.6, -0.2, 0, 0.2, 0.6, 1].map((t) => v3(sisi * (0.07 + 0.2 * Math.abs(t) ** 1.6), t * setengah, 0.05 * Math.sin(t * 4))))
   const geo = new THREE.TubeGeometry(kurva, 90, 0.095, 12)
   const p = geo.attributes.position

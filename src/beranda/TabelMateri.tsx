@@ -11,7 +11,9 @@ const BENTUK: Record<Bentuk, { nama: string; ikon: typeof faCube; isi: string }>
   simulasi: { nama: 'Simulasi', ikon: faSliders, isi: 'Ubah satu hal, lalu lihat grafik dan gambarnya ikut berubah.' },
   cerita: { nama: 'Cerita visual', ikon: faBookOpen, isi: 'Gambar, video pendek, dan kartu yang disusun sendiri.' },
 }
-const STATUS = { 1: 'Modul pertama yang dibuat', 2: 'Dibuat setelah tiga modul pertama', 3: 'Menyusul' }
+const STATUS = { 1: 'Sedang dibuat', 2: 'Dibuat setelah tiga modul pertama', 3: 'Menyusul' }
+/** Modul yang halamannya sudah ada, menurut simbolnya. */
+const HALAMAN: Record<string, string> = { Pm: '/pembelahan-sel.html' }
 
 type Props = { subjek: Subjek | null; onSubjek: (s: Subjek | null) => void }
 export function TabelMateri({ subjek, onSubjek }: Props) {
@@ -149,9 +151,14 @@ export function TabelMateri({ subjek, onSubjek }: Props) {
               </div>
               <div>
                 <dt>Status</dt>
-                <dd>{STATUS[pilih.langkah]}</dd>
+                <dd>{HALAMAN[pilih.simbol] ? 'Sudah bisa dipelajari' : STATUS[pilih.langkah]}</dd>
               </div>
             </dl>
+            {HALAMAN[pilih.simbol] && (
+              <a className="tombol utama" href={HALAMAN[pilih.simbol]}>
+                Mulai belajar
+              </a>
+            )}
           </div>
           <button type="button" className="tutup" aria-label="Tutup" onClick={() => kartu.current!.close()}>
             <FontAwesomeIcon icon={faXmark} aria-hidden />

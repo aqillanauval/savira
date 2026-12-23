@@ -174,6 +174,28 @@ Di layar sentuh, menyeret ke atas dan ke bawah tetap menggulir halaman.
 - Hanya `transform` dan `opacity` yang digerakkan. Tidak ada `backdrop-filter` atau `blur` di atas kanvas 3D.
 - Pada `prefers-reduced-motion`, parallax, putaran otomatis, dan gulir halus mati. Adegan berganti langsung di tiap kedalaman, dan siswa tetap bisa memutar model.
 
+### 6.5 Halaman modul
+
+- **Pertanyaan dulu.** Tiap bagian dibuka satu pertanyaan besar selebar layar. Setelah itu halamannya tenang: tanpa parallax, dan yang bergerak hanya model.
+- **Model menempel, bacaan bergulir.** Di layar lebar model di kiri, di HP di atas. Model berpindah ke keadaan yang sedang dibaca, dan kartunya diberi label kuning.
+- **Warna kromosom:** merah `--ibu`, biru `--ayah`. Sama di model, bagan kecil, dan teks.
+- **Soal memakai Plus Jakarta Sans tebal,** bukan Anton kapital, karena kalimatnya panjang.
+- **Istilah** bergaris bawah biru dan bisa diketuk untuk melihat artinya.
+- Kelas CSS halaman modul berawalan `m-`, supaya tidak bentrok dengan halaman depan.
+
+### 6.6 Layar permainan
+
+- **Ruang memenuhi layar.** Panel menempel di tepi dan tengahnya kosong: misi di kiri atas, Vira di kiri bawah, kamera di kanan, tugas saat ini di pita kuning.
+- **Kabut sewarna latar** menyamarkan ujung ruang, supaya siswa merasa di dalam, bukan melihat model dari luar.
+- **Latihan sebelum misi.** Satu gerakan setiap kali, dengan tangan putih yang memperagakannya di kanan atas. Pita tugas terisi hijau selama gerakannya ditahan, dan gerakan yang terbaca salah disebut namanya.
+- **Tangan siswa digambar 3D warna kuning** mengikuti kamera, dan tangan contoh berwarna putih. Lingkaran kecil di tangannya adalah titik yang menunjuk.
+- **Daftar gerakan** di kanan atas selama misi. Baris yang sedang terbaca berwarna kuning, dan gerakan yang diminta diberi kotak.
+- **Cincin putus-putus** menandai benda yang bisa dikerjakan. Garisnya menjadi kuning penuh saat bisa diperiksa atau sedang ditahan.
+- **Panah kuning di tepi** menunjukkan arah bagian yang belum ditemukan.
+- **Tanda tanya kuning** berarti belum dikenal. Setelah diperiksa, tandanya berganti nama bagian.
+- **Petunjuk mengikuti alat terakhir:** gerakan tangan, klik, atau sentuhan.
+- Kelas CSS-nya berawalan `j-`.
+
 ## 7. Maskot dan logo
 
 Keduanya model 3D yang dibuat dengan kode, tanpa berkas model yang perlu diunduh. Gambar asli tetap ada di `brand/source/` sebagai acuan bentuk.

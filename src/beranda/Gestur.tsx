@@ -6,7 +6,7 @@ import { Kromosom, RUAS } from './gambar.tsx'
 import { TUJUAN, peragaan } from './pose.ts'
 
 const LANGKAH = [
-  { judul: 'Arahkan', isi: 'Telunjukmu menjadi kursor. Di laptop bisa juga dengan mouse.' },
+  { judul: 'Arahkan', isi: 'Tanganmu menjadi kursor. Di laptop bisa juga dengan mouse.' },
   { judul: 'Cubit untuk memegang', isi: 'Ibu jari bertemu telunjuk. Di HP, cukup sentuh dan tahan.' },
   { judul: 'Seret, lalu lepas', isi: 'Benda ikut bergerak sampai jarimu terbuka lagi.' },
 ]
@@ -62,7 +62,7 @@ export function Gestur() {
               </li>
             ))}
           </ol>
-          <a className="tombol" href="/spike-gestur.html">
+          <a className="tombol" href="/jelajah-sel.html">
             Coba dengan tanganmu
           </a>
         </div>

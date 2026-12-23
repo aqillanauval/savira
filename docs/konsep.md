@@ -63,45 +63,11 @@ Saat siswa pertama datang, Kampus Lab SAVIRA masih redup. **Setiap konsep yang d
 
 Ruang yang modulnya belum dibuat tampil sebagai ruang yang sedang disiapkan, bukan deretan lampu padam. Siswa tidak perlu melihat ratusan lampu mati pada hari pertama.
 
-### 3.1 Pohon Induk: contoh tumbuhanmu menjadi pusat dunia
+### 3.1 Pintu masuk: Tabel Periodik Materi
 
-Di tengah plaza berdiri tumbuhan 3D besar. Tumbuhan ini menjadi pintu masuk ke materi, tidak hanya objek latihan:
+Siswa masuk ke modul dari Tabel Periodik Materi atau dari kartu lab di halaman depan. Lima lampu di kartu lab menunjukkan kemajuan modulnya. Gagasan awal, tumbuhan besar sebagai pusat dunia, **dibatalkan pada 23 Desember 2026** atas permintaan pemilik: waktunya dipakai untuk melengkapi isi modul.
 
-| Penanda | Yang terlihat saat dimasuki | Tembus ke |
-|---|---|---|
-| Ujung akar | jaringan meristem, sel yang sedang membelah | Modul 1, mitosis |
-| Bunga (kepala sari) | sel yang membentuk serbuk sari | Modul 1, meiosis |
-| Daun (stomata) | CO₂ masuk, uap air keluar | Modul 3, bentuk CO₂ dan H₂O |
-| Kincir angin di samping pohon | koil dan magnet di dalam generator | Modul 2, induksi |
-
-Dunia yang sama menampung topik berikutnya. Contoh pintu yang ditambahkan saat modulnya siap:
-
-| Penanda | Tembus ke |
-|---|---|
-| Rambut akar menyerap air | Transpor membran |
-| Kloroplas di daun | Metabolisme |
-| Inti sel | Materi genetik, sintesis protein |
-| Awan petir | Medan listrik |
-| Buah yang jatuh | Gerak, usaha dan energi, gravitasi |
-| Matahari | Gelombang elektromagnetik, fisika inti |
-
-Topik yang tidak punya tempat wajar di dunia ini cukup dibuka dari Tabel Periodik Materi. Jangan memaksakan penanda.
-
-Perjalanannya berupa **zoom skala**: tumbuhan, organ, jaringan, sel, molekul. Penunjuk di sisi layar menampilkan skala saat ini (m, mm, µm, nm), sehingga siswa paham seberapa kecil objek yang dilihat. Tiga pintu lab tetap ada sebagai jalan pintas.
-
-```
- [avatar  240 poin]                          [pengaturan]
-                                                   skala
-        Lab Biologi    (bunga)    Lab Kimia          m  <
-          o o o . .   (daun)      o . . . .          mm
-                      | | |                          um
-   Papan peringkat    (akar)      kincir  Lab Fisika nm
-                                          . . . . .
-          "Dua lampu di Lab Biologi mulai redup"
- [toast]              [Lanjut misi]                [kamera]
-```
-
-`o` lampu menyala, `.` belum.
+Satu modul punya lima bagian, satu untuk tiap konsep di Bagian 3.3, ditambah uji akhir dan rangkuman. Semua modul memakai satu format data, [jenis.ts](../src/modul/jenis.ts), dan satu halaman, [Modul.tsx](../src/modul/Modul.tsx). Yang ditulis baru untuk tiap modul adalah isi, model 3D, dan kendalinya.
 
 ### 3.2 Tiga tingkat penguasaan per konsep
 
@@ -235,19 +201,17 @@ PDF belum menempatkan panduan awal di fase mana pun, dan landing lengkap dibangu
 | Fase | Isi | Selesai bila |
 |---|---|---|
 | 0. Fondasi | repo, analisis gambar, `DESIGN.md`, style tile; percobaan singkat hand tracking | style tile disetujui; gestur genggam terbukti atau masalahnya diketahui |
-| 1. Mesin 3D | input mouse dan sentuh, hotspot, kamera, Pohon Induk dengan zoom skala; satu format data modul untuk semua topik | pohon bisa dijelajahi sampai deep-dive di HP |
-| 2. Misi mitosis | siklus enam langkah, kuis, umpan balik miskonsepsi | misi selesai tanpa dibantu |
+| 1. Tiga modul pertama | satu format data untuk semua modul; pembelahan sel, induksi magnet, dan bentuk molekul, lengkap dengan enam langkah belajar, soal, dan uji akhir; kendali mouse, sentuh, dan keyboard | ketiganya bisa dipelajari sampai selesai di HP; modul ketiga selesai tanpa mengubah kode halaman modul |
+| **Uji 1** | **5 siswa, 1 guru per mata pelajaran** | **pasca-tes dibandingkan pra-tes; perbaiki sebelum lanjut** |
+| 2. Sembilan modul prioritas | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
 | 3. Akun dan skor | tamu, Kode Lanjut, penilaian server, lampu, leaderboard | skor tidak bisa dipalsukan; 36 tamu bisa masuk dari satu IP |
-| **Uji 1** | **5 siswa, 1 guru** | **pasca-tes dibandingkan pra-tes; perbaiki sebelum lanjut** |
-| 4. Hand tracking | kalibrasi, panel kamera, kursor tangan | kriteria Fase 3 di PDF |
-| 5. Landing dan panduan awal | parallax, 23 aturan, onboarding 5 langkah (langkah Vira menyusul di Fase 7) | siswa baru sampai ke misi pertama tanpa bantuan |
-| 6. Tiga modul percobaan lengkap | meiosis, induksi, molekul, penyegaran, Buku Lab | isi ditinjau guru; modul ketiga selesai tanpa mengubah kode mesin |
-| 7. Vira | tanya jawab, penyedia AI, Ajari Vira | kasus uji Bagian 10 PDF lulus |
-| 8. Hub dan QA | plaza, lampu kampus, aksesibilitas, performa, uji 2 | anggaran performa terukur |
-| 9. Sembilan modul prioritas | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
-| 10. Seluruh IPA SMA | 42 topik lainnya, bertahap per mata pelajaran | peta materi penuh |
+| 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel | kriteria Fase 3 di PDF |
+| 5. Panduan awal | onboarding 5 langkah (langkah Vira menyusul di Fase 6) | siswa baru sampai ke misi pertama tanpa bantuan |
+| 6. Vira | tanya jawab, penyedia AI, Ajari Vira | kasus uji Bagian 10 PDF lulus |
+| 7. Hub dan QA | plaza, lampu kampus, aksesibilitas, performa, uji 2 | anggaran performa terukur |
+| 8. Seluruh IPA SMA | 42 topik lainnya, bertahap per mata pelajaran | peta materi penuh |
 
-**Kalau waktu mepet** (misalnya untuk lomba), Fase 0 sampai 4 ditambah landing sederhana sudah menjadi demo utuh: satu dunia, satu misi, gestur, kuis, dan leaderboard.
+**Kalau waktu mepet** (misalnya untuk lomba), Fase 0, 1, 3, dan 4 sudah menjadi demo utuh: halaman depan, tiga modul, gestur, kuis, dan leaderboard.
 
 ## 9. Ukuran keberhasilan
 

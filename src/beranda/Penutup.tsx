@@ -13,10 +13,10 @@ export function Penutup() {
     <footer className="penutup">
       <motion.div className="penutup-teks" style={{ y: teks }}>
         <h2>Sekarang giliran tanganmu</h2>
-        <p>Buka percobaan gestur, nyalakan kamera, lalu jajarkan empat kromosom ke tengah.</p>
+        <p>Masuk ke dalam sel, salin DNA-nya, lalu belah selnya dengan gerakan tangan, mouse, atau sentuhan. Tiap gerakan kamu latih dulu sebelum misinya dimulai.</p>
         <div className="hero-aksi">
-          <a className="tombol" href="/spike-gestur.html">
-            Buka percobaan gestur
+          <a className="tombol" href="/jelajah-sel.html">
+            Masuk ke dalam sel
           </a>
           <a className="tombol kaca" href="#magnet">
             Kembali ke atas

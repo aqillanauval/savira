@@ -323,7 +323,7 @@ export function buatVira(awal: NamaPose = 'tunjuk') {
     const n = nilai
     const napas = Math.sin(waktu * 2.1)
     const s = sapaan >= 0 ? Math.min(1, sapaan / 0.85) : 1
-    const loncat = Math.sin(Math.PI * s) * 0.55
+    const loncat = Math.sin(Math.PI * s) * 0.34
     const gepeng = sapaan >= 0 ? Math.sin(s * Math.PI * 3) * 0.07 * (1 - s) : 0
     tubuh.position.y = n[13] * Math.abs(Math.sin(waktu * 5)) * 1.6 + loncat - n[11] * 0.42
     tubuh.rotation.set(0, sapaan >= 0 ? s * s * (3 - 2 * s) * Math.PI * 2 : 0, n[12])

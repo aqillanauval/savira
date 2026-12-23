@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { buatOneEuro, cubitBerikut, keLayar, rasioCubit, type Titik } from './tangan.ts'
+import { POSE, campurPose, titikTangan } from './contoh.ts'
+import { buatOneEuro, buatPenetap, cubitBerikut, keLayar, kenali, rasioCubit, type Isyarat, type Titik } from './tangan.ts'
 
 const tangan = (celah: number, skala = 1): Titik[] => {
   const t: Titik[] = Array.from({ length: 21 }, () => ({ x: 0, y: 0 }))
@@ -27,6 +28,7 @@ test('histeresis: getaran di antara dua ambang tidak melepas genggaman', () => {
 test('area kendali: tengah tetap tengah, tepi dijepit, x dicerminkan', () => {
   assert.deepEqual(keLayar({ x: 0.5, y: 0.5 }, 1000, 500), { x: 500, y: 250 })
   assert.deepEqual(keLayar({ x: 0, y: 1 }, 1000, 500), { x: 1000, y: 500 })
+  assert.deepEqual(keLayar({ x: 0.5, y: 0.75 }, 1000, 500, 0.7, 0.5), { x: 500, y: 500 })
 })
 
 test('One Euro meredam getar dan tetap mengejar gerakan besar', () => {
@@ -36,4 +38,45 @@ test('One Euro meredam getar dan tetap mengejar gerakan besar', () => {
   let akhir = 0
   for (let i = 60; i < 75; i++) akhir = f(600, i * 33)
   assert.ok(akhir > 570, `harus sampai dekat target dalam 0,5 detik, dapat ${akhir}`)
+})
+
+const SEMUA = Object.keys(POSE) as Isyarat[]
+/** Memutar tangan seperti pergelangan yang miring, lalu mencerminkannya untuk tangan kiri. */
+const miringkan = (t: Titik[], angguk: number, toleh: number, miring: number, kiri: boolean) =>
+  t.map(({ x, y, z = 0 }) => {
+    const [y1, z1] = [y * Math.cos(angguk) - z * Math.sin(angguk), y * Math.sin(angguk) + z * Math.cos(angguk)]
+    const [x1, z2] = [x * Math.cos(toleh) + z1 * Math.sin(toleh), z1 * Math.cos(toleh) - x * Math.sin(toleh)]
+    const [x2, y2] = [x1 * Math.cos(miring) - y1 * Math.sin(miring), x1 * Math.sin(miring) + y1 * Math.cos(miring)]
+    return { x: kiri ? -x2 : x2, y: y2, z: z2 }
+  })
+const baca = (t: Titik[], lama?: Isyarat) => kenali(t, rasioCubit(t), lama)
+
+test('keenam gerakan dikenali, juga saat pergelangannya miring dan dengan tangan kiri', () => {
+  for (const nama of SEMUA)
+    for (const kiri of [false, true])
+      for (const angguk of [-0.35, 0, 0.35])
+        for (const toleh of [-0.4, 0, 0.4])
+          for (const miring of [-0.35, 0, 0.35]) assert.equal(baca(miringkan(titikTangan(POSE[nama]), angguk, toleh, miring, kiri)), nama, `${nama} ${angguk} ${toleh} ${miring} ${kiri}`)
+})
+
+test('gerakan tetap dikenali saat titiknya bergetar', () => {
+  let acak = 7
+  const getar = () => (((acak = (acak * 16807) % 2147483647) / 2147483647) - 0.5) * 0.08
+  for (const nama of SEMUA)
+    for (let i = 0; i < 40; i++) assert.equal(baca(titikTangan(POSE[nama]).map(({ x, y, z = 0 }) => ({ x: x + getar(), y: y + getar(), z: z + getar() }))), nama)
+})
+
+test('jempol ke bawah bukan persetujuan', () => {
+  assert.equal(baca(titikTangan(POSE.jempol).map((p) => ({ ...p, y: -p.y }))), null)
+})
+
+test('tangan yang baru setengah menekuk tidak dipaksa menjadi gerakan lain', () => {
+  const setengah = baca(titikTangan(campurPose(POSE.telapak, POSE.kepal, 0.5)))
+  assert.ok(setengah === null || setengah === 'cubit', String(setengah))
+})
+
+test('gerakan yang hanya terlewati sekejap tidak dipakai', () => {
+  const tetapkan = buatPenetap(110, 260)
+  const urut: [Isyarat | null, number][] = [['telapak', 0], ['telapak', 120], ['cubit', 150], ['kepal', 200], ['kepal', 290], ['kepal', 320], [null, 350], ['kepal', 420], [null, 500], [null, 770]]
+  assert.deepEqual(urut.map(([i, t]) => tetapkan(i, t)), [null, 'telapak', 'telapak', 'telapak', 'telapak', 'kepal', 'kepal', 'kepal', 'kepal', null])
 })

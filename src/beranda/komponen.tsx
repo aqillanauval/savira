@@ -64,8 +64,8 @@ export const Lampu = ({ nyala, total = 5 }: { nyala: number; total?: number }) =
 
 const BENDA = { biologi: 'kromosom', fisika: 'magnet', kimia: 'molekul' } as const
 
-type PintuProps = { subjek: Subjek; nama: string; isi: string; modul: string; nyala: number; onLihat: () => void }
-export function PintuLab({ subjek, nama, isi, modul, nyala, onLihat }: PintuProps) {
+type PintuProps = { subjek: Subjek; nama: string; isi: string; modul: string; nyala: number; /** Halaman modulnya, kalau sudah ada. */ mulai?: string; onLihat: () => void }
+export function PintuLab({ subjek, nama, isi, modul, nyala, mulai, onLihat }: PintuProps) {
   const reduce = useReducedMotion()
   const rx = useSpring(0, pegas)
   const ry = useSpring(0, pegas)
@@ -98,13 +98,62 @@ export function PintuLab({ subjek, nama, isi, modul, nyala, onLihat }: PintuProp
           Mulai dari {modul}
           <Lampu nyala={nyala} />
         </span>
-        <a className="tombol kedua" href="#materi" onClick={onLihat}>
-          Lihat topik
-        </a>
+        <span className="pintu-aksi">
+          {mulai && (
+            <a className="tombol utama" href={mulai}>
+              Mulai belajar
+            </a>
+          )}
+          <a className="tombol kedua" href="#materi" onClick={onLihat}>
+            Lihat topik
+          </a>
+        </span>
       </div>
     </motion.article>
   )
 }
+
+type StatusOpsi = '' | 'terpilih' | 'benar' | 'keliru' | 'redup'
+type OpsiProps = { id: string; judul: string; teks: string[]; status: (i: number) => StatusOpsi; mati: (i: number) => boolean; onPilih: (i: number) => void }
+/** Empat kartu jawaban. Huruf, bentuk, dan tulisan statusnya selalu ikut, jadi warna bukan satu-satunya penanda. */
+export const Opsi = ({ id, judul, teks, status, mati, onPilih }: OpsiProps) => (
+  <div className="opsi" role="radiogroup" aria-labelledby={judul}>
+    {teks.map((t, i) => {
+      const h = 'ABCD'[i]
+      const s = status(i)
+      return (
+        <motion.button
+          key={h}
+          id={`${id}-${h}`}
+          type="button"
+          role="radio"
+          aria-checked={s === 'terpilih' || s === 'keliru'}
+          disabled={mati(i)}
+          className={`opsi-kartu ${h} ${s}`}
+          onClick={() => onPilih(i)}
+          animate={s === 'keliru' ? { x: [0, -6, 6, -4, 0] } : { x: 0 }}
+          transition={{ duration: 0.3 }}
+          whileTap={{ scale: 0.97 }}
+        >
+          <span className="huruf">
+            <span>{h}</span>
+          </span>
+          {t}
+          {s === 'benar' && (
+            <em>
+              <FontAwesomeIcon icon={faCircleCheck} aria-hidden /> Benar
+            </em>
+          )}
+          {s === 'keliru' && (
+            <em>
+              <FontAwesomeIcon icon={faCircleXmark} aria-hidden /> Belum tepat
+            </em>
+          )}
+        </motion.button>
+      )
+    })}
+  </div>
+)
 
 const OPSI = [
   { id: 'A', teks: 'Kromatid saudara', alasan: 'Kromatid saudara ditarik ke kutub yang berlawanan, jadi tiap sel anak mendapat salinan yang sama.' },
@@ -145,41 +194,14 @@ export function Kuis() {
         Pada anafase mitosis, bagian mana yang berpisah?
       </p>
 
-      <div className="opsi" role="radiogroup" aria-labelledby="tanya">
-        {OPSI.map((o) => {
-          const status = kunci ? (o.id === 'A' ? 'benar' : o.id === pilih ? 'keliru' : 'redup') : pilih === o.id ? 'terpilih' : ''
-          return (
-            <motion.button
-              key={o.id}
-              id={`opsi-${o.id}`}
-              type="button"
-              role="radio"
-              aria-checked={pilih === o.id}
-              disabled={kunci}
-              className={`opsi-kartu ${o.id} ${status}`}
-              onClick={() => setPilih(o.id)}
-              animate={status === 'keliru' ? { x: [0, -6, 6, -4, 0] } : { x: 0 }}
-              transition={{ duration: 0.3 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <span className="huruf">
-                <span>{o.id}</span>
-              </span>
-              {o.teks}
-              {status === 'benar' && (
-                <em>
-                  <FontAwesomeIcon icon={faCircleCheck} aria-hidden /> Benar
-                </em>
-              )}
-              {status === 'keliru' && (
-                <em>
-                  <FontAwesomeIcon icon={faCircleXmark} aria-hidden /> Belum tepat
-                </em>
-              )}
-            </motion.button>
-          )
-        })}
-      </div>
+      <Opsi
+        id="opsi"
+        judul="tanya"
+        teks={OPSI.map((o) => o.teks)}
+        status={(i) => (kunci ? (i === 0 ? 'benar' : OPSI[i].id === pilih ? 'keliru' : 'redup') : OPSI[i].id === pilih ? 'terpilih' : '')}
+        mati={() => kunci}
+        onPilih={(i) => setPilih(OPSI[i].id)}
+      />
 
       <div className="kuis-kaki">
         <Tiga isi="vira" className="kuis-vira" pose={kunci ? (benar ? 'sorak' : 'tunjuk') : petunjuk ? 'tunjuk' : 'pikir'} lihat={!kunci && pilih ? `opsi-${pilih}` : undefined} />

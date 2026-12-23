@@ -1,13 +1,14 @@
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { cancelFrame, frame, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 /** Gulir roda dan touchpad dihaluskan; layar sentuh tetap memakai gulir bawaan.
- *  Lenis sendiri mematikan peredamnya saat pengguna meminta gerak dikurangi. */
-export function useGulirHalus() {
+ *  Lenis sendiri mematikan peredamnya saat pengguna meminta gerak dikurangi.
+ *  `jangkar`: tautan # menggulir halus. Halaman modul memakai # untuk berpindah tampilan. */
+export function useGulirHalus(jangkar = true) {
   useEffect(() => {
-    const lenis = new Lenis({ lerp: 0.1, anchors: { duration: 1.4 } })
+    const lenis = new Lenis({ lerp: 0.1, anchors: jangkar && { duration: 1.4 } })
     // "setup" berjalan sebelum Motion membaca posisi gulir, jadi keduanya sebingkai.
     const detak = ({ timestamp }: { timestamp: number }) => lenis.raf(timestamp)
     frame.setup(detak, true)
@@ -15,7 +16,32 @@ export function useGulirHalus() {
       cancelFrame(detak)
       lenis.destroy()
     }
-  }, [])
+  }, [jangkar])
+}
+
+/** Kertas terang atau gelap. Pilihannya ikut terbawa ke halaman lain. */
+export function useTema() {
+  const [gelap, setGelap] = useState(() => {
+    try {
+      const lama = localStorage.getItem('savira:tema')
+      if (lama) return lama === 'gelap'
+    } catch {
+      // Penyimpanan diblokir: ikuti peranti saja.
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+  })
+  useEffect(() => {
+    document.documentElement.dataset.theme = gelap ? 'dark' : 'light'
+  }, [gelap])
+  const balik = () => {
+    setGelap(!gelap)
+    try {
+      localStorage.setItem('savira:tema', gelap ? 'terang' : 'gelap')
+    } catch {
+      // Tetap berganti untuk kunjungan ini.
+    }
+  }
+  return [gelap, balik] as const
 }
 
 type LapisProps = { jarak: number; putar?: number; className?: string; children: ReactNode }

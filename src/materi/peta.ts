@@ -46,7 +46,7 @@ export const PETA: Topik[] = [
   // Kelas XI
   t('Se', 'Struktur sel', 'Struktur sel dan organel', 'biologi', ['XI'], 'lab3d', 3, 'Buka sel lapis demi lapis dan tempatkan organel di posisinya.'),
   t('Tm', 'Transpor membran', 'Transpor membran dan osmosis', 'biologi', ['XI'], 'lab3d', 2, 'Tarik molekul melintasi membran dan cari mana yang butuh energi.'),
-  t('Pm', 'Pembelahan sel', 'Pembelahan sel: mitosis dan meiosis', 'biologi', ['XI'], 'lab3d', 1, 'Pisahkan kromosom dengan tangan, lalu bandingkan mitosis dan meiosis.'),
+  t('Pm', 'Pembelahan sel', 'Pembelahan sel: mitosis dan meiosis', 'biologi', ['XI'], 'lab3d', 1, 'Pisahkan kromosomnya sendiri, lalu bandingkan mitosis dan meiosis.'),
   t('Sp', 'Sintesis protein', 'Sintesis protein: transkripsi dan translasi', 'biologi', ['XI'], 'lab3d', 2, 'Salin gen menjadi mRNA, lalu rangkai asam amino di ribosom.'),
   t('Jr', 'Jaringan', 'Jaringan tumbuhan dan hewan', 'biologi', ['XI'], 'lab3d', 3, 'Putar irisan akar, batang, dan kulit, lalu tebak jaringannya.', true),
   t('Or', 'Sistem organ', 'Sistem organ: gerak, pencernaan, peredaran darah, pernapasan, ekskresi, saraf dan hormon, imun, reproduksi', 'biologi', ['XI'], 'lab3d', 3, 'Ikuti aliran darah, udara, dan sinyal saraf di dalam tubuh.'),

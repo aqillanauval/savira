@@ -198,6 +198,14 @@ h2 {
   border-radius: 50%;
   background: var(--bola) center / 100% 100%;
 }
+.pintu-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.kartu-teks > .tombol {
+  margin-top: 22px;
+}
 .pintu-modul {
   display: grid;
   color: var(--text);
