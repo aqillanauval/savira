@@ -20,6 +20,7 @@ Keputusan yang menyimpang dari master prompt atau yang akan memengaruhi fase ber
 
 | Topik | Yang perlu diputuskan | Tenggat |
 | --- | --- | --- |
+| Arah gaya | Pemilik ingin mengubah hero, warna, huruf, serta kartu dan kuis. Tiga varian dibandingkan di contoh gaya: Es (awal), Kertas (gambar 1 sampai 3), Semesta (gambar 6 sampai 8). Setelah dipilih, DESIGN.md dan `tokens.css` mengikuti, lalu `varian.css` dan font yang kalah dihapus | Sebelum Fase 1 |
 | Penyedia AI untuk Vira | Ketentuan Gemini API melarang aplikasi untuk pengguna di bawah 18 tahun. OpenAI dan Anthropic mengizinkan dengan syarat, tetapi baru dibaca lewat ringkasan pencarian. Baca ketentuan aslinya sebelum memilih | Sebelum fase Vira |
 | Akun tamu Supabase | Batas bawaan login anonim 30 per jam per alamat IP. Satu kelas di Wi-Fi sekolah bisa melewatinya | Sebelum fase akun |
 | Nama maskot | "Vira" menunggu konfirmasi pemilik | Sebelum rilis |

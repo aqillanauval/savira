@@ -41,7 +41,7 @@ const fibre = (points: THREE.Vector3[], r: number) =>
   new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 28, r, 5)
 
 const membrane = {
-  uniforms: { uTime: { value: 0 } },
+  uniforms: { uTime: { value: 0 }, uHangat: { value: 0 } },
   vertexShader: `
     uniform float uTime; varying vec3 vN; varying vec3 vV;
     void main() {
@@ -51,17 +51,18 @@ const membrane = {
       gl_Position = projectionMatrix * mv;
     }`,
   fragmentShader: `
-    varying vec3 vN; varying vec3 vV;
+    uniform float uHangat; varying vec3 vN; varying vec3 vV;
     void main() {
       float rim = pow(1. - abs(dot(normalize(vN), normalize(vV))), 2.4);
-      float warm = smoothstep(.1, .9, vN.x * .75 + vN.y * .55);
-      vec3 col = mix(vec3(.16, .55, 1.), vec3(1., .82, .62), warm * .85);
+      float warm = smoothstep(.1 - uHangat * .5, .9, vN.x * .75 + vN.y * .55);
+      vec3 col = mix(vec3(.16, .55, 1.), vec3(1., .82 - uHangat * .12, .62 - uHangat * .18), warm * .85);
+      rim *= 1. + uHangat * (warm - .35);
       gl_FragColor = vec4(col * (.35 + rim * 1.25), .05 + rim * .8);
       #include <colorspace_fragment>
     }`,
 }
 
-function Cell({ still, labels, onSiap }: { still: boolean; labels: RefObject<(HTMLElement | null)[]>; onSiap: () => void }) {
+function Cell({ still, labels, hangat, onSiap }: { still: boolean; labels: RefObject<(HTMLElement | null)[]>; hangat: boolean; onSiap: () => void }) {
   const group = useRef<THREE.Group>(null!)
   const shell = useRef<THREE.ShaderMaterial>(null!)
   const spin = useRef({ x: 0.12, y: -0.42, vx: 0, vy: 0, held: false })
@@ -167,6 +168,7 @@ function Cell({ still, labels, onSiap }: { still: boolean; labels: RefObject<(HT
       if (still && Math.abs(s.vy) > 0.0002) invalidate()
     }
     group.current.rotation.set(s.x, s.y, 0)
+    shell.current.uniforms.uHangat.value = hangat ? 1 : 0
     if (!still) shell.current.uniforms.uTime.value = clock.elapsedTime * 0.7
     LABELS.forEach((l, i) => {
       const el = labels.current[i]
@@ -241,7 +243,7 @@ function Cell({ still, labels, onSiap }: { still: boolean; labels: RefObject<(HT
   )
 }
 
-export default function SelMetafase({ still }: { still: boolean }) {
+export default function SelMetafase({ still, hangat }: { still: boolean; hangat: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const labels = useRef<(HTMLElement | null)[]>([])
   const [visible, setVisible] = useState(true)
@@ -262,9 +264,9 @@ export default function SelMetafase({ still }: { still: boolean }) {
       >
         <hemisphereLight args={['#dff1ff', '#2a3f7a', 1.1]} />
         <directionalLight position={[-3, 4, 5]} intensity={1.6} color="#dff1ff" />
-        <directionalLight position={[4, 2.5, -3]} intensity={3.2} color="#ffcf9e" />
+        <directionalLight position={[4, 2.5, -3]} intensity={hangat ? 7 : 3.2} color="#ffcf9e" />
         <pointLight position={[-3, -2, -2]} intensity={14} color="#2f86ee" />
-        <Cell still={still} labels={labels} onSiap={onSiap} />
+        <Cell still={still} labels={labels} hangat={hangat} onSiap={onSiap} />
       </Canvas>
       {LABELS.map((l, i) => (
         <span key={l.text} className="sel-label" aria-hidden ref={(el) => void (labels.current[i] = el)}>

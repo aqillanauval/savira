@@ -14,6 +14,7 @@ h2,
 .pintu h3,
 .kuis-tanya,
 .contoh-display {
+  font-family: var(--font-judul);
   font-stretch: 62%;
   font-weight: 850;
   line-height: 1;
@@ -83,6 +84,12 @@ h2,
 }
 .chip:hover {
   background: color-mix(in srgb, var(--sky) 28%, transparent);
+}
+
+/* Hanya dipakai varian Semesta */
+.depan,
+.pemilih {
+  display: none;
 }
 
 /* Hero: selalu gelap */
@@ -759,6 +766,7 @@ h2 {
 }
 .nomor {
   width: 1.4em;
+  font-family: var(--font-judul);
   font-size: 1.75rem;
   font-stretch: 62%;
   font-weight: 850;
@@ -922,6 +930,27 @@ h2 {
   background: var(--surface);
   font-size: 0.9375rem;
 }
+.pilih-gaya {
+  display: flex;
+  gap: 2px;
+}
+.pilih-gaya button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+.setelan button {
+  border-radius: var(--r-pil);
+}
+.pilih-gaya button[aria-checked='true'] {
+  background: var(--aksen);
+  color: var(--di-aksen);
+}
 .setelan label {
   display: flex;
   align-items: center;
@@ -1000,13 +1029,17 @@ h2 {
     padding: 6px 26px;
   }
   .setelan {
-    position: static;
-    justify-content: center;
-    width: fit-content;
-    margin: -80px auto 40px;
-    white-space: nowrap;
+    right: 12px;
+    bottom: 10px;
+    left: 12px;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px;
   }
-  .setelan input {
-    width: 76px;
+  .setelan label {
+    display: none;
+  }
+  .setelan .chip {
+    padding: 0 12px;
   }
 }

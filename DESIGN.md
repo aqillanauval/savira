@@ -2,7 +2,7 @@
 
 Panduan tampilan SAVIRA. Nilai yang berlaku ada di [tokens.css](src/design/tokens.css); dokumen ini menjelaskan asal dan alasannya. Contoh hidupnya: `npm run dev`, lalu buka `http://localhost:5173`.
 
-**Status:** menunggu persetujuan contoh gaya (style tile).
+**Status:** arah gaya sedang dipilih. Isi dokumen ini menjelaskan varian Es; varian Kertas dan Semesta ada di [varian.css](src/style-tile/varian.css).
 
 **Perlu dikonfirmasi pemilik:** nama maskot "Vira". Sampai ada keputusan lain, nama ini dipakai di seluruh aplikasi.
 

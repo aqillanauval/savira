@@ -39,6 +39,7 @@
   --bayang-keras: var(--geser) var(--geser) 0 var(--bayang);
 
   --font-ui: 'Archivo Variable', system-ui, sans-serif;
+  --font-judul: 'Archivo Variable', system-ui, sans-serif;
   --font-sinema: 'Bodoni Moda Variable', 'Times New Roman', serif;
 
   --t-1: 1rem;
