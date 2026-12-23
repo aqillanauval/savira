@@ -1,54 +1,55 @@
-/* Sumber angka: sampling piksel maskot dan referensi, lihat DESIGN.md.
+/* Satu gaya untuk seluruh SAVIRA: poster lab di atas kertas. Lihat DESIGN.md.
    Pasangan teks dan latar diuji otomatis di kontras.test.ts. */
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
 
 :root {
-  --navy: #082662;
-  --ink: #04143a;
-  --blue: #1967d6;
-  --sky: #6cc4f8;
-  --cyan: #99f2ff;
-  --kuning: #fec633;
+  --ink: #1f1c1d;
   --white: #ffffff;
 
-  --biologi: #8fddbf;
-  --kimia: #f6cc62;
-  --fisika: #7377fc;
-  --benar: #3ccb8f;
-  --keliru: #ffb3a8;
-  --coral: #f66554;
-
-  --malam: #071230;
-  --malam-kartu: #0f1d45;
-  --malam-teks: #e6eeff;
-  --malam-redup: #9fb3dc;
-
-  --bg: #e8f4fe;
-  --surface: #ffffff;
-  --text: #04143a;
-  --text-redup: #46608f;
-  --outline: #082662;
-  --bayang: #082662;
+  --bg: #f3eee3;
+  --surface: #fffcf4;
+  --text: #1f1c1d;
+  --text-redup: #5f5852;
+  --outline: #1f1c1d;
+  --bayang: #1f1c1d;
   --aksen: #1967d6;
   --di-aksen: #ffffff;
 
-  --brutal-intensity: 1;
-  --border: calc(1px + 1.5px * var(--brutal-intensity)) solid var(--outline);
-  --geser: calc(5px * var(--brutal-intensity));
-  --bayang-keras: var(--geser) var(--geser) 0 var(--bayang);
+  --biologi: #8ed1ab;
+  --fisika: #8f8bff;
+  --kimia: #f6cc62;
+  --kuning: #fec633;
+  --coral: #f66554;
+  --sky: #7cc9f7;
+  --benar: #3ccb8f;
+  --keliru: #ffb3a8;
 
-  --font-ui: 'Archivo Variable', system-ui, sans-serif;
-  --font-judul: 'Archivo Variable', system-ui, sans-serif;
+  /* Latar tiap kedalaman di pembuka, dan titik cetaknya. Dibaca juga oleh Panggung.tsx. */
+  --latar-sel: #c6e6d0;
+  --latar-molekul: #c5e4f5;
+  --titik-3d: #d9d1c0;
+
+  --border: 3px solid var(--outline);
+  --geser: 7px;
+  --bayang-keras: var(--geser) var(--geser) 0 var(--bayang);
+  /* Gambar, bukan gradien: shader gradiennya perlu sekitar 250 ms saat pertama dilukis. */
+  --titik-tinta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='1.5' fill='%231f1c1d' fill-opacity='.16'/%3E%3C/svg%3E") 0 0 / 14px 14px;
+  --titik: var(--titik-tinta);
+
+  /* Bola lampu kemajuan. Gambar datar: gradien radial di sini membuat gulir pertama tersendat setengah detik. */
+  --bola: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2333a4f8'/%3E%3Ccircle cx='44' cy='43' r='37' fill='%2399dcff'/%3E%3Ccircle cx='36' cy='33' r='13' fill='%23fff'/%3E%3C/svg%3E");
+
+  --font-ui: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-judul: 'Anton', Impact, sans-serif;
 
   --t-1: 1rem;
   --t-2: 1.25rem;
   --t-3: clamp(1.4rem, 1.25rem + 0.6vw, 1.75rem);
   --t-4: clamp(2.1rem, 1.6rem + 2.2vw, 3.4rem);
-  --t-5: clamp(2.9rem, 1.7rem + 5vw, 6rem);
 
-  --r-kecil: 8px;
-  --r-kartu: 16px;
-  --r-pil: 999px;
+  --r-kecil: 4px;
+  --r-kartu: 6px;
 
   --d-mikro: 120ms;
   --d-kecil: 200ms;
@@ -57,20 +58,20 @@
 }
 
 [data-theme='dark'] {
-  --biologi: #8ccbb3;
-  --kimia: #e5c477;
-  --fisika: #8d90f2;
-  --benar: #54c295;
-  --keliru: #eba79d;
+  --bg: #1b1819;
+  --surface: #2a2627;
+  --text: #f3eee3;
+  --text-redup: #bdb4a8;
+  --outline: #f3eee3;
+  --bayang: #6f6860;
+  --aksen: #7cc9f7;
+  --di-aksen: #1f1c1d;
 
-  --bg: #071230;
-  --surface: #0f1d45;
-  --text: #e6eeff;
-  --text-redup: #9fb3dc;
-  --outline: #7c98d8;
-  --bayang: #1d4594;
-  --aksen: #5cb3f6;
-  --di-aksen: #04143a;
+  --latar-sel: #1c3227;
+  --latar-molekul: #182c3a;
+  --titik-3d: #35302f;
+
+  --titik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='1.5' fill='%23f3eee3' fill-opacity='.1'/%3E%3C/svg%3E") 0 0 / 14px 14px;
 }
 
 *,

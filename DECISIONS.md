@@ -52,16 +52,42 @@ Jeda 250 ms pada kunjungan pertama adalah Chrome yang menyusun shader gambar 2D.
 
 **Belum diuji:** HP sungguhan, touchpad, layar 120 Hz, dan laptop RAM 4 GB.
 
+## Satu gaya dan maskot 3D, 23 Desember 2026
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Gaya | Kertas untuk semua halaman; lapisan angkasa, Instrument Serif, dan Archivo dihapus | Permintaan pemilik. Menggantikan usulan Gabungan di atas |
+| Maskot dan logo | Dibuat ulang sebagai model 3D dari kode | Permintaan pemilik. Menggantikan aturan lama "jangan menggambar ulang maskot". Tanpa berkas model, jadi tidak ada unduhan tambahan selain kodenya |
+| Orbit di badan Vira | Tidak dibawa ke versi 3D; atom kecil di jarinya tetap | Orbit terbaca sebagai tema angkasa |
+| Tampilan 3D kecil | Satu konteks WebGL melukis semuanya, dan hanya yang terlihat di layar | Peramban membatasi jumlah konteks, dan laptop sekolah umumnya memakai grafis terintegrasi |
+| Potret | Gambar diam dirender dari model yang sama lewat `npm run potret` | Tampil sebelum 3D siap dan di peramban tanpa WebGL |
+
+### Kehalusan gulir setelah perubahan
+
+Cara ukurnya sama dengan tabel sebelumnya, build produksi.
+
+| Kondisi | Bingkai di atas 20 ms | Terlama |
+| --- | --- | --- |
+| Kunjungan pertama, tiga kali ukur | 4 sampai 7 dari sekitar 1.130 | 100 sampai 233 ms |
+| Kunjungan berikutnya | 0 dari 1.135 | 17 ms |
+| CPU diperlambat 4 kali | 493 dari 833 | 233 ms |
+
+Pada CPU yang diperlambat, hasilnya lebih berat daripada versi sebelumnya (terlama 133 ms): separuh bingkai berjalan sekitar 30 per detik.
+
+Dua hal yang dipelajari dari jeda pertama, yang awalnya sampai 617 ms:
+
+- Penyebab terbesarnya gradien radial pada bola lampu kemajuan yang lebarnya hanya belasan piksel, bukan 3D. Diganti gambar datar, jedanya di bagian Lab turun menjadi 150 ms.
+- Model 3D kecil digambar sekali di belakang layar setelah pembuka siap. Tanpa itu ada 9 sampai 14 bingkai lambat.
+
 ## Terbuka
 
 | Topik | Yang perlu diputuskan | Tenggat |
 | --- | --- | --- |
-| Arah gaya | Setujui Gabungan di halaman depan. Setelah itu `tokens.css` mengikuti dan Archivo dihapus | Sebelum Fase 1 |
 | Peta 54 topik | Guru memeriksa topik yang kurang dan kelas tiap topik. Dokumen kurikulum resmi belum bisa dibuka | Sebelum Fase 9 |
 | Penyedia AI untuk Vira | Ketentuan Gemini API melarang aplikasi untuk pengguna di bawah 18 tahun. OpenAI dan Anthropic mengizinkan dengan syarat, tetapi baru dibaca lewat ringkasan pencarian. Baca ketentuan aslinya sebelum memilih | Sebelum fase Vira |
 | Akun tamu Supabase | Batas bawaan login anonim 30 per jam per alamat IP. Satu kelas di Wi-Fi sekolah bisa melewatinya | Sebelum fase akun |
 | Nama maskot | "Vira" menunggu konfirmasi pemilik | Sebelum rilis |
-| Berkas logo asli | Vektor atau PNG transparan | Sebelum rilis |
+| Logo untuk cetak | Versi vektor dari logo 3D | Sebelum rilis |
 | Pemeriksa materi | Satu guru per mata pelajaran. Sampai diperiksa, isi ditandai `reviewStatus: "needs-review"` | Sebelum uji siswa |
 | Izin uji siswa | Persetujuan sekolah dan orang tua | Sebelum uji siswa |
 
@@ -85,6 +111,10 @@ Pertanyaannya: apakah cubit lalu geser cukup andal dan cepat di laptop kelas men
 ## Lighthouse
 
 ### Halaman depan sekarang
+
+Setelah maskot 3D, simulasi HP diukur dua kali: performa 59 dan 62, aksesibilitas 100, LCP 2,8 dan 2,5 detik, CLS 0, Total Blocking Time 4,0 detik. Desktop diukur sekali: performa 72, aksesibilitas 100. Target 80 di HP **belum tercapai**.
+
+### Halaman depan sebelum maskot 3D
 
 Lima kali pengukuran selama perbaikan: performa 57 sampai 60, aksesibilitas 100, praktik baik 100, LCP 2,4 sampai 2,6 detik, CLS 0 sampai 0,002, Total Blocking Time 5,3 sampai 7,9 detik.
 

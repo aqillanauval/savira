@@ -8,13 +8,12 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "potret": "node scripts/potret.mjs",
     "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource/anton": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",

@@ -1,7 +1,5 @@
-import { easeInOut, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { easeInOut, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react'
-import type { Subjek } from '../materi/peta.ts'
-import { Spesimen } from './gambar.tsx'
 import { Magnetik } from './komponen.tsx'
 import { TANDA, bacaUkuran, pangkatPada } from './skala.ts'
 
@@ -12,14 +10,28 @@ class Jaga extends Component<{ children: ReactNode }, { gagal: boolean }> {
   state = { gagal: false }
   static getDerivedStateFromError = () => ({ gagal: true })
   render() {
-    return this.state.gagal ? <p className="tanpa-3d">Model 3D tidak bisa ditampilkan di peramban ini.</p> : this.props.children
+    return this.state.gagal ? (
+      <div className="tanpa-3d">
+        <img src="/brand/vira-tunjuk.webp" alt="Vira, robot ilmuwan kecil" />
+        <p>Model 3D tidak bisa ditampilkan di peramban ini.</p>
+      </div>
+    ) : (
+      this.props.children
+    )
   }
 }
 
-const PILIHAN: { ke: string; subjek: Subjek; nama: string }[] = [
-  { ke: '#magnet', subjek: 'fisika', nama: 'Magnet' },
-  { ke: '#sel', subjek: 'biologi', nama: 'Sel' },
-  { ke: '#molekul', subjek: 'kimia', nama: 'Molekul' },
+const PILIHAN = [
+  { ke: '#magnet', gambar: 'magnet', lebar: 55, nama: 'Magnet' },
+  { ke: '#sel', gambar: 'kromosom', lebar: 69, nama: 'Sel' },
+  { ke: '#molekul', gambar: 'molekul', lebar: 54, nama: 'Molekul' },
+]
+
+/** Kata Vira di tiap kedalaman. Mengetuk balonnya memunculkan yang berikutnya. */
+const KATA = [
+  ['Hai, aku Vira! Seret magnetnya keluar masuk kumparan.', 'Makin cepat magnetnya kamu gerakkan, makin terang lampunya.', 'Gulir ke bawah, kita masuk ke bola lampunya.'],
+  ['Seret selnya. Ada empat kromosom berjejer di tengah.', 'Merah dari ibu, biru dari ayah.'],
+  ['Putar molekulnya. Bisa temukan dua pasang elektron bebas?', 'Bola merah itu oksigen, bola putih itu hidrogen.'],
 ]
 
 // Panjang gulir dalam svh. Harus sama dengan tinggi .selam dan letak jangkar di selam.css.
@@ -57,12 +69,50 @@ function Bab({ dalam, ke, className, children }: { dalam: MotionValue<number>; k
   )
 }
 
-export function Selam() {
+/** Kata "pegang" yang benar-benar bisa dipegang. */
+function UbinPegang() {
+  // Di layar sentuh hanya bisa ditarik ke samping, supaya jari tetap bisa menggulir.
+  const [halus] = useState(() => window.matchMedia('(pointer: fine)').matches)
+  return (
+    <>
+      <span className="sr">pegang</span>
+      <span className="ubin-baris" aria-hidden>
+        {[...'pegang'].map((h, i) => (
+          <motion.b
+            key={i}
+            className="ubin"
+            initial={{ y: -40, rotate: i % 2 ? 14 : -14, opacity: 0 }}
+            animate={{ y: 0, rotate: i % 2 ? 2.5 : -2.5, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 15, delay: 0.15 + i * 0.05 }}
+            drag={halus || 'x'}
+            dragSnapToOrigin
+            dragTransition={{ bounceStiffness: 420, bounceDamping: 14 }}
+            whileHover={{ y: -8, rotate: i % 2 ? -4 : 4, transition: { type: 'spring', stiffness: 500, damping: 14 } }}
+            whileDrag={{ scale: 1.14, zIndex: 2 }}
+          >
+            {h}
+          </motion.b>
+        ))}
+      </span>
+    </>
+  )
+}
+
+export function Selam({ gelap }: { gelap: boolean }) {
   const still = useReducedMotion() ?? false
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const licin = useTransform(scrollYProgress, HENTI, JEDA, { ease: easeInOut })
   const dalam = useTransform(() => (still ? Math.round(licin.get()) : licin.get()))
+  const [bab, setBab] = useState(0)
+  const [kata, setKata] = useState(0)
+  const gelembung = useRef<HTMLButtonElement>(null)
+  const sapa = useRef(() => {})
+  useMotionValueEvent(dalam, 'change', (v) => {
+    if (Math.round(v) === bab) return
+    setBab(Math.round(v))
+    setKata(0)
+  })
 
   const px = useMotionValue(0)
   const py = useMotionValue(0)
@@ -78,15 +128,8 @@ export function Selam() {
   const baris2 = useTransform(() => pergi.get() * -155)
   const baris3 = useTransform(() => pergi.get() * -90)
   const badan = useTransform(() => pergi.get() * -50)
-  const debuX = useTransform(() => sx.get() * -10)
-  const debuY = useTransform(() => sy.get() * -8 - (still ? 0 : dalam.get() * 60))
-  const depanX = useTransform(() => sx.get() * 34)
-  const depanY = useTransform(() => sy.get() * 20 + pergi.get() * 90)
-  const viraX = useTransform(() => sx.get() * 26 + pergi.get() * 120)
-  const viraY = useTransform(() => sy.get() * 16 + pergi.get() * 420)
-  // Saat lembar kertas naik, adegan ikut naik lebih pelan dan meredup.
+  // Saat lembar kertas naik, adegan ikut naik lebih pelan.
   const naik = useTransform(scrollYProgress, [HENTI[5], 1], ['0%', still ? '0%' : '-16%'])
-  const redup = useTransform(scrollYProgress, [HENTI[5], 1], [0, 0.7])
 
   const [siap, setSiap] = useState(false)
   useEffect(() => {
@@ -99,7 +142,6 @@ export function Selam() {
     <section
       ref={ref}
       className="selam"
-      data-gaya="semesta"
       onPointerMove={(e) => {
         if (still || e.pointerType !== 'mouse') return
         px.set(e.clientX / window.innerWidth - 0.5)
@@ -111,23 +153,23 @@ export function Selam() {
       <i id="molekul" className="jangkar" />
       <div className="selam-layar">
         <motion.div className="selam-isi" style={{ y: naik }}>
-          <motion.div className="debu" style={{ x: debuX, y: debuY }} aria-hidden />
           <Jaga>
             {siap ? (
               <Suspense fallback={<div className="sel" />}>
-                <Panggung dalam={dalam} arah={{ x: sx, y: sy }} still={still} />
+                <Panggung dalam={dalam} arah={{ x: sx, y: sy }} still={still} gelap={gelap} gelembung={gelembung} sapa={sapa} />
               </Suspense>
             ) : (
               <div className="sel" />
             )}
           </Jaga>
-          <motion.div className="depan" style={{ x: depanX, y: depanY }} aria-hidden />
 
           <motion.div className="hero-teks" style={{ opacity: heroTampak, visibility: heroAda }}>
             <h1>
               <motion.span style={{ y: baris1 }}>Sains yang </motion.span>
               <motion.span style={{ y: baris2 }}>bisa kamu </motion.span>
-              <motion.span style={{ y: baris3 }}>pegang</motion.span>
+              <motion.span style={{ y: baris3 }}>
+                <UbinPegang />
+              </motion.span>
             </h1>
             <motion.div style={{ y: badan }}>
               <p>Semua Biologi, Fisika, dan Kimia SMA, dari kelas X sampai XII. Pakai tangan, mouse, atau layar sentuh.</p>
@@ -144,36 +186,39 @@ export function Selam() {
               <nav className="pemilih" aria-label="Selami model">
                 {PILIHAN.map((p) => (
                   <a key={p.ke} href={p.ke}>
-                    <Spesimen subjek={p.subjek} /> {p.nama}
+                    <img src={`/brand/${p.gambar}.webp`} alt="" width={p.lebar} height="54" /> {p.nama}
                   </a>
                 ))}
               </nav>
             </motion.div>
           </motion.div>
 
-          <Bab dalam={dalam} ke={1} className="kanan">
+          <Bab dalam={dalam} ke={1} className="sel-teks">
             <h2>Menembus cahaya, masuk ke dalam sel</h2>
             <p>Kromosomnya sedang berjejer di tengah, siap dipisahkan. Seret sel ini untuk melihatnya dari sisi lain.</p>
           </Bab>
-          <Bab dalam={dalam} ke={2} className="kiri">
+          <Bab dalam={dalam} ke={2} className="molekul-teks">
             <h2>Sampai ke satu molekul air</h2>
             <p>Sebagian besar isi sel adalah air. Dua atom hidrogennya membentuk sudut 104,5° dengan oksigen di tengah.</p>
           </Bab>
 
-          <motion.img
-            className="hero-vira"
-            src="/brand/vira.webp"
-            alt="Vira, robot ilmuwan kecil, menunjuk ke model"
-            width="800"
-            height="604"
-            style={{ x: viraX, y: viraY, opacity: heroTampak }}
-          />
+          <button
+            ref={gelembung}
+            type="button"
+            className="kata-vira"
+            onClick={() => {
+              sapa.current()
+              setKata((k) => (k + 1) % KATA[bab].length)
+            }}
+          >
+            <span aria-live="polite">{KATA[bab][kata]}</span>
+            <small>Ketuk untuk lanjut</small>
+          </button>
           <Penggaris dalam={dalam} />
           <motion.p className="hero-petunjuk" style={{ opacity: heroTampak }}>
             Gulir untuk menyelam, seret untuk memutar
           </motion.p>
         </motion.div>
-        <motion.div className="selam-redup" style={{ opacity: redup }} aria-hidden />
       </div>
     </section>
   )

@@ -19,6 +19,8 @@ npm run dev
 | `http://localhost:5173/gaya.html` | Warna, huruf, loader, dan lencana |
 | `http://localhost:5173/spike-gestur.html` | Percobaan cubit dan geser |
 
+Setelah mengubah model 3D, perbarui gambar diamnya selagi `npm run dev` berjalan: `npm run potret`.
+
 ## Memeriksa
 
 ```sh

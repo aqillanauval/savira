@@ -13,11 +13,11 @@ import {
   faSignal,
   faStar,
 } from '@fortawesome/free-solid-svg-icons'
-import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
+import { AnimatePresence, animate, motion, useReducedMotion, useSpring } from 'motion/react'
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type PointerEvent, type ReactNode } from 'react'
 import type { Subjek } from '../materi/peta.ts'
-import { KerangkaTangan, Spesimen } from './gambar.tsx'
-import { Lapis } from './gerak.tsx'
+import { KerangkaTangan } from './gambar.tsx'
+import { Tiga } from './Tiga.tsx'
 
 const pegas = { type: 'spring', stiffness: 300, damping: 24 } as const
 const pointerHalus = () => window.matchMedia('(pointer: fine)').matches
@@ -62,23 +62,20 @@ export const Lampu = ({ nyala, total = 5 }: { nyala: number; total?: number }) =
   </motion.span>
 )
 
+const BENDA = { biologi: 'kromosom', fisika: 'magnet', kimia: 'molekul' } as const
+
 type PintuProps = { subjek: Subjek; nama: string; isi: string; modul: string; nyala: number; onLihat: () => void }
 export function PintuLab({ subjek, nama, isi, modul, nyala, onLihat }: PintuProps) {
   const reduce = useReducedMotion()
   const rx = useSpring(0, pegas)
   const ry = useSpring(0, pegas)
-  const mx = useMotionValue(50)
-  const my = useMotionValue(20)
-  const sorot = useMotionTemplate`radial-gradient(260px circle at ${mx}% ${my}%, rgb(255 255 255 / .5), transparent 70%)`
   const gerak = (e: PointerEvent<HTMLElement>) => {
     if (reduce || e.pointerType !== 'mouse') return
     const r = e.currentTarget.getBoundingClientRect()
     const px = (e.clientX - r.left) / r.width
     const py = (e.clientY - r.top) / r.height
-    mx.set(px * 100)
-    my.set(py * 100)
-    ry.set((px - 0.5) * 12)
-    rx.set((0.5 - py) * 8)
+    ry.set((px - 0.5) * 7)
+    rx.set((0.5 - py) * 5)
   }
   const lepas = () => {
     rx.set(0)
@@ -91,11 +88,8 @@ export function PintuLab({ subjek, nama, isi, modul, nyala, onLihat }: PintuProp
       onPointerMove={gerak}
       onPointerLeave={lepas}
     >
-      <motion.div className="sorot" style={{ background: sorot }} />
       <div className="jendela">
-        <Lapis jarak={34}>
-          <Spesimen subjek={subjek} />
-        </Lapis>
+        <Tiga isi={BENDA[subjek]} />
       </div>
       <h3>{nama}</h3>
       <p>{isi}</p>
@@ -119,14 +113,18 @@ const OPSI = [
   { id: 'D', teks: 'Membran sel', alasan: 'Membran sel baru membelah saat sitokinesis. Pada anafase, yang berpisah adalah kromatid saudara.' },
 ]
 
+const PETUNJUK = 'Ingat akhir metafase: sentromer terbelah. Bagian apa yang tadinya disatukan sentromer?'
+
 export function Kuis() {
   const [pilih, setPilih] = useState<string | null>(null)
   const [kunci, setKunci] = useState(false)
+  const [petunjuk, setPetunjuk] = useState(false)
   const benar = pilih === 'A'
   const alasan = OPSI.find((o) => o.id === pilih)?.alasan
   const ulang = () => {
     setPilih(null)
     setKunci(false)
+    setPetunjuk(false)
   }
   return (
     <div className="kuis">
@@ -153,6 +151,7 @@ export function Kuis() {
           return (
             <motion.button
               key={o.id}
+              id={`opsi-${o.id}`}
               type="button"
               role="radio"
               aria-checked={pilih === o.id}
@@ -183,28 +182,32 @@ export function Kuis() {
       </div>
 
       <div className="kuis-kaki">
-        <div className="kuis-aksi" aria-live="polite">
-          <AnimatePresence mode="wait" initial={false}>
-            {kunci ? (
-              <motion.div key="hasil" className="hasil" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} transition={pegas}>
-                <img src={benar ? '/brand/vira-benar.webp' : '/brand/vira-petunjuk.webp'} alt="" width="96" height="96" />
-                <div>
-                  <strong>{benar ? 'Benar, 15 poin' : 'Belum tepat'}</strong>
-                  <p>{alasan}</p>
-                  <Tombol onClick={ulang}>Coba soal ini lagi</Tombol>
-                </div>
+        <Tiga isi="vira" className="kuis-vira" pose={kunci ? (benar ? 'sorak' : 'tunjuk') : petunjuk ? 'tunjuk' : 'pikir'} lihat={!kunci && pilih ? `opsi-${pilih}` : undefined} />
+        <div className="kuis-aksi">
+          <div className="kata" aria-live="polite">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={kunci ? 'hasil' : petunjuk ? 'petunjuk' : pilih ? 'yakin' : 'awal'} initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
+                {kunci && <strong>{benar ? 'Benar, 15 poin' : 'Belum tepat'}</strong>}
+                <p>{kunci ? alasan : petunjuk ? PETUNJUK : pilih ? 'Sudah yakin? Kunci jawabanmu.' : 'Baca pelan-pelan, lalu pilih satu jawaban.'}</p>
               </motion.div>
+            </AnimatePresence>
+          </div>
+          <div className="aksi">
+            {kunci ? (
+              <Tombol onClick={ulang}>
+                <FontAwesomeIcon icon={faRotate} aria-hidden /> Coba soal ini lagi
+              </Tombol>
             ) : (
-              <motion.div key="aksi" className="aksi" exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+              <>
                 <Tombol disabled={!pilih} onClick={() => setKunci(true)}>
                   <FontAwesomeIcon icon={faLock} aria-hidden /> Kunci jawaban
                 </Tombol>
-                <Tombol jenis="kaca">
+                <Tombol jenis="kaca" disabled={petunjuk} onClick={() => setPetunjuk(true)}>
                   <FontAwesomeIcon icon={faLightbulb} aria-hidden /> Petunjuk
                 </Tombol>
-              </motion.div>
+              </>
             )}
-          </AnimatePresence>
+          </div>
         </div>
         <figure className="kamera">
           <div className="kamera-layar">
@@ -244,44 +247,66 @@ function Angka({ nilai }: { nilai: number }) {
 
 const muncul = { variants: { tunggu: { opacity: 0, y: 18, scale: 0.96 }, tampil: { opacity: 1, y: 0, scale: 1 } }, transition: pegas }
 
-export const PanelVira = () => (
-  <motion.section className="vira" aria-label="Contoh panel Vira" initial="tunggu" whileInView="tampil" viewport={{ once: true, amount: 0.45 }} transition={{ staggerChildren: 0.6 }}>
-    <header>
-      <img src="/brand/vira-laptop.webp" alt="" width="72" height="72" />
-      <div>
+// Contoh jawaban. Belum tersambung ke AI dan belum diperiksa guru.
+const BALASAN: [chip: string, jawaban: string][] = [
+  ['Jelaskan lebih sederhana', 'Bayangkan dua buku resep, satu dari ayah dan satu dari ibu. Keduanya bertukar beberapa halaman, jadi buku yang diwariskan adalah campuran baru.'],
+  ['Beri contoh', 'Misalnya kromosom dari ayah membawa alel A dan B, dari ibu a dan b. Setelah bertukar potongan, bisa muncul pasangan baru: A dengan b, atau a dengan B.'],
+  ['Uji aku', 'Coba jawab: tanpa pindah silang, apakah semua sel kelamin akan sama? Petunjuknya, ingat cara pasangan homolog berpisah pada anafase I.'],
+]
+
+export function PanelVira() {
+  const [balas, setBalas] = useState<number | null>(null)
+  const [tulis, setTulis] = useState(false)
+  return (
+    <motion.section className="vira" aria-label="Contoh panel Vira" initial="tunggu" whileInView="tampil" viewport={{ once: true, amount: 0.45 }} transition={{ staggerChildren: 0.6 }}>
+      <Tiga isi="vira" className="vira-duduk" pose={balas === null ? 'laptop' : 'tunjuk'} />
+      <header>
         <h3>Vira</h3>
         <p>Sedang membahas kiasma</p>
+      </header>
+      <motion.p className="gelembung siswa" {...muncul}>
+        Kenapa anak kandung bisa beda-beda, padahal orang tuanya sama?
+      </motion.p>
+      <motion.div className="gelembung" {...muncul}>
+        <p>
+          Pertanyaan bagus. Salah satu sebabnya terjadi saat profase I: kromosom homolog dari ayah dan ibu saling bertukar
+          potongan. Tempat bertukarnya disebut kiasma.
+        </p>
+        <p>Menurutmu, apa yang terjadi kalau pertukaran itu tidak ada?</p>
+      </motion.div>
+      <div aria-live="polite">
+        {balas !== null && (
+          <motion.p key={balas} className="gelembung" initial={{ opacity: 0, y: 18, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={pegas}>
+            {BALASAN[balas][1]}
+          </motion.p>
+        )}
       </div>
-    </header>
-    <motion.p className="gelembung siswa" {...muncul}>
-      Kenapa anak kandung bisa beda-beda, padahal orang tuanya sama?
-    </motion.p>
-    <motion.div className="gelembung" {...muncul}>
-      <p>
-        Pertanyaan bagus. Salah satu sebabnya terjadi saat profase I: kromosom homolog dari ayah dan ibu saling bertukar
-        potongan. Tempat bertukarnya disebut kiasma.
-      </p>
-      <p>Menurutmu, apa yang terjadi kalau pertukaran itu tidak ada?</p>
-    </motion.div>
-    <motion.div className="chip-baris" {...muncul}>
-      {['Jelaskan lebih sederhana', 'Beri contoh', 'Uji aku'].map((t) => (
-        <button key={t} type="button" className="chip">
-          {t}
+      <motion.div className="chip-baris" {...muncul}>
+        {BALASAN.map(([t], i) => (
+          <button key={t} type="button" className="chip" aria-pressed={balas === i} onClick={() => setBalas(balas === i ? null : i)}>
+            {t}
+          </button>
+        ))}
+      </motion.div>
+      <form
+        className="tulis"
+        onSubmit={(e) => {
+          e.preventDefault()
+          setTulis(true)
+        }}
+      >
+        <label htmlFor="tanya-vira" className="sr">
+          Pertanyaan untuk Vira
+        </label>
+        <input id="tanya-vira" placeholder="Tanya soal kiasma, homolog, atau lainnya" maxLength={1000} onChange={() => setTulis(false)} />
+        <button type="submit" aria-label="Kirim pertanyaan">
+          <FontAwesomeIcon icon={faPaperPlane} aria-hidden />
         </button>
-      ))}
-    </motion.div>
-    <form className="tulis" onSubmit={(e) => e.preventDefault()}>
-      <label htmlFor="tanya-vira" className="sr">
-        Pertanyaan untuk Vira
-      </label>
-      <input id="tanya-vira" placeholder="Tanya soal kiasma, homolog, atau lainnya" maxLength={1000} />
-      <button type="submit" aria-label="Kirim pertanyaan">
-        <FontAwesomeIcon icon={faPaperPlane} aria-hidden />
-      </button>
-    </form>
-    <small>Vira bisa keliru. Periksa dengan buku atau gurumu.</small>
-  </motion.section>
-)
+      </form>
+      <small role="status">{tulis ? 'Vira belum tersambung ke AI. Untuk sekarang, coba tiga tombol di atas.' : 'Vira bisa keliru. Periksa dengan buku atau gurumu.'}</small>
+    </motion.section>
+  )
+}
 
 const PEMAIN = [
   { nama: 'Orbit Tenang 08', poin: 1240 },
@@ -325,7 +350,7 @@ export function Lencana() {
   return (
     <button type="button" className="lencana" onClick={() => setPutar((p) => p + 360)}>
       <motion.span className="medali" animate={{ rotateY: putar }} transition={{ duration: 0.9, ease: [0.2, 0, 0, 1] }}>
-        <img src="/brand/vira-bersorak.webp" alt="" width="120" height="120" />
+        <img src="/brand/vira-sorak.webp" alt="" width="110" height="120" />
       </motion.span>
       <strong>Penjelajah Pertama</strong>
       <span>Ketuk untuk memutar</span>
@@ -335,13 +360,8 @@ export function Lencana() {
 
 export const LoaderMerek = () => (
   <div className="loader" role="status">
-    <span className="orbit">
-      <i />
-      <i />
-      <img src="/brand/vira.webp" alt="" width="110" height="88" />
-    </span>
-    <strong className="wordmark">SAVIRA</strong>
-    <span className="sr">Memuat</span>
+    <Tiga isi="logo" />
+    <span>Memuat</span>
   </div>
 )
 

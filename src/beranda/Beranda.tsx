@@ -8,9 +8,17 @@ import { Gestur } from './Gestur.tsx'
 import { Penutup } from './Penutup.tsx'
 import { Selam } from './Selam.tsx'
 import { TabelMateri } from './TabelMateri.tsx'
-import { Spesimen } from './gambar.tsx'
 import { Lapis, useGulirHalus } from './gerak.tsx'
+import { Tiga } from './Tiga.tsx'
 import { Kuis, PanelVira, Peringkat, PintuLab } from './komponen.tsx'
+
+const BAGIAN = [
+  ['lab', 'Lab'],
+  ['gestur', 'Gestur'],
+  ['materi', 'Materi'],
+  ['kuis', 'Kuis'],
+  ['vira', 'Tanya Vira'],
+]
 
 /** Papan yang berdiri dari posisi rebah saat masuk layar. */
 function Tegak({ children }: { children: ReactNode }) {
@@ -28,19 +36,28 @@ function Tegak({ children }: { children: ReactNode }) {
 
 function Navigasi({ gelap, onGelap }: { gelap: boolean; onGelap: () => void }) {
   const { scrollYProgress } = useScroll()
+  const [di, setDi] = useState('')
+  // Tautan bagian yang sedang melintasi tengah layar ditandai.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => setDi((lama) => (e.isIntersecting ? e.target.id : lama === e.target.id ? '' : lama))),
+      { rootMargin: '-45% 0px -54%' },
+    )
+    BAGIAN.forEach(([id]) => io.observe(document.getElementById(id)!))
+    return () => io.disconnect()
+  }, [])
   return (
-    <nav className="nav" aria-label="Utama" data-gaya="semesta">
+    <nav className="nav" aria-label="Utama">
       <a className="merek" href="#magnet">
-        <img src="/brand/ikon-192.png" alt="" width="36" height="36" />
-        <b className="wordmark">SAVIRA</b>
+        <img src="/brand/logo.webp" alt="SAVIRA, ke atas" width="98" height="53" />
       </a>
       {/* Di layar lebar tampil biasa; di HP menjadi popover bawaan peramban. */}
       <span id="menu" popover="auto" className="nav-tautan" onClick={(e) => e.currentTarget.matches(':popover-open') && e.currentTarget.hidePopover()}>
-        <a href="#lab">Lab</a>
-        <a href="#gestur">Gestur</a>
-        <a href="#materi">Materi</a>
-        <a href="#kuis">Kuis</a>
-        <a href="#vira">Tanya Vira</a>
+        {BAGIAN.map(([id, nama]) => (
+          <a key={id} href={`#${id}`} aria-current={di === id ? 'location' : undefined}>
+            {nama}
+          </a>
+        ))}
       </span>
       <button type="button" className="tema" onClick={onGelap} aria-label={gelap ? 'Pakai kertas terang' : 'Pakai kertas gelap'}>
         <FontAwesomeIcon icon={gelap ? faSun : faMoon} aria-hidden />
@@ -63,13 +80,16 @@ export function Beranda() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <a className="tombol lompat" href="#lab">
+        Lewati pembuka
+      </a>
       <Navigasi gelap={gelap} onGelap={() => setGelap((g) => !g)} />
-      <Selam />
+      <Selam gelap={gelap} />
       <div className="permukaan">
-        <main className="lembar" data-gaya="kertas" data-theme={gelap ? 'dark' : 'light'}>
+        <main className="lembar">
           <section id="lab" className="blok">
             <Lapis jarak={150} putar={9} className="hias hias-lab">
-              <Spesimen subjek="kimia" />
+              <Tiga isi="molekul" />
             </Lapis>
             <h2>Tiga lab untuk seluruh IPA SMA</h2>
             <p className="pengantar">Setiap konsep yang kamu kuasai menyalakan satu lampu, sampai seluruh kampus terang.</p>
@@ -90,7 +110,7 @@ export function Beranda() {
 
           <section id="materi" className="blok">
             <Lapis jarak={170} putar={-12} className="hias hias-materi">
-              <Spesimen subjek="fisika" />
+              <Tiga isi="magnet" />
             </Lapis>
             <h2>Tabel periodik materi</h2>
             <p className="pengantar">{PETA.length} topik IPA SMA. Pilih satu untuk melihat cara mempelajarinya.</p>
@@ -114,9 +134,6 @@ export function Beranda() {
               </Lapis>
               <Lapis jarak={46}>
                 <Peringkat />
-              </Lapis>
-              <Lapis jarak={-120} putar={5} className="hias hias-vira">
-                <img src="/brand/vira-penjelasan.webp" alt="" />
               </Lapis>
             </div>
           </section>
