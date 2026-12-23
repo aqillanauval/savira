@@ -2,12 +2,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesLeft, faAnglesRight, faAngleLeft, faAngleRight } from '@fortawesome/free-solid-svg-icons'
 import { Tombol } from '../../beranda/komponen.tsx'
 import type { Atur } from '../jenis.ts'
-import { Hitungan, Pilihan, Waktu } from '../kendali.tsx'
+import { Hitungan, Pilihan, Waktu, tulis } from '../kendali.tsx'
 import type { KendaliProps } from '../lab.ts'
 import { JAUH, LAJU, fluks, gglGenerator, gglMaks, gglPuncak, lenz, teganganSekunder } from './gerak.ts'
-
-/** Angka gaya Indonesia, paling banyak `n` angka di belakang koma. */
-export const tulis = (x: number, n = 1) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: n }).format(x).replace('-', '\u2212')
 
 const SUDUT = ['0°', '30°', '60°', '90°', '120°', '150°', '180°'] as const
 const PUTAR = ['Fluks terbesar', 'Fluks nol', 'Fluks terbalik', 'Fluks nol lagi', 'Satu putaran'] as const

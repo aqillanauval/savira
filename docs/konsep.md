@@ -186,7 +186,7 @@ Semua butir ini tetap berstatus `needs-review` sampai diperiksa guru.
 
 - **Sentriol.** Modul 1 menampilkan sentriol, padahal sel tumbuhan tingkat tinggi tidak memilikinya. Karena pintu masuknya ujung akar, sediakan sakelar "Sel hewan / Sel tumbuhan". Versi tumbuhan tanpa sentriol dan membelah lewat lempeng sel, bukan lekukan membran.
 - **LED.** LED hanya menyala pada satu arah arus. Pasang dua LED berlawanan arah dengan warna berbeda: satu menyala saat magnet masuk, satu lagi saat keluar. Arah arus jadi terlihat langsung.
-- **Bentuk V.** Tabel molekul hanya punya H₂O sebagai contoh bentuk V, sehingga siswa bisa mengira bentuk V selalu 4 domain. Tambahkan SO₂ (3 domain, 1 pasangan bebas, sekitar 119°, polar).
+- **Bentuk V.** Tabel molekul hanya punya H₂O sebagai contoh bentuk V, sehingga siswa bisa mengira bentuk V selalu 4 domain. Tambahkan SO₂ (3 domain, 1 pasangan bebas, sekitar 119°, polar). Sudah ada di modul sejak 24 Desember 2026.
 
 ### 7.6 Tampilan dan teknis
 
@@ -205,7 +205,7 @@ PDF belum menempatkan panduan awal di fase mana pun, dan landing lengkap dibangu
 | **Uji 1** | **5 siswa, 1 guru per mata pelajaran** | **pasca-tes dibandingkan pra-tes; perbaiki sebelum lanjut** |
 | 2. Sembilan modul prioritas | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
 | 3. Akun dan skor | tamu, Kode Lanjut, penilaian server, lampu, leaderboard | skor tidak bisa dipalsukan; 36 tamu bisa masuk dari satu IP |
-| 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel dan Nyalakan Kota | kriteria Fase 3 di PDF |
+| 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel, Nyalakan Kota, dan Rakit Molekul | kriteria Fase 3 di PDF |
 | 5. Panduan awal | onboarding 5 langkah (langkah Vira menyusul di Fase 6) | siswa baru sampai ke misi pertama tanpa bantuan |
 | 6. Vira | tanya jawab, penyedia AI, Ajari Vira | kasus uji Bagian 10 PDF lulus |
 | 7. Hub dan QA | plaza, lampu kampus, aksesibilitas, performa, uji 2 | anggaran performa terukur |

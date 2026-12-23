@@ -13,13 +13,16 @@ export function Penutup() {
     <footer className="penutup">
       <motion.div className="penutup-teks" style={{ y: teks }}>
         <h2>Sekarang giliran tanganmu</h2>
-        <p>Belah sebuah sel, atau nyalakan satu kota dengan medan magnet. Bisa dengan gerakan tangan, mouse, atau sentuhan, dan tiap gerakan kamu latih dulu sebelum misinya dimulai.</p>
+        <p>Belah sebuah sel, nyalakan satu kota, atau rakit molekul yang mengalahkan minyak. Bisa dengan gerakan tangan, mouse, atau sentuhan, dan tiap gerakan kamu latih dulu sebelum misinya dimulai.</p>
         <div className="hero-aksi">
           <a className="tombol" href="/jelajah-sel.html">
             Masuk ke dalam sel
           </a>
           <a className="tombol" href="/nyalakan-kota.html">
             Nyalakan kota
+          </a>
+          <a className="tombol" href="/rakit-molekul.html">
+            Rakit molekul
           </a>
           <a className="tombol kaca" href="#magnet">
             Kembali ke atas

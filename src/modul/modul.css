@@ -1351,6 +1351,236 @@ main.m-isi {
   transition: transform var(--d-sedang) var(--ease);
 }
 
+/* Bentuk molekul */
+.m-molekul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.m-molekul button,
+.m-kisi button {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 2px solid var(--outline);
+  border-radius: var(--r-kecil);
+  background: none;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.m-molekul button {
+  font-weight: 700;
+}
+:is(.m-molekul, .m-kisi) button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--kuning);
+  color: var(--ink);
+}
+.m-lewis {
+  position: relative;
+  width: min(100%, 420px);
+  margin-inline: auto;
+}
+:is(.m-lewis, .m-taksir, .m-tarik, .m-campur, .m-elektron) line {
+  stroke: var(--outline);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+:is(.m-lewis, .m-taksir) text {
+  fill: var(--text);
+  font: 800 24px var(--font-ui);
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+.m-lewis .pusat {
+  font-size: 32px;
+}
+.m-lewis .titik {
+  fill: var(--outline);
+}
+.m-lewis button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  border: 2px dashed transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.m-lewis button:hover {
+  border-color: var(--outline);
+}
+.m-lewis b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--kuning);
+  color: var(--ink);
+  line-height: 1;
+  animation: m-lompat 260ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.m-elektron,
+.m-taksir,
+.m-tarik,
+.m-campur {
+  width: min(100%, 440px);
+  margin-inline: auto;
+}
+.m-elektron circle {
+  fill: var(--kuning);
+  stroke: var(--outline);
+  stroke-width: 3;
+}
+.m-elektron .pakai circle {
+  fill: var(--sky);
+}
+.m-elektron rect {
+  fill: none;
+  stroke: var(--outline);
+  stroke-dasharray: 6 6;
+  stroke-width: 2.5;
+}
+.m-kisi > div {
+  display: grid;
+  gap: 8px;
+}
+.m-kisi > div > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr));
+  gap: 8px;
+}
+.m-kisi button {
+  padding: 8px 10px;
+  font-size: 0.875rem;
+  text-align: left;
+}
+.m-kisi b {
+  display: block;
+  font-size: 1rem;
+}
+.m-orbital {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.m-orbital > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.m-orbital > svg {
+  width: 22px;
+  height: 22px;
+}
+.m-orbital span {
+  display: grid;
+  justify-items: center;
+  width: 62px;
+  padding: 6px 4px;
+  border: 2px solid var(--outline);
+  border-radius: var(--r-kecil);
+  font-weight: 800;
+  line-height: 1.3;
+}
+.m-orbital span svg {
+  width: 44px;
+}
+.m-orbital ellipse {
+  fill: var(--sky);
+  stroke: var(--outline);
+  stroke-width: 2.5;
+}
+.m-orbital .s ellipse {
+  fill: var(--coral);
+}
+.m-orbital .h ellipse {
+  fill: var(--kuning);
+}
+.m-orbital .jadi span {
+  animation: m-lompat 260ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.m-orbital .redup {
+  border-style: dashed;
+}
+.m-orbital .redup svg {
+  opacity: 0.35;
+}
+.m-taksir .tebakan {
+  stroke-dasharray: 3 9;
+  stroke-width: 3;
+}
+.m-taksir .busur {
+  fill: color-mix(in srgb, var(--kuning) 60%, var(--surface));
+  stroke: var(--outline);
+  stroke-width: 2.5;
+}
+.m-taksir circle,
+.m-tarik circle {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.m-taksir circle,
+.m-tarik circle {
+  fill: var(--white);
+}
+.m-taksir circle.pusat,
+.m-tarik circle.pusat {
+  fill: var(--sky);
+}
+.m-taksir circle + text {
+  fill: var(--ink);
+  font-size: 19px;
+}
+.m-tarik path {
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+.m-tarik .satu path {
+  fill: #f5a800;
+}
+.m-tarik .total path {
+  fill: #a78bf0;
+}
+.m-tarik .total line {
+  stroke-width: 7;
+}
+.m-tarik .bantu {
+  stroke-dasharray: 2 8;
+  stroke-width: 2.5;
+}
+.m-campur .botol {
+  fill: color-mix(in srgb, var(--sky) 14%, var(--surface));
+  stroke: var(--outline);
+  stroke-width: 4;
+}
+.m-campur text {
+  fill: var(--text);
+  font: 700 14px var(--font-ui);
+}
+.m-campur :is(circle, .minyak, .bensin) {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.m-campur .air {
+  fill: #33a4f8;
+}
+.m-campur .alkohol {
+  fill: #ffffff;
+}
+.m-campur .minyak {
+  fill: #fec633;
+}
+.m-campur .bensin {
+  fill: #f59a4a;
+}
+
 /* Simpulan, soal, dan bagian berikutnya */
 .m-akhir {
   border-top: var(--border);
@@ -1657,6 +1887,9 @@ main.m-isi {
   }
 }
 @media (max-width: 640px) {
+  .m-isi :is(th, td) {
+    padding-inline: 6px;
+  }
   .m-nav .nav-tautan a {
     justify-content: flex-start;
   }

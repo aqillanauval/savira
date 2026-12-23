@@ -2,8 +2,8 @@ import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { BIRU, KUNING, MERAH, batangMagnet, buatBohlam, datar, garisMedan } from '../../scenes/benda.ts'
 import type { Adegan } from '../../scenes/label.ts'
-import { bola, cakram, gambar, pipa, v3, type Bagian } from '../../scenes/tinta.ts'
-import { INTI, TEMBAGA, blokKutub, buatArus, buatGalvanometer, buatGaris, intiBesi, kawat, kepingKutub, lilitan, lilitanKaki, panah, type Arus } from './benda.ts'
+import { bola, cakram, gambar, panah, pipa, v3, type Bagian } from '../../scenes/tinta.ts'
+import { INTI, TEMBAGA, blokKutub, buatArus, buatGalvanometer, buatGaris, intiBesi, kawat, kepingKutub, lilitan, lilitanKaki, type Arus } from './benda.ts'
 import { JAUH, LAJU, ggl, gglGenerator, lenz, menembus, teganganSekunder, terang } from './gerak.ts'
 
 const { clamp, damp } = THREE.MathUtils

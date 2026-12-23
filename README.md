@@ -1,8 +1,8 @@
 # SAVIRA
 
-Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel dan Nyalakan Kota juga bisa dikendalikan dengan gerakan tangan di depan kamera.
+Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel, Nyalakan Kota, dan Rakit Molekul juga bisa dikendalikan dengan gerakan tangan di depan kamera.
 
-**Status:** Fase 1. Modul pembelahan sel dan induksi magnet sudah bisa dipelajari; bentuk molekul menyusul. Belum ada materi yang diperiksa guru.
+**Status:** Fase 1. Tiga modul pertama sudah bisa dipelajari: pembelahan sel, induksi magnet, dan bentuk molekul. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya.
 
 ## Menjalankan
 
@@ -20,6 +20,8 @@ npm run dev
 | `http://localhost:5173/jelajah-sel.html` | Permainan Jelajah Sel, bagian dari modul pembelahan sel |
 | `http://localhost:5173/induksi-magnet.html` | Modul induksi magnet |
 | `http://localhost:5173/nyalakan-kota.html` | Permainan Nyalakan Kota, bagian dari modul induksi magnet |
+| `http://localhost:5173/bentuk-molekul.html` | Modul bentuk molekul |
+| `http://localhost:5173/rakit-molekul.html` | Permainan Rakit Molekul, bagian dari modul bentuk molekul |
 | `http://localhost:5173/gaya.html` | Warna, huruf, loader, dan lencana |
 | `http://localhost:5173/spike-gestur.html` | Percobaan cubit dan geser |
 

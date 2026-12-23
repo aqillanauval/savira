@@ -65,10 +65,10 @@ Aku melihat setiap gambar. Isinya sesuai dengan tabel di master prompt. Heks ber
 | `--outline` | `#1F1C1D` | `#F3EEE3` | Garis tepi |
 | `--bayang` | `#1F1C1D` | `#6F6860` | Bayangan keras |
 | `--aksen` | `#1967D6` | `#7CC9F7` | Tombol utama, tautan, fokus |
-| `--latar-sel` | `#C6E6D0` | `#1C3227` | Kedalaman sel, layar gestur |
-| `--latar-molekul` | `#C5E4F5` | `#182C3A` | Kedalaman molekul, penutup |
-| `--latar-medan` | `#DCD9FB` | `#262442` | Modul induksi magnet, ruang medan dan kumparan |
-| `--latar-kota` | `#C9D5F7` | `#1C2546` | Langit di ruang kota dan sampul permainannya |
+| `--latar-sel` | `#C6E6D0` | `#1C3227` | Kedalaman sel, layar gestur, ruang meja rakit |
+| `--latar-molekul` | `#C5E4F5` | `#182C3A` | Kedalaman molekul, penutup, ruang tetes air dan piring |
+| `--latar-medan` | `#DCD9FB` | `#262442` | Modul induksi magnet, ruang medan, kumparan, dan awan elektron |
+| `--latar-kota` | `#C9D5F7` | `#1C2546` | Langit di ruang kota, sampul permainannya, dan galeri bentuk |
 | `--biologi` | `#8ED1AB` | sama | Lab Biologi |
 | `--fisika` | `#8F8BFF` | sama | Lab Fisika |
 | `--kimia` | `#F6CC62` | sama | Lab Kimia |
@@ -196,6 +196,9 @@ Di layar sentuh, menyeret ke atas dan ke bawah tetap menggulir halaman.
 - **Daftar gerakan** di kanan atas selama misi. Baris yang sedang terbaca berwarna kuning, dan gerakan yang diminta diberi kotak.
 - **Benda di dunia nyata ikut tema.** Di tema gelap, tanah dan bukit di ruang kota ikut malam, supaya jendela yang menyala paling menonjol.
 - **Di HP, daftar misi menutup sendiri** setelah siswa meminta bantuan, supaya peragaannya terlihat.
+- **Jawaban dengan tangan** dipilih lewat bentuk yang meniru isinya, misalnya satu telunjuk untuk lurus dan dua jari untuk bentuk V. Gambar tangannya selalu ditemani tulisan.
+- **Selama peragaan berjalan,** pita tugas dan tombol jawaban meredup, karena soalnya belum bisa dijawab.
+- **Di laptop berlayar pendek,** daftar misi menepi saat kartu jawaban tangan tampil, supaya kartu Vira tidak menutupinya.
 - **Cincin putus-putus** menandai benda yang bisa dikerjakan. Garisnya menjadi kuning penuh saat bisa diperiksa atau sedang ditahan.
 - **Panah kuning di tepi** menunjukkan arah bagian yang belum ditemukan.
 - **Tanda tanya kuning** berarti belum dikenal. Setelah diperiksa, tandanya berganti nama bagian.

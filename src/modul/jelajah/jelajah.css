@@ -224,6 +224,15 @@
 .j-tugas span {
   z-index: 1;
 }
+/* Peragaannya masih berjalan, jadi soal berikutnya belum bisa dijawab. */
+.j-tugas,
+.j-jawab {
+  transition: opacity 0.2s;
+}
+.j-dunia[data-sibuk='ya'] ~ .j-tugas,
+.j-dunia[data-sibuk='ya'] ~ .j-vira .j-jawab {
+  opacity: 0.35;
+}
 
 /* Latihan sebelum misi, dan contekan gerakannya selama misi */
 .j-latihan,
@@ -850,6 +859,18 @@
   }
   .j-vira img {
     width: 76px;
+  }
+}
+/* Kartu jawaban tangan butuh tempat paling banyak, jadi daftar misinya menepi dulu. */
+@media (min-width: 901px) and (min-height: 521px) and (max-height: 820px) {
+  .j:has(.j-jawab .j-gerakan) .j-misi {
+    display: none;
+  }
+}
+/* Daftar enam gerakan memakai seluruh sisi kiri di atas kotak Vira. */
+@media (min-width: 901px) and (min-height: 521px) and (max-height: 700px) {
+  .j:has(.j-contoh) .j-vira img {
+    display: none;
   }
 }
 @media (max-width: 900px), (orientation: portrait) {

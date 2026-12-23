@@ -3,6 +3,9 @@ import { faBackwardStep, faForwardStep, faPause, faPlay } from '@fortawesome/fre
 import { animate, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
+/** Angka gaya Indonesia, paling banyak `n` angka di belakang koma. */
+export const tulis = (x: number, n = 1) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: n }).format(x).replace('-', '\u2212')
+
 type WaktuProps = {
   label: string
   nilai: number

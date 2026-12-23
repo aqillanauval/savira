@@ -222,6 +222,54 @@ Kelima ruang diselesaikan otomatis dengan mouse, dengan gerakan tangan tiruan, d
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Modul ketiga: bentuk molekul, 24 Desember 2026
+
+Lima bagian (domain elektron, pasangan bebas, bentuk, sudut, kepolaran), 20 soal di dalam bagian, dan 10 soal uji akhir. **Kode halaman modul dan format datanya tidak berubah** (`Modul.tsx`, `Model.tsx`, `Soal.tsx`, `jenis.ts`). Yang bertambah hanya gaya untuk alat kecilnya dan satu perbaikan label. Jadi syarat Fase 1 di [konsep.md](docs/konsep.md) terpenuhi: format datanya cukup untuk ketiga mata pelajaran.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Susunan domain | Dihitung sebagai titik-titik yang saling menolak di permukaan bola ([susunan.ts](src/modul/bentuk-molekul/susunan.ts)), bukan gambar yang dihafal | Siswa bisa mendesakkan semuanya ke satu sisi dan melihatnya kembali sendiri ke susunan yang sama |
+| Kekuatan dorong pasangan bebas | 1,245 kali pasangan ikatan | Satu angka ini memberi 107° untuk NH₃ dan 104,5° untuk H₂O sekaligus. **Angka peragaan, bukan tetapan kimia** |
+| Sudut SO₂, SF₄, dan ClF₃ | Memakai hasil pengukuran, bukan hitungan di atas | Teori VSEPR menebak arah, bukan angka yang tepat. Bagian 4 mengatakannya terus terang, dengan H₂S sebagai contoh |
+| Hibridisasi sp³d dan sp³d² | Tetap diajarkan, dengan catatan bahwa orbital d hampir tidak berperan | Masih dipakai buku SMA, tetapi hitungan yang lebih baru tidak mendukungnya |
+| Kepolaran | Molekulnya ditaruh di medan listrik, dan yang polar berputar | Panah tarikan saja masih abstrak. Yang diam dan yang berputar langsung terlihat bedanya |
+| Bentuk V | Dua contoh: SO₂ dengan tiga domain dan H₂O dengan empat | Supaya siswa tidak mengira bentuk V selalu berasal dari empat domain |
+| Sudut pandang awal | Dipilih per molekul, dan dijaga oleh satu tes | Dengan satu sudut pandang untuk semua, hidrogen ketiga metana dan amonia tersembunyi penuh di balik atom pusatnya. Siswa akan menghitung ikatannya kurang satu |
+| Angka yang sedang berjalan | Ditulis ulang di label yang sama ([label.ts](src/scenes/label.ts)). Berlaku di semua modul dan permainan | Dulu setiap angka baru membuat label baru yang memudar masuk, jadi angkanya tidak terbaca selama bergerak |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari OpenStax Chemistry 2e (bagian 7.3, 7.6, 8.2, 10.1, dan 11.3), momen dipol dari NIST, dan beberapa artikel Wikipedia untuk sudut hasil pengukuran, sejarah VSEPR, dan bagian "Tahukah kamu". Daftarnya ada di halaman rangkuman modul. **Semuanya belum diperiksa guru.** Yang paling perlu diperiksa:
+
+- Nama bentuk dalam bahasa Indonesia, misalnya jungkat-jungkit dan bipiramida segitiga. Sumbernya berbahasa Inggris
+- SO₂ dan SO₃ digambar dengan ikatan rangkap dua ke semua O. OpenStax menggambar SO₂ dengan resonansi
+- Minyak dan air dijelaskan dari kuatnya tarikan antarmolekul saja, tanpa entropi
+- Contoh cangkang telur dan kapur, serta perbandingan ukuran atom oksigen dan karbon di permainan
+- Ukuran atom dan awan elektron di model dipilih supaya mudah dibaca, tidak menurut skala
+
+## Permainan Rakit Molekul, 24 Desember 2026
+
+Lima ruang: dalam tetes air, awan elektron, meja rakit, galeri bentuk, lalu piring berminyak. Ceritanya dibuka oleh sepiring sisa gorengan yang tidak mempan dibilas air, dan ditutup oleh sabun yang mengangkat minyaknya.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Gerakan dan materi | Tangan meniru jawabannya. Telapak bermuatan negatif dan mendorong elektron, dua jari memberi sepasang elektron, cubit memasang atom, satu telunjuk untuk bentuk lurus dan dua jari untuk bentuk V, kepal menggosok spons | Bentuk dan tolakannya dirasakan lewat tangan |
+| Tebakan bentuk | Molekulnya mulai dari keadaan berdesakan. Tebakan yang meleset hanya menggoyangkannya dan memunculkan alasannya, lalu siswa mencoba lagi. Setelah tepat, semua domainnya saling dorong sampai bentuk akhirnya, baru angka sudutnya tampil | Siswa melihat bentuk itu terjadi, bukan hanya diberi tahu |
+| Tebakan XeF₂ | Molekulnya diputar agak menyamping | Dari depan hanya dua dari tiga pasangan bebasnya yang terlihat, padahal teksnya menyebut tiga |
+| Label saat latihan telapak dan kepal | "Membuka" dan "Menutup", bukan angka sudut | Angka latihan bisa terbaca sebagai sudut amonia yang sebenarnya |
+| Peragaan yang masih berjalan | Pita tugas dan tombol jawaban meredup sampai selesai. Berlaku di ketiga permainan | Tanpa itu, soal berikutnya tampak sudah bisa dijawab |
+| Laptop berlayar pendek | Daftar misi menepi saat kartu jawaban tangan tampil. Berlaku di ketiga permainan | Di 1366 x 640 kartu Vira menutupi daftarnya |
+| Kode bersama | `panah` pindah ke [tinta.ts](src/scenes/tinta.ts) dan `tulis` ke [kendali.tsx](src/modul/kendali.tsx) | Dipakai modul magnet dan modul molekul |
+| Penilaian, waktu, lampu modul | Sama dengan Jelajah Sel | |
+
+### Pengukuran modul ketiga
+
+Server pengembangan, 1280 x 760, laptop pengembang, sekali ukur, dengan pelacak tangan tiruan. Median 16,7 ms dan p95 16,8 ms di empat adegan terberat. Dengan CPU diperlambat 4 kali, median tetap 16,7 ms, p95 33,3 ms, dan satu bingkai terlama 167 ms.
+
+Kelima ruang diselesaikan otomatis dengan mouse, dengan gerakan tangan tiruan, dan dengan gerak dikurangi. Keyboard diuji di ruang 2, 3, dan 5, dan sentuhan di lebar HP di ruang yang sama. Di halaman modulnya, kelima bagian dan uji akhir diselesaikan otomatis di laptop dan di lebar HP sampai kelima lampunya menyala di halaman depan. Pemeriksaan axe tidak menemukan pelanggaran di halaman modul maupun permainan, di tema terang dan gelap.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
 ## Lighthouse
 
 ### Halaman depan sekarang

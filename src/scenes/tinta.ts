@@ -117,6 +117,10 @@ export function cakram(r: number, tinggi: number, r2 = r) {
   )
 }
 
+/** Panah tebal untuk gaya, arah medan, dan dipol. Menunjuk ke +x, pangkalnya di titik nol. */
+export const panah = (panjang: number, warna: string, r = 0.07) =>
+  gambar([[cakram(r, panjang - r * 4).rotateZ(-Math.PI / 2).translate((panjang - r * 4) / 2, 0, 0), warna], [new THREE.ConeGeometry(r * 2.7, r * 5, 16).rotateZ(-Math.PI / 2).translate(panjang - r * 2.4, 0, 0), warna]])
+
 export function lampu(scene: THREE.Object3D) {
   const utama = new THREE.DirectionalLight('#fff6e6', 1.75)
   utama.position.set(-3.5, 5, 4.5)

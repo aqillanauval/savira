@@ -71,7 +71,7 @@ function Navigasi({ gelap, onGelap }: { gelap: boolean; onGelap: () => void }) {
   )
 }
 
-const bacaLampu = () => ({ biologi: nyala('pembelahan-sel'), fisika: nyala('induksi-magnet') })
+const bacaLampu = () => ({ biologi: nyala('pembelahan-sel'), fisika: nyala('induksi-magnet'), kimia: nyala('bentuk-molekul') })
 
 export function Beranda() {
   const [gelap, balikTema] = useTema()
@@ -108,7 +108,7 @@ export function Beranda() {
                 <PintuLab subjek="fisika" nama="Fisika" isi={`${jumlah('fisika')} topik, dari vektor sampai relativitas`} modul="induksi magnet" nyala={lampu.fisika} mulai="/induksi-magnet.html" onLihat={() => setMapel('fisika')} />
               </Lapis>
               <Lapis jarak={-130}>
-                <PintuLab subjek="kimia" nama="Kimia" isi={`${jumlah('kimia')} topik, dari atom sampai polimer`} modul="bentuk molekul" nyala={0} onLihat={() => setMapel('kimia')} />
+                <PintuLab subjek="kimia" nama="Kimia" isi={`${jumlah('kimia')} topik, dari atom sampai polimer`} modul="bentuk molekul" nyala={lampu.kimia} mulai="/bentuk-molekul.html" onLihat={() => setMapel('kimia')} />
               </Lapis>
             </div>
           </section>

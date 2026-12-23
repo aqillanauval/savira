@@ -72,10 +72,6 @@ export function buatGalvanometer() {
   }
 }
 
-/** Panah tebal untuk gaya, garis normal, dan arah medan. Menunjuk ke +x, pangkalnya di titik nol. */
-export const panah = (panjang: number, warna: string, r = 0.07) =>
-  gambar([[cakram(r, panjang - r * 4).rotateZ(-Math.PI / 2).translate((panjang - r * 4) / 2, 0, 0), warna], [new THREE.ConeGeometry(r * 2.7, r * 5, 16).rotateZ(-Math.PI / 2).translate(panjang - r * 2.4, 0, 0), warna]])
-
 /** Keping bertulisan kutub yang menghadap ke +x. */
 export function kepingKutub(r: number) {
   const grup = new THREE.Group()

@@ -18,7 +18,8 @@ export function pasangLabel(wadah: HTMLElement, a: Pick<Adegan, 'grup' | 'label'
   let lama = ''
   let el: { teks: HTMLElement; garis?: SVGLineElement; w: number; h: number }[] = []
   return (kamera: Camera, lebar: number, tinggi: number) => {
-    const kunci = a.label.map((l) => l.teks + l.jenis).join('|')
+    // Angka yang sedang berjalan ditulis ulang di label yang sama. Label baru selalu memudar masuk, jadi angkanya tidak akan sempat terbaca.
+    const kunci = a.label.map((l) => l.teks.replace(/\d+(,\d+)?/g, '0') + l.jenis).join('|')
     if (kunci !== lama) {
       lama = kunci
       for (const e of el) (e.teks.remove(), e.garis?.remove())
@@ -36,7 +37,12 @@ export function pasangLabel(wadah: HTMLElement, a: Pick<Adegan, 'grup' | 'label'
     a.label.forEach((l, i) => {
       const p = l.di.clone().applyMatrix4(a.grup.matrixWorld).project(kamera)
       const [x, y] = [((p.x + 1) / 2) * lebar, ((1 - p.y) / 2) * tinggi]
-      const { teks, garis: g, w, h } = el[i]
+      const e = el[i]
+      if (e.teks.textContent !== l.teks) {
+        e.teks.textContent = l.teks
+        e.w = e.teks.offsetWidth
+      }
+      const { teks, garis: g, w, h } = e
       // Di belakang kamera atau di luar layar.
       const tampak = p.z < 1 && Math.abs(p.x) < 1.2 && Math.abs(p.y) < 1.2 ? '' : 'hidden'
       teks.style.visibility = tampak

@@ -533,6 +533,7 @@ export function bukaDunia({ ruang: RUANG, buatRuang, kanvas, lapis, cincin, kurs
       label.label = pamer || antar ? [] : labelTerbang(ruang.terbang.sasaran)
     } else label.label = ruang.label
     kanvas.dataset.dekat = dekat ? 'ya' : ''
+    kanvas.dataset.sibuk = ruang.kerja?.sibuk?.() ? 'ya' : ''
     aturTepi(clamp(Math.min(layar.w, layar.h) / 260, 1.6, 3), layar.h, kamera.fov)
     gl.render(adegan, kamera)
     gambarMeja(dt)

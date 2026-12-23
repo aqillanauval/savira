@@ -3,10 +3,9 @@ import { faArrowDown, faArrowRight, faCircleCheck } from '@fortawesome/free-soli
 import { animate, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { Tombol } from '../../beranda/komponen.tsx'
-import { Hitungan, Pilihan } from '../kendali.tsx'
+import { Hitungan, Pilihan, tulis } from '../kendali.tsx'
 import type { SisipProps } from '../lab.ts'
 import { FLUKS_MAKS, JAUH, LAJU, fluksRelatif, ggl, gglPuncak, jatuh, saluran } from './gerak.ts'
-import { tulis } from './Kendali.tsx'
 
 const RUAS = 160
 const jalur = (f: (u: number) => [number, number]) => Array.from({ length: RUAS + 1 }, (_, i) => f(i / RUAS)).map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('')
