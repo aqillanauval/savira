@@ -28,6 +28,8 @@
   /* Latar tiap kedalaman di pembuka, dan titik cetaknya. Dibaca juga oleh Panggung.tsx. */
   --latar-sel: #c6e6d0;
   --latar-molekul: #c5e4f5;
+  --latar-medan: #dcd9fb;
+  --latar-kota: #c9d5f7;
   --titik-3d: #d9d1c0;
 
   --border: 3px solid var(--outline);
@@ -69,6 +71,8 @@
 
   --latar-sel: #1c3227;
   --latar-molekul: #182c3a;
+  --latar-medan: #262442;
+  --latar-kota: #1c2546;
   --titik-3d: #35302f;
 
   --titik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='1.5' fill='%23f3eee3' fill-opacity='.1'/%3E%3C/svg%3E") 0 0 / 14px 14px;

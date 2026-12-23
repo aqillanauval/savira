@@ -181,6 +181,47 @@ Keempat ruang diselesaikan otomatis dengan enam gerakan tangan tiruan, dan sekal
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Modul kedua: induksi magnet, 23 Desember 2026
+
+Lima bagian (fluks, Faraday, Lenz, generator, transformator), 20 soal di dalam bagian, dan 10 soal uji akhir. Kode halaman modul ikut berubah: ada blok rumus dengan hitungan langkah demi langkah, yang belum dibutuhkan pembelahan sel.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Hitungan | Satu berkas fungsi murni, [gerak.ts](src/modul/induksi-magnet/gerak.ts), dipakai model, grafik, dan permainan | Angka di layar selalu cocok dengan gerak modelnya, dan bisa diuji |
+| Arah arus | Selalu disebut dari sisi magnet | "Searah jarum jam" tidak berarti apa-apa tanpa tempat melihatnya |
+| Sumber DC di trafo | Bisa dipilih, dan lampunya padam | Salah paham yang paling umum di bagian ini |
+| Fluks yang ditampilkan | Miliweber di model, weber di rumus | Angkanya terbaca tanpa pangkat |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari OpenStax College Physics 2e (bab 23) dan University Physics jilid 2 (13.2), sejarah Faraday dari American Physical Society, dan tegangan jaringan dari Direktorat Jenderal Ketenagalistrikan. **Semuanya belum diperiksa guru.** Yang tidak berasal dari sumber itu, jadi paling perlu diperiksa:
+
+- Contoh di sekitar siswa: gitar listrik, pembaca kartu, dan pengisi daya nirkabel
+- Tabel perbandingan kuat medan dalam tesla
+- Lama jatuh magnet di tiga pipa: urutannya benar, tetapi besar hambatannya hanya peragaan
+- Contoh pengiriman 20 megawatt lewat kabel 2 ohm: angkanya contoh, hitungannya mengikuti P = I²R
+
+## Permainan Nyalakan Kota, 23 Desember 2026
+
+Lima ruang: medan magnet, kumparan, kumparan yang melawan, pembangkit listrik, lalu jalur ke kota. Badai memadamkan satu kota, dan siswa menghasilkan listriknya sendiri sampai rumah terakhir menyala.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Mesin permainan | Dipindah ke `src/modul/jelajah/` dan dipakai dua permainan | Latihan, gerakan tangan, dan perbaikannya cukup ditulis sekali |
+| Gerakan dan materi | Kepal menggenggam magnet, cubit memutar engkol, dua jari menambah lilitan, tunjuk mengirim listrik lewat menara. Di ruang Lenz siswa menjadi kumparannya: telapak menolak magnet yang mendekat, kepal menahan magnet yang pergi | Hukumnya dirasakan lewat tangan, bukan hanya dibaca |
+| Lampu besar | Baru bisa menyala di 400 lilitan. Laju magnet dibatasi | Tanpa batas itu, kocokan yang sangat cepat menyalakannya di 100 lilitan, dan peran lilitan tidak terlihat |
+| Sebelum menjawab dengan tangan | Gerakan yang sudah tertahan sejak langkah sebelumnya tidak dihitung | Telapak yang sedang istirahat dulu langsung menjawab pertanyaan pertama |
+| Menahan spasi atau mouse | Berhenti di akhir langkah | Dulu satu kali tahan melewati beberapa langkah sekaligus |
+| Penilaian, waktu, lampu modul | Sama dengan Jelajah Sel | |
+
+### Pengukuran
+
+Server pengembangan, 1440 x 810, laptop pengembang, sekali ukur, dengan pelacak tangan tiruan. Median 16,7 ms dan p95 16,8 ms di ruang medan, kumparan, dan kota. Dengan CPU diperlambat 4 kali, median tetap 16,7 ms, p95 paling tinggi 33,3 ms saat terbang di medan, dan satu bingkai terlama 150 ms.
+
+Kelima ruang diselesaikan otomatis dengan mouse, dengan gerakan tangan tiruan, dan dengan sentuhan di lebar HP. Keyboard diuji di ruang 2 dan 5, dan daftar misi dengan gerak dikurangi di semua ruang. Pemeriksaan axe tidak menemukan pelanggaran di halaman modul (terang dan gelap), ruang 1 dan 3 (terang), dan ruang 5 (gelap).
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
 ## Lighthouse
 
 ### Halaman depan sekarang

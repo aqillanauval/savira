@@ -71,14 +71,16 @@ function Navigasi({ gelap, onGelap }: { gelap: boolean; onGelap: () => void }) {
   )
 }
 
+const bacaLampu = () => ({ biologi: nyala('pembelahan-sel'), fisika: nyala('induksi-magnet') })
+
 export function Beranda() {
   const [gelap, balikTema] = useTema()
   const [mapel, setMapel] = useState<Subjek | null>(null)
-  const [lampu, setLampu] = useState(() => nyala('pembelahan-sel'))
+  const [lampu, setLampu] = useState(bacaLampu)
   useGulirHalus()
   // Tombol kembali bisa menampilkan halaman yang tersimpan, jadi lampunya dibaca ulang.
   useEffect(() => {
-    const baca = () => setLampu(nyala('pembelahan-sel'))
+    const baca = () => setLampu(bacaLampu())
     window.addEventListener('pageshow', baca)
     return () => window.removeEventListener('pageshow', baca)
   }, [])
@@ -100,10 +102,10 @@ export function Beranda() {
             <p className="pengantar">Setiap konsep yang kamu kuasai menyalakan satu lampu, sampai seluruh kampus terang.</p>
             <div className="pintu-baris">
               <Lapis jarak={10}>
-                <PintuLab subjek="biologi" nama="Biologi" isi={`${jumlah('biologi')} topik, dari virus sampai evolusi`} modul="pembelahan sel" nyala={lampu} mulai="/pembelahan-sel.html" onLihat={() => setMapel('biologi')} />
+                <PintuLab subjek="biologi" nama="Biologi" isi={`${jumlah('biologi')} topik, dari virus sampai evolusi`} modul="pembelahan sel" nyala={lampu.biologi} mulai="/pembelahan-sel.html" onLihat={() => setMapel('biologi')} />
               </Lapis>
               <Lapis jarak={-60}>
-                <PintuLab subjek="fisika" nama="Fisika" isi={`${jumlah('fisika')} topik, dari vektor sampai relativitas`} modul="induksi magnet" nyala={0} onLihat={() => setMapel('fisika')} />
+                <PintuLab subjek="fisika" nama="Fisika" isi={`${jumlah('fisika')} topik, dari vektor sampai relativitas`} modul="induksi magnet" nyala={lampu.fisika} mulai="/induksi-magnet.html" onLihat={() => setMapel('fisika')} />
               </Lapis>
               <Lapis jarak={-130}>
                 <PintuLab subjek="kimia" nama="Kimia" isi={`${jumlah('kimia')} topik, dari atom sampai polimer`} modul="bentuk molekul" nyala={0} onLihat={() => setMapel('kimia')} />

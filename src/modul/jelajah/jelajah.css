@@ -1,4 +1,4 @@
-/* Jelajah Sel: dunia 3D selayar penuh di atas kertas, dengan panel di tepinya. Tokennya di design/tokens.css. */
+/* Permainan jelajah: dunia 3D selayar penuh di atas kertas, dengan panel di tepinya. Tokennya di design/tokens.css. */
 .j {
   position: fixed;
   inset: 0;
@@ -6,12 +6,9 @@
   padding: 0;
   overflow: hidden;
   overscroll-behavior: none;
-  background: var(--titik), var(--latar-sel);
+  background: var(--titik), var(--latar);
   user-select: none;
   -webkit-user-select: none;
-}
-.j:is([data-ruang='dna'], [data-ruang='kromosom']) {
-  background: var(--titik), var(--latar-molekul);
 }
 .j [hidden] {
   display: none !important;

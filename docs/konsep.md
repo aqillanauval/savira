@@ -205,7 +205,7 @@ PDF belum menempatkan panduan awal di fase mana pun, dan landing lengkap dibangu
 | **Uji 1** | **5 siswa, 1 guru per mata pelajaran** | **pasca-tes dibandingkan pra-tes; perbaiki sebelum lanjut** |
 | 2. Sembilan modul prioritas | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
 | 3. Akun dan skor | tamu, Kode Lanjut, penilaian server, lampu, leaderboard | skor tidak bisa dipalsukan; 36 tamu bisa masuk dari satu IP |
-| 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel | kriteria Fase 3 di PDF |
+| 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel dan Nyalakan Kota | kriteria Fase 3 di PDF |
 | 5. Panduan awal | onboarding 5 langkah (langkah Vira menyusul di Fase 6) | siswa baru sampai ke misi pertama tanpa bantuan |
 | 6. Vira | tanya jawab, penyedia AI, Ajari Vira | kasus uji Bagian 10 PDF lulus |
 | 7. Hub dan QA | plaza, lampu kampus, aksesibilitas, performa, uji 2 | anggaran performa terukur |

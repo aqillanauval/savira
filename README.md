@@ -1,8 +1,8 @@
 # SAVIRA
 
-Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel juga bisa dikendalikan dengan gerakan tangan di depan kamera.
+Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel dan Nyalakan Kota juga bisa dikendalikan dengan gerakan tangan di depan kamera.
 
-**Status:** Fase 1. Modul pembelahan sel sudah bisa dipelajari; induksi magnet dan bentuk molekul menyusul. Belum ada materi yang diperiksa guru.
+**Status:** Fase 1. Modul pembelahan sel dan induksi magnet sudah bisa dipelajari; bentuk molekul menyusul. Belum ada materi yang diperiksa guru.
 
 ## Menjalankan
 
@@ -18,6 +18,8 @@ npm run dev
 | `http://localhost:5173/` | Halaman depan |
 | `http://localhost:5173/pembelahan-sel.html` | Modul pembelahan sel |
 | `http://localhost:5173/jelajah-sel.html` | Permainan Jelajah Sel, bagian dari modul pembelahan sel |
+| `http://localhost:5173/induksi-magnet.html` | Modul induksi magnet |
+| `http://localhost:5173/nyalakan-kota.html` | Permainan Nyalakan Kota, bagian dari modul induksi magnet |
 | `http://localhost:5173/gaya.html` | Warna, huruf, loader, dan lencana |
 | `http://localhost:5173/spike-gestur.html` | Percobaan cubit dan geser |
 
@@ -38,7 +40,14 @@ npm run build
 3. Tambah berkas HTML-nya di [vite.config.ts](vite.config.ts), simbolnya di `HALAMAN` ([TabelMateri.tsx](src/beranda/TabelMateri.tsx)), dan tautannya di kartu lab ([Beranda.tsx](src/beranda/Beranda.tsx)).
 4. Daftarkan isinya di [isi.test.ts](src/modul/isi.test.ts).
 
-Permainan tidak wajib. Kalau ada, isi `jelajah` di data modulnya, dan sampul modul menampilkan pintu masuknya. Aturan main, latihan, dan arti tiap gerakan Jelajah Sel ada di [aturan.ts](src/modul/pembelahan-sel/jelajah/aturan.ts), ruang 3D-nya di [ruang.ts](src/modul/pembelahan-sel/jelajah/ruang.ts).
+### Menambah permainan
+
+Permainan tidak wajib. Mesinnya satu untuk semua, di [src/modul/jelajah](src/modul/jelajah): latihan sebelum misi, enam gerakan tangan, mouse, sentuh, keyboard, dan layarnya. Yang ditulis untuk tiap permainan:
+
+1. Misi, langkah, dan pertanyaannya di `aturan.ts`. Contohnya [Nyalakan Kota](src/modul/induksi-magnet/jelajah/aturan.ts).
+2. Ruang 3D-nya di `ruang.ts`, lalu gabungkan di `utama.tsx` sebagai `Permainan`.
+3. Berkas HTML-nya di [vite.config.ts](vite.config.ts), dan `jelajah` di data modulnya supaya pintu masuknya tampil di sampul modul.
+4. Uji `aturan.test.ts` yang memanggil [periksa.test.ts](src/modul/jelajah/periksa.test.ts). Isinya memeriksa bahwa semua ruang bisa diselesaikan dan semua gerakannya dilatih dulu.
 
 ## Dokumen
 

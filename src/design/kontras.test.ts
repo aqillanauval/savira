@@ -34,6 +34,10 @@ const text = [
   ['text', 'latar-molekul'],
   ['text-redup', 'latar-sel'],
   ['text-redup', 'latar-molekul'],
+  ['text', 'latar-medan'],
+  ['text-redup', 'latar-medan'],
+  ['text', 'latar-kota'],
+  ['text-redup', 'latar-kota'],
   ...['biologi', 'kimia', 'fisika', 'benar', 'keliru', 'coral', 'sky', 'kuning', 'white'].map((c) => ['ink', c]),
 ]
 
@@ -45,6 +49,6 @@ for (const [name, t] of Object.entries(themes)) {
     }
   })
   test(`outline lolos 3:1 di tema ${name}`, () => {
-    for (const bg of ['bg', 'surface', 'latar-sel', 'latar-molekul']) assert.ok(contrast(t.outline, t[bg]) >= 3, `outline di atas ${bg}`)
+    for (const bg of ['bg', 'surface', 'latar-sel', 'latar-molekul', 'latar-medan', 'latar-kota']) assert.ok(contrast(t.outline, t[bg]) >= 3, `outline di atas ${bg}`)
   })
 }

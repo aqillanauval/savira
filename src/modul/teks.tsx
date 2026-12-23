@@ -37,9 +37,29 @@ export function KartuIstilah({ glosarium, children }: { glosarium: Record<string
   )
 }
 
-const POLA = /\*\*(.+?)\*\*|\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g
+/** Rumus dari teks biasa: `{atas/bawah}`, `_x` atau `_(xy)`, dan `^2`. */
+export function Rumus({ isi }: { isi: string }): ReactNode {
+  return [...isi.matchAll(/\{([^{}/]+)\/([^{}]+)\}|([_^])(?:\(([^)]+)\)|(.))|[^{_^]+/g)].map((m, i) => {
+    if (m[1])
+      return (
+        <span key={i} className="pecahan">
+          <span>
+            <Rumus isi={m[1]} />
+          </span>
+          <span className="sr"> dibagi </span>
+          <span>
+            <Rumus isi={m[2]} />
+          </span>
+        </span>
+      )
+    const kecil = m[4] ?? m[5]
+    return m[3] === '_' ? <sub key={i}>{kecil}</sub> : m[3] ? <sup key={i}>{kecil}</sup> : m[0]
+  })
+}
 
-/** Teks materi: `**tebal**` dan `[[istilah]]` yang bisa diketuk. */
+const POLA = /\*\*(.+?)\*\*|\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|\$([^$]+)\$/g
+
+/** Teks materi: `**tebal**`, `$rumus$`, dan `[[istilah]]` yang bisa diketuk. */
 export function Kaya({ isi }: { isi: string }) {
   const buka = use(Buka)
   const hasil: ReactNode[] = []
@@ -47,10 +67,14 @@ export function Kaya({ isi }: { isi: string }) {
   for (const m of isi.matchAll(POLA)) {
     hasil.push(isi.slice(akhir, m.index))
     akhir = m.index + m[0].length
-    const [, tebal, kata, istilah = kata] = m
+    const [, tebal, kata, istilah = kata, rumus] = m
     hasil.push(
       tebal ? (
         <strong key={m.index}>{tebal}</strong>
+      ) : rumus ? (
+        <span key={m.index} className="m-simbol">
+          <Rumus isi={rumus} />
+        </span>
       ) : (
         <button key={m.index} type="button" className="m-kata" aria-haspopup="dialog" onClick={(e) => buka(istilah, e.currentTarget)}>
           {kata}

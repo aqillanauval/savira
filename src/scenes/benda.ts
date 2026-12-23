@@ -19,7 +19,7 @@ export const AYUN = 1.15
 const LILITAN = 9
 
 /** Garis medan dari kutub utara (kiri) ke selatan (kanan), dihitung dari model dua kutub. */
-function garisMedan() {
+export function garisMedan() {
   const u = v3(-KUTUB, 0)
   const s = v3(KUTUB, 0)
   const medan = (p: THREE.Vector3) => {
@@ -44,7 +44,7 @@ function garisMedan() {
   return mergeGeometries(bagian)
 }
 
-function huruf(teks: string) {
+export function huruf(teks: string) {
   const c = document.createElement('canvas')
   c.width = c.height = 128
   const x = c.getContext('2d')!
@@ -56,6 +56,42 @@ function huruf(teks: string) {
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   return new THREE.MeshBasicMaterial({ map: t, transparent: true })
+}
+
+/** Magnet batang: kutub utara merah di kiri, kutub selatan biru di kanan. */
+export function batangMagnet() {
+  const magnet = new THREE.Group()
+  const batang = (s: number) => new RoundedBoxGeometry(0.93, 0.52, 0.52, 3, 0.07).translate(s * 0.46, 0, 0)
+  magnet.add(gambar([[batang(-1), MERAH], [batang(1), BIRU]]))
+  for (const [s, teks] of [[-1, 'U'], [1, 'S']] as const)
+    for (const balik of [0, Math.PI]) {
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.46), huruf(teks))
+      p.position.set(s * 0.55, 0, balik ? -0.265 : 0.265)
+      p.rotation.y = balik
+      magnet.add(p)
+    }
+  return magnet
+}
+
+const [PADAM, NYALA] = ['#fffdf0', '#ffc93d'].map((w) => new THREE.Color(w))
+/** Bola lampu dengan sinar kartun. `terang` dari 0 sampai 1. */
+export function buatBohlam() {
+  const grup = new THREE.Group()
+  const kaca = datar('#ffffff')
+  const bolaLampu = new THREE.SphereGeometry(0.25, 32, 24).translate(0, 0.31, 0)
+  const sinar = new THREE.Mesh(
+    mergeGeometries(Array.from({ length: 9 }, (_, i) => new THREE.CapsuleGeometry(0.035, 0.16, 4, 8).translate(0, 0.5, 0).rotateZ(((i - 4) / 4) * 2.1))),
+    datar('#f5a800'),
+  )
+  sinar.position.y = 0.31
+  grup.add(gambar([[cakram(0.15, 0.24), '#bcc6dc'], [cakram(0.165, 0.05).translate(0, -0.04, 0), '#bcc6dc']]), new THREE.Mesh(bolaLampu, kaca), new THREE.Mesh(bolaLampu, tepi), sinar)
+  const nyalakan = (terang: number) => {
+    kaca.color.lerpColors(PADAM, NYALA, Math.min(1, terang))
+    sinar.scale.setScalar(0.6 + terang * 0.55)
+    sinar.visible = terang > 0.12
+  }
+  nyalakan(0)
+  return { grup, nyalakan }
 }
 
 export function buatMagnet() {
@@ -75,30 +111,14 @@ export function buatMagnet() {
       ...[-1, 1].map((s): Bagian => [pipa([[0.8, 0.92], [0.78, 1.3], [0.3, 1.58], [0.08, 1.62]].map(([x, y]) => v3(s * x, y)), 0.045, 30, 8), TEMBAGA]),
       [bola(0.08, -0.8, 0.92), TEMBAGA],
       [bola(0.08, 0.8, 0.92), TEMBAGA],
-      [cakram(0.15, 0.24).translate(0, 1.62, 0), '#bcc6dc'],
-      [cakram(0.165, 0.05).translate(0, 1.58, 0), '#bcc6dc'],
     ]),
   )
 
-  const kaca = datar('#ffffff')
-  const bolaLampu = new THREE.SphereGeometry(0.25, 32, 24).translate(0, 1.93, 0)
-  const sinar = new THREE.Mesh(
-    mergeGeometries(Array.from({ length: 9 }, (_, i) => new THREE.CapsuleGeometry(0.035, 0.16, 4, 8).translate(0, 0.5, 0).rotateZ(((i - 4) / 4) * 2.1))),
-    datar('#f5a800'),
-  )
-  sinar.position.y = 1.93
-  isi.add(new THREE.Mesh(bolaLampu, kaca), new THREE.Mesh(bolaLampu, tepi), sinar)
+  const bohlam = buatBohlam()
+  bohlam.grup.position.y = 1.62
+  isi.add(bohlam.grup)
 
-  const magnet = new THREE.Group()
-  const batang = (s: number) => new RoundedBoxGeometry(0.93, 0.52, 0.52, 3, 0.07).translate(s * 0.46, 0, 0)
-  magnet.add(gambar([[batang(-1), MERAH], [batang(1), BIRU]]))
-  for (const [s, teks] of [[-1, 'U'], [1, 'S']] as const)
-    for (const balik of [0, Math.PI]) {
-      const p = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.46), huruf(teks))
-      p.position.set(s * 0.55, 0, balik ? -0.265 : 0.265)
-      p.rotation.y = balik
-      magnet.add(p)
-    }
+  const magnet = batangMagnet()
   magnet.add(new THREE.Mesh(garisMedan(), datar('#1967d6', 0.6)))
   isi.add(magnet)
 
@@ -106,7 +126,6 @@ export function buatMagnet() {
   let tangan: number | null = null
   let lepas = 0
   let terang = 0
-  const [padam, nyala] = ['#fffdf0', '#ffc93d'].map((w) => new THREE.Color(w))
   return {
     grup,
     magnet,
@@ -131,9 +150,7 @@ export function buatMagnet() {
       // Lampu mengikuti ggl: terang bila magnetnya bergerak cepat, padam bila diam.
       const laju = dt > 0 ? THREE.MathUtils.clamp((magnet.position.x - lama) / dt / 3.2, -1, 1) : 0
       terang = THREE.MathUtils.damp(terang, Math.min(1, Math.abs(gglRelatif(magnet.position.x, laju)) * 1.7), 14, dt)
-      kaca.color.lerpColors(padam, nyala, terang)
-      sinar.scale.setScalar(0.6 + terang * 0.55)
-      sinar.visible = terang > 0.12
+      bohlam.nyalakan(terang)
     },
   }
 }

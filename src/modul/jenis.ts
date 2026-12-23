@@ -11,12 +11,19 @@ export type Soal = {
   benar: number
 }
 
-/** `**tebal**` dan `[[istilah]]` atau `[[teks|istilah]]` dikenali di semua isi. */
+/**
+ * `**tebal**`, `[[istilah]]` atau `[[teks|istilah]]`, dan `$rumus$` dikenali di semua isi.
+ * Di dalam rumus: `{atas/bawah}` pecahan, `_x` atau `_(xy)` indeks bawah, `^2` pangkat.
+ */
 export type Blok =
   | { jenis: 'teks'; judul?: string; isi: string[]; atur?: Atur }
   | { jenis: 'fase'; judul: string; pengantar?: string; butir: { nama: string; isi: string; poin?: string[]; atur: Atur }[] }
   | { jenis: 'daftar'; judul: string; pengantar?: string; butir: [nama: string, isi: string][]; atur?: Atur }
   | { jenis: 'tabel'; judul: string; pengantar?: string; kepala: string[]; baris: string[][] }
+  /** `baca`: rumusnya diucapkan sebagai kalimat. `arti`: tiap simbol dengan arti dan satuannya. */
+  | { jenis: 'rumus'; judul: string; pengantar?: string; rumus: string; baca: string; arti: [simbol: string, arti: string][]; atur?: Atur }
+  /** Contoh soal. Langkahnya tertutup sampai siswa membukanya. */
+  | { jenis: 'contoh'; judul: string; soal: string; langkah: string[]; jawab: string; atur?: Atur }
   | { jenis: 'awas'; salah: string; benar: string }
   | { jenis: 'tahu'; isi: string }
   | { jenis: 'sisip'; judul: string; pengantar?: string; nama: string; atur?: Atur }

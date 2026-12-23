@@ -13,7 +13,7 @@ const BENTUK: Record<Bentuk, { nama: string; ikon: typeof faCube; isi: string }>
 }
 const STATUS = { 1: 'Sedang dibuat', 2: 'Dibuat setelah tiga modul pertama', 3: 'Menyusul' }
 /** Modul yang halamannya sudah ada, menurut simbolnya. */
-const HALAMAN: Record<string, string> = { Pm: '/pembelahan-sel.html' }
+const HALAMAN: Record<string, string> = { Pm: '/pembelahan-sel.html', Im: '/induksi-magnet.html' }
 
 type Props = { subjek: Subjek | null; onSubjek: (s: Subjek | null) => void }
 export function TabelMateri({ subjek, onSubjek }: Props) {

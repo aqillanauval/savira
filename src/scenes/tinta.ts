@@ -18,11 +18,17 @@ export const tepi = new THREE.ShaderMaterial({
   vertexShader: `
     uniform float uTebal; varying float vJauh;
     void main() {
-      vec4 mv = modelViewMatrix * vec4(position, 1.);
+      mat4 letak = modelViewMatrix;
+      vec3 n = normal;
+      #ifdef USE_INSTANCING
+        letak = modelViewMatrix * instanceMatrix;
+        n = mat3(instanceMatrix) * normal;
+      #endif
+      vec4 mv = letak * vec4(position, 1.);
       vJauh = -mv.z;
-      float skala = length(modelViewMatrix[0].xyz);
+      float skala = length(letak[0].xyz);
       float t = uTebal * -mv.z * min(1., skala * 2.2);
-      mv.xy += normalize(normalMatrix * normal).xy * t;
+      mv.xy += normalize(normalMatrix * n + 1e-6).xy * t;
       mv.z -= t * .6;
       gl_Position = projectionMatrix * mv;
     }`,

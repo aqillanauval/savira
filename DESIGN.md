@@ -67,6 +67,8 @@ Aku melihat setiap gambar. Isinya sesuai dengan tabel di master prompt. Heks ber
 | `--aksen` | `#1967D6` | `#7CC9F7` | Tombol utama, tautan, fokus |
 | `--latar-sel` | `#C6E6D0` | `#1C3227` | Kedalaman sel, layar gestur |
 | `--latar-molekul` | `#C5E4F5` | `#182C3A` | Kedalaman molekul, penutup |
+| `--latar-medan` | `#DCD9FB` | `#262442` | Modul induksi magnet, ruang medan dan kumparan |
+| `--latar-kota` | `#C9D5F7` | `#1C2546` | Langit di ruang kota dan sampul permainannya |
 | `--biologi` | `#8ED1AB` | sama | Lab Biologi |
 | `--fisika` | `#8F8BFF` | sama | Lab Fisika |
 | `--kimia` | `#F6CC62` | sama | Lab Kimia |
@@ -85,6 +87,8 @@ Aku melihat setiap gambar. Isinya sesuai dengan tabel di master prompt. Heks ber
 | `--aksen` di `--bg` | 4,59 | 9,70 |
 | `--text-redup` di `--latar-sel` | 5,20 | 6,68 |
 | `--text-redup` di `--latar-molekul` | 5,26 | 7,02 |
+| `--text-redup` di `--latar-medan` | 5,11 | 7,26 |
+| `--text-redup` di `--latar-kota` | 4,77 | 7,31 |
 | Teks tombol di `--aksen` | 5,31 | 9,30 |
 | `--ink` di `--fisika` | 5,88 | 5,88 |
 | `--ink` di `--coral` | 5,56 | 5,56 |
@@ -190,6 +194,8 @@ Di layar sentuh, menyeret ke atas dan ke bawah tetap menggulir halaman.
 - **Latihan sebelum misi.** Satu gerakan setiap kali, dengan tangan putih yang memperagakannya di kanan atas. Pita tugas terisi hijau selama gerakannya ditahan, dan gerakan yang terbaca salah disebut namanya.
 - **Tangan siswa digambar 3D warna kuning** mengikuti kamera, dan tangan contoh berwarna putih. Lingkaran kecil di tangannya adalah titik yang menunjuk.
 - **Daftar gerakan** di kanan atas selama misi. Baris yang sedang terbaca berwarna kuning, dan gerakan yang diminta diberi kotak.
+- **Benda di dunia nyata ikut tema.** Di tema gelap, tanah dan bukit di ruang kota ikut malam, supaya jendela yang menyala paling menonjol.
+- **Di HP, daftar misi menutup sendiri** setelah siswa meminta bantuan, supaya peragaannya terlihat.
 - **Cincin putus-putus** menandai benda yang bisa dikerjakan. Garisnya menjadi kuning penuh saat bisa diperiksa atau sedang ditahan.
 - **Panah kuning di tepi** menunjukkan arah bagian yang belum ditemukan.
 - **Tanda tanya kuning** berarti belum dikenal. Setelah diperiksa, tandanya berganti nama bagian.

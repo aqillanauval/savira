@@ -1,18 +1,18 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowDown, faArrowLeft, faArrowRight, faArrowUp, faCircle, faCircleCheck, faHand, faListCheck, faLocationArrow, faMoon, faRotate, faSun, faVideoSlash } from '@fortawesome/free-solid-svg-icons'
 import { animate, motion, useReducedMotion } from 'motion/react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type RefObject, type WheelEvent } from 'react'
-import { useTema } from '../../../beranda/gerak.tsx'
-import { Tombol } from '../../../beranda/komponen.tsx'
-import type { StatusKamera, Tangan } from '../../../engine/pelacak.ts'
-import type { Isyarat } from '../../../engine/tangan.ts'
-import { baca, simpan } from '../../kemajuan.ts'
-import { CETAKAN, PASANGAN, RUANG, awalMain, cara, dinilai, faseKini, isyaratTahan, langkahKini, latihan, tahap, tindak as jalankan, tugas, type Kontrol, type Main } from './aturan.ts'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type RefObject, type WheelEvent } from 'react'
+import { useTema } from '../../beranda/gerak.tsx'
+import { Tombol } from '../../beranda/komponen.tsx'
+import type { StatusKamera, Tangan } from '../../engine/pelacak.ts'
+import type { Isyarat } from '../../engine/tangan.ts'
+import { baca, simpan } from '../kemajuan.ts'
+import { awalMain, cara, dinilai, faseKini, langkahKini, langkahMain, latihan, tahap, tindak as jalankan, tugas, type Kontrol, type MisiProps } from './aturan.ts'
 import type { Dunia } from './dunia.ts'
+import type { Permainan } from './ruang.ts'
 import { GambarTangan } from './GambarTangan.tsx'
 import { DaftarLatihan, KataLatihan, Petunjuk } from './Latihan.tsx'
 
-const MODUL = 'pembelahan-sel'
 const STATUS: Record<StatusKamera, string> = {
   izin: 'Izinkan kamera di jendela kecil yang muncul.',
   muat: 'Memuat pelacak tangan, sekitar 12 MB sekali unduh.',
@@ -24,10 +24,11 @@ const STATUS: Record<StatusKamera, string> = {
   gagal: 'Pelacak tangan gagal dimuat. Periksa internetmu, lalu coba lagi.',
 }
 const tanpaTangan = (): Kontrol => (window.matchMedia('(pointer: coarse)').matches ? 'sentuh' : 'mouse')
-const bacaJelajah = () => baca(MODUL).jelajah ?? { ruang: [], temuan: [] }
 const tunggu = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-export function Jelajah() {
+/** Satu permainan jelajah. `permainan` harus objek yang tetap, bukan yang dibuat ulang tiap kali digambar. */
+export function Jelajah({ permainan: P }: { permainan: Permainan }) {
+  const RUANG = P.ruang
   const still = useReducedMotion() ?? false
   const [gelap, balikTema] = useTema()
   const [layar, setLayar] = useState<'awal' | 'main' | 'akhir'>('awal')
@@ -37,7 +38,7 @@ export function Jelajah() {
   const [kontrol, setKontrol] = useState(tanpaTangan)
   const [status, setStatus] = useState<StatusKamera | null>(null)
   const [rusak, setRusak] = useState(false)
-  const [catatan, setCatatan] = useState(bacaJelajah)
+  const [catatan, setCatatan] = useState(() => baca(P.modul).jelajah ?? { ruang: [], temuan: [] })
   const [nilai, setNilai] = useState({ tepat: 0, dari: 0 })
   /** Latihan yang sedang berjalan. Null berarti misinya sudah dimulai. */
   const [ke, setKe] = useState<number | null>(null)
@@ -61,6 +62,7 @@ export function Jelajah() {
   const terlatih = useRef(new Set<number>())
   const ruang = RUANG[nomor]
   const t = tahap(ruang, main)
+  const langkah = langkahMain(ruang, main)
   const fase = faseKini(ruang, main)
   const pakaiTangan = kontrol === 'tangan'
   const daftar = latihan(ruang, kontrol)
@@ -68,7 +70,7 @@ export function Jelajah() {
   const teksTugas = !latih ? tugas(ruang, main) : beres ? 'Berhasil' : `Latihan ${ke! + 1} dari ${daftar.length}: ${latih.nama.toLowerCase()}`
 
   const tindak = useCallback((aksi: string) => {
-    const r = RUANG[kini.current.nomor]
+    const r = P.ruang[kini.current.nomor]
     const lama = kini.current.main
     const m = jalankan(r, lama, aksi)
     kini.current.main = m
@@ -77,23 +79,23 @@ export function Jelajah() {
     if (m.langkah > lama.langkah && dinilai(r, lama)) setNilai((n) => ({ tepat: n.tepat + m.tepat - lama.tepat, dari: n.dari + 1 }))
     const selesai = tahap(r, m) === 'selesai' && m !== lama
     if (selesai || m.temuan.length > lama.temuan.length) {
-      const k = baca(MODUL)
+      const k = baca(P.modul)
       const j = k.jelajah ?? { ruang: [], temuan: [] }
       const baru = { ruang: [...new Set([...j.ruang, ...(selesai ? [r.id] : [])])], temuan: [...new Set([...j.temuan, ...m.temuan])] }
-      simpan(MODUL, { ...k, jelajah: baru })
+      simpan(P.modul, { ...k, jelajah: baru })
       setCatatan(baru)
     }
     return m
-  }, [])
+  }, [P])
 
   // ---------- Dunia 3D ----------
   useEffect(() => {
     let batal = false
-    void import('./dunia.ts')
-      .then(async ({ bukaDunia }) => {
+    void Promise.all([import('./dunia.ts'), P.ruang3d()])
+      .then(async ([{ bukaDunia }, { buatRuang }]) => {
         if (batal) return
-        dunia.current = bukaDunia({ kanvas: kanvas.current!, lapis: lapis.current!, cincin: cincin.current!, kursor: kursor.current!, garis, panah: panah.current!, contoh, still, tindak, latihBeres: () => setBeres(true) })
-        await dunia.current.masuk('sel', awalMain(), true)
+        dunia.current = bukaDunia({ ruang: P.ruang, buatRuang, kanvas: kanvas.current!, lapis: lapis.current!, cincin: cincin.current!, kursor: kursor.current!, garis, panah: panah.current!, contoh, still, tindak, latihBeres: () => setBeres(true) })
+        await dunia.current.masuk(P.ruang[0].id, awalMain(), P.ruang[0].id, true)
         kanvas.current?.classList.add('siap')
       })
       .catch(() => setRusak(true))
@@ -102,7 +104,7 @@ export function Jelajah() {
       dunia.current?.tutup()
       dunia.current = null
     }
-  }, [still, tindak])
+  }, [P, still, tindak])
   useEffect(() => dunia.current?.warnai(), [gelap])
 
   /** Tirai tinta menutup layar, ruangnya berganti di baliknya. Tiap ruang dibuka dengan latihan gerakan, lalu misinya. */
@@ -124,7 +126,7 @@ export function Jelajah() {
     setLayar('main')
     setKe(null)
     setBeres(false)
-    await Promise.all([dunia.current.masuk(latihanDulu && 'langkah' in RUANG[n] ? 'latihan' : RUANG[n].id, m), tunggu(1300)])
+    await Promise.all([dunia.current.masuk(latihanDulu && 'langkah' in RUANG[n] ? 'latihan' : RUANG[n].id, m, RUANG[n].id), tunggu(1300)])
     if (latihanDulu) setKe(0)
     await animate(el, { opacity: [1, 0] }, { duration: still ? 0.15 : 0.35 })
     el.hidden = true
@@ -154,8 +156,8 @@ export function Jelajah() {
   }
   const idLatih = beres ? undefined : (latih?.id ?? null)
   useEffect(() => {
-    if (idLatih !== undefined) dunia.current?.latih(idLatih)
-  }, [idLatih])
+    if (idLatih !== undefined) dunia.current?.latih(latih)
+  }, [idLatih]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!beres) return
     const jeda = setTimeout(() => {
@@ -223,8 +225,10 @@ export function Jelajah() {
       if (e.ctrlKey || e.metaKey || e.altKey) return
       // Spasi dan Enter di atas tombol tetap menekan tombol itu.
       if ((e.code === 'Space' || e.code === 'Enter') && e.target instanceof Element && e.target.closest('button, a, summary')) return
+      // Tombol yang ditahan mengirim keydown berulang. Hanya yang pertama yang dihitung.
+      if (e.repeat) return void (/^(Arrow|Space|Enter)/.test(e.code) && e.preventDefault())
       const huruf = e.key.toUpperCase()
-      if (!berlatih && RUANG[kini.current.nomor].id === 'dna' && huruf in PASANGAN) dunia.current?.bantu(huruf)
+      if (!berlatih && P.huruf?.(P.ruang[kini.current.nomor].id, huruf)) dunia.current?.bantu(huruf)
       else if (dunia.current?.kunci(e.code, true)) e.preventDefault()
     }
     const naik = (e: KeyboardEvent) => dunia.current?.kunci(e.code, false)
@@ -237,7 +241,7 @@ export function Jelajah() {
       window.removeEventListener('keyup', naik)
       window.removeEventListener('blur', lupa)
     }
-  }, [layar, berlatih])
+  }, [P, layar, berlatih])
 
   const tangan = useTangan(dunia, setIsyarat, (s) => {
     setStatus(s)
@@ -253,8 +257,8 @@ export function Jelajah() {
   const kameraMenunggu = status === 'izin' || status === 'muat'
 
   return (
-    <main className="j" data-ruang={ruang.id} data-layar={layar} data-kamera={kameraHidup}>
-      <canvas ref={kanvas} className="j-dunia" tabIndex={layar === 'main' ? 0 : -1} role="application" aria-label={'temuan' in ruang ? `Ruang 3D ${ruang.nama}. Panah untuk menoleh, spasi untuk maju, Enter untuk terbang ke bagian berikutnya lalu memeriksanya.` : `Ruang 3D ${ruang.nama}. Tahan spasi untuk mengerjakan langkahnya, atau tekan Enter.`} {...petunjuk} />
+    <main className="j" style={{ '--latar': `var(${ruang.latar})` } as CSSProperties} data-ruang={ruang.id} data-layar={layar} data-kamera={kameraHidup}>
+      <canvas ref={kanvas} className="j-dunia" tabIndex={layar === 'main' ? 0 : -1} role="application" aria-label={'temuan' in ruang ? `Ruang 3D ${ruang.nama}. Panah untuk menoleh, spasi untuk maju, Enter untuk terbang ke bagian berikutnya lalu memeriksanya.` : `Ruang 3D ${ruang.nama}. ${langkah?.jenis === 'jawab' ? 'Pilih jawabannya lewat tombol di bawah.' : 'Tahan spasi untuk mengerjakan langkahnya, atau tekan Enter.'}`} {...petunjuk} />
       <div ref={cincin} className="j-cincin" hidden aria-hidden />
       <div ref={lapis} className="j-label" aria-hidden>
         <svg />
@@ -264,7 +268,7 @@ export function Jelajah() {
       </button>
 
       <header className="j-bar">
-        <a className="j-keluar" href="/pembelahan-sel.html">
+        <a className="j-keluar" href={`/${P.modul}.html`}>
           <FontAwesomeIcon icon={faArrowLeft} aria-hidden /> <span>Modul</span>
         </a>
         {layar === 'main' && (
@@ -295,19 +299,19 @@ export function Jelajah() {
             </motion.span>
             <i ref={garis} />
           </p>
-          {latih ? <DaftarLatihan daftar={daftar} ke={ke!} beres={beres} /> : t !== 'selesai' && t !== 'pilih' && <Misi key={ruang.id} nomor={nomor} main={main} onBantu={(a) => dunia.current?.bantu(a)} />}
+          {latih ? <DaftarLatihan daftar={daftar} ke={ke!} beres={beres} /> : t !== 'selesai' && t !== 'pilih' && <Misi key={ruang.id} ruang={ruang} main={main} Tambahan={P.Tambahan} onBantu={(a) => dunia.current?.bantu(a)} />}
           {pakaiTangan && latih && (
             <div ref={contoh} className="j-contoh" aria-hidden>
               <b>Tirukan ini</b>
             </div>
           )}
-          {pakaiTangan && !latih && t !== 'selesai' && <Petunjuk ruang={ruang.id} isyarat={isyarat} perlu={isyaratTahan(ruang, main)} />}
+          {pakaiTangan && !latih && t !== 'selesai' && <Petunjuk guna={ruang.guna} isyarat={isyarat} perlu={langkah && langkah.jenis !== 'jawab' ? langkah.isyarat : null} />}
           {!pakaiTangan && 'temuan' in ruang && t !== 'selesai' && <Kemudi dunia={dunia} berikutnya={!latih} />}
           <section ref={vira} className="j-vira" aria-label="Vira">
             <img src={`/brand/vira-${t === 'selesai' || beres || (!latih && main.pesan?.nada === 'benar') ? 'sorak' : !latih && main.pesan?.nada === 'keliru' ? 'pikir' : 'tunjuk'}.webp`} alt="" width="110" height="120" />
             <div className="j-kata" aria-live="polite">
               {latih ? (
-                <KataLatihan latih={latih} beres={beres} seret={'langkah' in ruang && latih.id === 'cubit'} pakaiTangan={pakaiTangan} isyarat={isyarat} onLewati={mulaiMisi} />
+                <KataLatihan latih={latih} beres={beres} pakaiTangan={pakaiTangan} isyarat={isyarat} onLewati={mulaiMisi} />
               ) : (
                 <>
                   {main.pesan && (
@@ -326,6 +330,15 @@ export function Jelajah() {
                   ) : (
                     <p className={main.pesan ? 'j-cara' : ''}>{cara(ruang, main, kontrol)}</p>
                   )}
+                  {langkah?.jawab && (
+                    <div className="j-jawab" role="group" aria-label={tugas(ruang, main)}>
+                      {langkah.jawab.map((j) => (
+                        <button key={j.aksi} type="button" onClick={() => dunia.current?.jawab(j.aksi)}>
+                          {pakaiTangan && <GambarTangan isyarat={j.isyarat} />} {j.teks}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   {t === 'pilih' && 'akhir' in ruang && (
                     <div className="j-jawab" role="group" aria-label={ruang.akhir.soal}>
                       {ruang.akhir.pilihan.map((p) => (
@@ -343,9 +356,9 @@ export function Jelajah() {
       )}
 
       {layar === 'awal' && (
-        <Awal catatan={catatan} kontrol={kontrol} status={status} rusak={rusak} menunggu={kameraMenunggu} onTangan={tangan.nyalakan} onMulai={masuk} />
+        <Awal permainan={P} catatan={catatan} kontrol={kontrol} status={status} rusak={rusak} menunggu={kameraMenunggu} onTangan={tangan.nyalakan} onMulai={masuk} />
       )}
-      {layar === 'akhir' && <Akhir nilai={nilai} temuan={catatan.temuan} onLagi={() => (setNilai({ tepat: 0, dari: 0 }), masuk(0))} />}
+      {layar === 'akhir' && <Akhir permainan={P} nilai={nilai} temuan={catatan.temuan} onLagi={() => (setNilai({ tepat: 0, dari: 0 }), masuk(0))} />}
 
       <figure className="j-kamera" hidden={!kameraHidup}>
         <canvas ref={tangan.kanvas} width="320" height="240" aria-hidden />
@@ -402,16 +415,13 @@ function useTangan(dunia: RefObject<Dunia | null>, onIsyarat: (i: Isyarat | null
       onIsyarat(t.ada ? t.isyarat : undefined)
       // Panah penunjuk arah dilewati, supaya tidak menahan tangan yang sedang menunjuk.
       const tombol = t.ada ? (document.elementFromPoint(p.x, p.y)?.closest('button:not(:disabled, .j-panah), a[href], summary') ?? null) : null
-      dunia.current?.tangan(t, !!tombol)
+      dunia.current?.tangan(t, p, !!tombol)
       if (tombol !== l.disorot) {
         l.disorot?.classList.remove('j-disorot')
         tombol?.classList.add('j-disorot')
         l.disorot = tombol
       }
-      if (cubit && !l.cubit) {
-        if (tombol instanceof HTMLElement) tombol.click()
-        else dunia.current?.tekan(p, true)
-      } else if (!cubit && l.cubit) dunia.current?.lepas(p)
+      if (cubit && !l.cubit && tombol instanceof HTMLElement) tombol.click()
       l.cubit = cubit
       dunia.current?.arahkan(t.ada && !tombol ? p : null)
     },
@@ -426,7 +436,7 @@ function useTangan(dunia: RefObject<Dunia | null>, onIsyarat: (i: Isyarat | null
     if (sibuk.current || mati.current) return
     sibuk.current = true
     try {
-      const { nyalakanTangan } = await import('../../../engine/pelacak.ts')
+      const { nyalakanTangan } = await import('../../engine/pelacak.ts')
       mati.current = await nyalakanTangan(kanvas.current!, onTangan, (s) => lapor.current(s))
     } catch {
       lapor.current('gagal')
@@ -471,16 +481,21 @@ function Kemudi({ dunia, berikutnya }: { dunia: RefObject<Dunia | null>; berikut
 }
 
 // ---------------------------------------------------------------- Daftar misi
-type MisiProps = { nomor: number; main: Main; onBantu: (aksi: string) => void }
-function Misi({ nomor, main, onBantu }: MisiProps) {
-  const r = RUANG[nomor]
+function Misi({ ruang: r, main, onBantu, Tambahan }: MisiProps & Pick<Permainan, 'Tambahan'>) {
   const t = tahap(r, main)
-  /** Basa yang sudah berpasangan. Sebelum pilinannya terbuka, nilainya -1. */
-  const terpasang = main.langkah - 1
   const [buka] = useState(() => window.innerWidth > 900 && window.innerWidth > window.innerHeight)
   const butir = (id: string, teks: string, beres: boolean, bisa: boolean, bantuan: string) => (
     <li key={id} className={beres ? 'beres' : ''}>
-      <button type="button" disabled={!bisa} onClick={() => onBantu(id)} aria-label={`${teks}${beres ? ', selesai' : ''}. ${bantuan}`}>
+      <button
+        type="button"
+        disabled={!bisa}
+        onClick={(e) => {
+          onBantu(id)
+          // Di layar sempit daftarnya menutupi ruangnya, jadi ditutup lagi supaya bantuannya terlihat.
+          e.currentTarget.closest('details')!.open = buka
+        }}
+        aria-label={`${teks}${beres ? ', selesai' : ''}. ${bantuan}`}
+      >
         <FontAwesomeIcon icon={beres ? faCircleCheck : faCircle} aria-hidden />
         <span>{teks}</span>
         {bisa && <FontAwesomeIcon className="j-antar" icon={faLocationArrow} aria-hidden />}
@@ -505,56 +520,39 @@ function Misi({ nomor, main, onBantu }: MisiProps) {
             {r.langkah.map((l, i) => {
               const { ke, sudah } = langkahKini(r, main)
               const kini = ke === i
-              const nama = r.id === 'belah' ? l.fase : l.teks
-              return butir(l.id, kini && nama !== l.teks ? `${nama}: ${l.teks.toLowerCase()}${l.kali > 1 ? ` (${sudah} dari ${l.kali})` : ''}` : nama, ke > i, kini && l.id !== 'pasang', 'Kerjakan langkah ini')
+              // Fase yang berganti tiap langkah lebih penting untuk diingat daripada tugasnya.
+              const nama = l.fase === r.fase ? l.teks : l.fase
+              const hitung = kini && l.kali > 1 ? ` (${sudah} dari ${l.kali})` : ''
+              return butir(l.id, (kini && nama !== l.teks ? `${nama}: ${l.teks[0].toLowerCase()}${l.teks.slice(1)}` : nama) + hitung, ke > i, kini && !l.nilai, 'Kerjakan langkah ini')
             })}
           </ul>
-          {r.id === 'belah' && <small>Sulit melakukannya? Pilih langkahnya, nanti dibantu.</small>}
+          {r.langkah.every((l) => !l.nilai) && <small>Sulit melakukannya? Pilih langkahnya, nanti dibantu.</small>}
         </>
       )}
-      {r.id === 'dna' && (
-        <>
-          <p className="j-untai" aria-label={`${terpasang} dari ${CETAKAN.length} basa sudah berpasangan`}>
-            {CETAKAN.map((b, i) => (
-              <span key={i} className={i < terpasang ? 'beres' : i === terpasang ? 'kini' : ''}>
-                <b>{b}</b>
-                <b>{i < terpasang ? PASANGAN[b] : '?'}</b>
-              </span>
-            ))}
-          </p>
-          <div className="j-basa" role="group" aria-label="Pasang basa tanpa menyeret">
-            {Object.keys(PASANGAN).map((b) => (
-              <button key={b} type="button" disabled={terpasang < 0 || t !== 'kerja'} onClick={() => onBantu(b)}>
-                {b}
-              </button>
-            ))}
-          </div>
-          <small>Bisa juga tekan hurufnya di sini atau di keyboard.</small>
-        </>
-      )}
+      {Tambahan && <Tambahan ruang={r} main={main} onBantu={onBantu} />}
     </details>
   )
 }
 
 // ---------------------------------------------------------------- Pembuka dan penutup
-type AwalProps = { catatan: { ruang: string[] }; kontrol: Kontrol; status: StatusKamera | null; rusak: boolean; menunggu: boolean; onTangan: () => void; onMulai: (n: number) => void }
-function Awal({ catatan, kontrol, status, rusak, menunggu, onTangan, onMulai }: AwalProps) {
-  const lanjut = RUANG.findIndex((r) => !catatan.ruang.includes(r.id))
+type AwalProps = { permainan: Permainan; catatan: { ruang: string[] }; kontrol: Kontrol; status: StatusKamera | null; rusak: boolean; menunggu: boolean; onTangan: () => void; onMulai: (n: number) => void }
+function Awal({ permainan: P, catatan, kontrol, status, rusak, menunggu, onTangan, onMulai }: AwalProps) {
+  const lanjut = P.ruang.findIndex((r) => !catatan.ruang.includes(r.id))
   const mulai = Math.max(0, lanjut)
   return (
     <section className="j-kartu j-awal">
       <div>
-        <h1>Jelajah Sel</h1>
-        <p className="j-cerita">Kulitmu lecet. Untuk menutup lukanya, satu sel harus menjadi dua. Masuk ke dalamnya, kenali isinya, lalu bantu sel itu membelah.</p>
+        <h1>{P.judul}</h1>
+        <p className="j-cerita">{P.cerita}</p>
         {rusak ? (
           <p className="j-galat" role="alert">
-            Ruang 3D tidak bisa dibuka di perangkat ini. <a href="/pembelahan-sel.html">Belajar lewat modulnya</a>, isinya sama lengkapnya.
+            Ruang 3D tidak bisa dibuka di perangkat ini. <a href={`/${P.modul}.html`}>Belajar lewat modulnya</a>, isinya sama lengkapnya.
           </p>
         ) : (
           <>
             <div className="j-pilih">
               <Tombol className="j-mulai" data-lanjut onClick={() => onMulai(mulai)}>
-                {kontrol === 'tangan' ? 'Cubit di sini untuk mulai' : lanjut > 0 ? `Lanjut ke ruang ${mulai + 1}` : 'Mulai menjelajah'} <FontAwesomeIcon icon={faArrowRight} aria-hidden />
+                {kontrol === 'tangan' ? 'Cubit di sini untuk mulai' : lanjut > 0 ? `Lanjut ke ruang ${mulai + 1}` : P.mulai} <FontAwesomeIcon icon={faArrowRight} aria-hidden />
               </Tombol>
               {kontrol !== 'tangan' && (
                 <Tombol jenis="kedua" onClick={onTangan} disabled={menunggu}>
@@ -570,7 +568,7 @@ function Awal({ catatan, kontrol, status, rusak, menunggu, onTangan, onMulai }: 
         )}
       </div>
       <ol>
-        {RUANG.map((r, i) => (
+        {P.ruang.map((r, i) => (
           <li key={r.id}>
             <button type="button" disabled={rusak} onClick={() => onMulai(i)}>
               <b aria-hidden>{i + 1}</b>
@@ -587,9 +585,9 @@ function Awal({ catatan, kontrol, status, rusak, menunggu, onTangan, onMulai }: 
   )
 }
 
-type AkhirProps = { nilai: { tepat: number; dari: number }; temuan: string[]; onLagi: () => void }
-function Akhir({ nilai, temuan, onLagi }: AkhirProps) {
-  const semua = RUANG.flatMap((r) => ('temuan' in r ? r.temuan : []))
+type AkhirProps = { permainan: Permainan; nilai: { tepat: number; dari: number }; temuan: string[]; onLagi: () => void }
+function Akhir({ permainan: { modul, ruang, tutup }, nilai, temuan, onLagi }: AkhirProps) {
+  const semua = ruang.flatMap((r) => ('temuan' in r ? r.temuan : []))
   const judul = useRef<HTMLHeadingElement>(null)
   useEffect(() => judul.current?.focus({ preventScroll: true }), [])
   return (
@@ -598,7 +596,7 @@ function Akhir({ nilai, temuan, onLagi }: AkhirProps) {
         <img src="/brand/vira-sorak.webp" alt="" width="150" height="164" />
         <div>
           <h1 ref={judul} tabIndex={-1}>
-            Satu sel jadi dua
+            {tutup.judul}
           </h1>
           <p>
             {nilai.dari > 0 && (
@@ -606,11 +604,11 @@ function Akhir({ nilai, temuan, onLagi }: AkhirProps) {
                 {nilai.tepat} dari {nilai.dari} tantangan kamu jawab tepat pada percobaan pertama.{' '}
               </>
             )}
-            Luka menutup karena pembelahan seperti ini terjadi berulang kali.
+            {tutup.teks}
           </p>
           <div className="j-pilih">
-            <a className="tombol utama" href="/pembelahan-sel.html#mitosis">
-              Dalami mitosis <FontAwesomeIcon icon={faArrowRight} aria-hidden />
+            <a className="tombol utama" href={`/${modul}.html#${tutup.bagian}`}>
+              {tutup.tombol} <FontAwesomeIcon icon={faArrowRight} aria-hidden />
             </a>
             <Tombol jenis="kedua" onClick={onLagi}>
               <FontAwesomeIcon icon={faRotate} aria-hidden /> Main lagi
@@ -618,9 +616,9 @@ function Akhir({ nilai, temuan, onLagi }: AkhirProps) {
           </div>
         </div>
       </header>
-      <h2>Ingat fasenya lewat tanganmu</h2>
+      <h2>{tutup.ulang}</h2>
       <ol className="j-ingat">
-        {RUANG.flatMap((r) => (r.id === 'belah' && 'langkah' in r ? r.langkah : [])).map((l) => (
+        {ruang.flatMap((r) => (r.id === tutup.ingat && 'langkah' in r ? r.langkah : [])).map((l) => (
           <li key={l.id}>
             <GambarTangan isyarat={l.isyarat} />
             <span>

@@ -7,89 +7,14 @@ import { Tali } from '../../../scenes/tali.ts'
 import { bola, cakram, cat, gambar, pipa, rakit, selaput, v3, type Bagian } from '../../../scenes/tinta.ts'
 import { BASA, buatSelMembelah } from '../adegan.ts'
 import { campurKromatid, kromatid, lunak, type Keadaan } from '../gerak.ts'
-import { CETAKAN, PASANGAN, RUANG, langkahKini, type Basa, type IdLatih, type IdRuang, type Main, type RuangIsi } from './aturan.ts'
+import { langkahKini, type RuangIsi } from '../../jelajah/aturan.ts'
+import { putarKe, sebar, tabur, type Alat, type Ruang, type Sasaran, type Titik } from '../../jelajah/ruang.ts'
+import { CETAKAN, PASANGAN, RUANG, type Basa } from './aturan.ts'
 
 const { clamp, damp, lerp } = THREE.MathUtils
-export type Titik = { x: number; y: number }
-
-/** Yang dipinjamkan dunia ke tiap ruang. Titik layar dalam piksel CSS. */
-export type Alat = {
-  still: boolean
-  /** Titik temu kursor dengan bidang tegak di `z`. */
-  keBidang: (p: Titik, z?: number) => THREE.Vector3
-  keLayar: (v: THREE.Vector3) => Titik
-  tindak: (aksi: string) => Main
-}
-export type Sasaran = {
-  id: string
-  di: THREE.Vector3
-  r: number
-  /** Tempat terbaik untuk melihatnya, dituju saat siswa minta diantar. */
-  dari: THREE.Vector3
-  benda?: THREE.Object3D
-  /** Peragaan singkat tentang tugasnya, diputar saat bagian ini diperiksa. `u` dari 0 sampai 1. */
-  peraga?: (u: number) => void
-}
-/** Ruang yang dijelajahi dengan terbang. Pusatnya selalu di titik nol. */
-export type Terbang = {
-  awal: THREE.Vector3
-  laju: number
-  sasaran: Sasaran[]
-  /** Bola di pusat yang menutupi benda di belakangnya. */
-  halang: number
-  /** Jari-jari ruangnya. Di dekat tepi, kamera berputar balik ke tengah. */
-  luar: number
-  /** Menahan penjelajah supaya tidak menembus benda. */
-  batas: (p: THREE.Vector3) => void
-  /** Dituju saat ruangnya selesai. */
-  pintu?: THREE.Vector3
-}
-/** Ruang yang dikerjakan dari depan: benda diseret dengan kursor. */
-export type Kerja = {
-  /** Lebar, tinggi, dan pusat bidang yang harus muat di layar. */
-  kotak: [number, number, number, number]
-  /** Yang sebaiknya dipegang atau dituju sekarang. */
-  bidik: () => { di: THREE.Vector3; r: number; kena: boolean } | null
-  tekan: (p: Titik) => void
-  gerak: (p: Titik) => void
-  /** `ketuk`: ditekan lalu dilepas di tempat yang sama. */
-  lepas: (p: Titik, ketuk: boolean) => void
-  /** Langkah yang ditahan, sudah berjalan sejauh `u` (0 sampai 1). `latih`: gerakan yang sedang dilatih. */
-  alirkan: (u: number, latih?: IdLatih) => void
-  /** Mengerjakan satu langkah tanpa menyeret, untuk tombol dan keyboard. */
-  bantu: (aksi: string) => void
-}
-export type Ruang = {
-  grup: THREE.Group
-  latar: '--latar-sel' | '--latar-molekul'
-  kabut: [number, number]
-  label: Label[]
-  terapkan: (m: Main) => void
-  detak: (dt: number, waktu: number) => void
-  terbang?: Terbang
-  kerja?: Kerja
-}
-
-/** Titik ke-i dari n yang tersebar rata di permukaan bola. */
-const sebar = (i: number, n: number) => {
-  const y = 1 - (2 * (i + 0.5)) / n
-  const s = Math.sqrt(1 - y * y)
-  return v3(Math.cos(i * 2.39996) * s, y, Math.sin(i * 2.39996) * s)
-}
 const HADAP = v3(0, 0, 1)
 const TEGAK = v3(0, 1)
-const ruangIsi = (id: IdRuang) => RUANG.find((r) => r.id === id) as RuangIsi
-const putarKe = (dari: THREE.Vector3, ke: THREE.Vector3) => new THREE.Quaternion().setFromUnitVectors(dari, ke)
-function tabur(geo: THREE.BufferGeometry, n: number, letak: (i: number) => { di: THREE.Vector3; besar: number; putar?: THREE.Quaternion }) {
-  const m = new THREE.InstancedMesh(geo, cat, n)
-  const lurus = new THREE.Quaternion()
-  for (let i = 0; i < n; i++) {
-    const { di, besar, putar = lurus } = letak(i)
-    m.setMatrixAt(i, new THREE.Matrix4().compose(di, putar, v3(besar, besar, besar)))
-  }
-  m.computeBoundingSphere()
-  return m
-}
+const ruangIsi = (id: string) => RUANG.find((r) => r.id === id) as RuangIsi
 
 // ================================================================ 1. Di dalam sel
 function ruangSel(): Ruang {
@@ -184,7 +109,6 @@ function ruangSel(): Ruang {
 
   return {
     grup,
-    latar: '--latar-sel',
     kabut: [13, 46],
     label: [],
     terapkan() {},
@@ -339,7 +263,6 @@ function ruangDna(alat: Alat): Ruang {
 
   const ruang: Ruang = {
     grup,
-    latar: '--latar-molekul',
     kabut: [1e4, 1e5],
     label: [],
     terapkan(m) {
@@ -509,7 +432,6 @@ function ruangKromosom(): Ruang {
   const dorong = v3(0, 0)
   return {
     grup,
-    latar: '--latar-molekul',
     kabut: [22, 74],
     label: [],
     terapkan() {},
@@ -598,7 +520,6 @@ function ruangBelah(alat: Alat): Ruang {
 
   const ruang: Ruang = {
     grup,
-    latar: '--latar-sel',
     kabut: [1e4, 1e5],
     label: [],
     terapkan(m) {
@@ -687,7 +608,7 @@ function ruangLatihan(alat: Alat): Ruang {
   tempat.position.set(1.9, 0, -0.4)
   grup.add(kromosom, selubung, tempat)
 
-  let gerakan: IdLatih | undefined
+  let gerakan: string | undefined
   let u = 0
   let kini = 0
   let seret: THREE.Vector3 | null = null
@@ -705,7 +626,6 @@ function ruangLatihan(alat: Alat): Ruang {
   }
   const ruang: Ruang = {
     grup,
-    latar: '--latar-molekul',
     kabut: [1e4, 1e5],
     label: [],
     terapkan() {},
@@ -741,8 +661,8 @@ function ruangLatihan(alat: Alat): Ruang {
         else tuju.set(-1.7, 0, 0)
       },
       alirkan(baru, latih) {
-        if (latih !== gerakan) {
-          gerakan = latih
+        if (latih && latih.id !== gerakan) {
+          gerakan = latih.id
           kini = 0
           seret = null
           tuju.set(pindah() ? -1.7 : 0, 0, 0)
@@ -755,4 +675,5 @@ function ruangLatihan(alat: Alat): Ruang {
   return ruang
 }
 
-export const buatRuang = (id: IdRuang | 'latihan', alat: Alat): Ruang => ({ sel: ruangSel, dna: ruangDna, kromosom: ruangKromosom, belah: ruangBelah, latihan: ruangLatihan })[id](alat)
+const BUAT: Record<string, (alat: Alat) => Ruang> = { sel: ruangSel, dna: ruangDna, kromosom: ruangKromosom, belah: ruangBelah, latihan: ruangLatihan }
+export const buatRuang = (id: string, alat: Alat) => BUAT[id](alat)

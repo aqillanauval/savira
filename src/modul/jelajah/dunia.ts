@@ -1,18 +1,20 @@
 import type { RefObject } from 'react'
 import * as THREE from 'three'
-import { POSE, campurPose, titikTangan } from '../../../engine/contoh.ts'
-import { TANPA_TANGAN, type Tangan } from '../../../engine/pelacak.ts'
-import { KUNING } from '../../../scenes/benda.ts'
-import { pasangLabel, type Label } from '../../../scenes/label.ts'
-import { buatTangan3d, type Tangan3d } from '../../../scenes/tangan3d.ts'
-import { aturKabut, aturTepi, lampu } from '../../../scenes/tinta.ts'
-import { RUANG, isyaratTahan, kemudi, langkahKini, tahap, type IdLatih, type IdRuang, type Main } from './aturan.ts'
-import { buatRuang, type Alat, type Ruang, type Sasaran, type Titik } from './ruang.ts'
+import { POSE, campurPose, titikTangan } from '../../engine/contoh.ts'
+import { TANPA_TANGAN, type Tangan } from '../../engine/pelacak.ts'
+import { KUNING } from '../../scenes/benda.ts'
+import { pasangLabel, type Label } from '../../scenes/label.ts'
+import { buatTangan3d, type Tangan3d } from '../../scenes/tangan3d.ts'
+import { aturKabut, aturTepi, lampu } from '../../scenes/tinta.ts'
+import { isyaratTahan, kemudi, langkahMain, tahap, type Latih, type Main, type RuangMain } from './aturan.ts'
+import type { Alat, Ruang, Sasaran, Titik } from './ruang.ts'
 
 const { clamp, damp } = THREE.MathUtils
 /** Pinggir layar yang tertutup panel, dalam piksel. Adegannya dipusatkan di sisa ruangnya. */
 export type Bebas = { atas: number; kanan: number; bawah: number; kiri: number }
 type Opsi = {
+  ruang: RuangMain[]
+  buatRuang: (id: string, alat: Alat, untuk?: string) => Ruang
   kanvas: HTMLCanvasElement
   /** Tempat label, berisi sebuah svg untuk garisnya. */
   lapis: HTMLElement
@@ -38,11 +40,11 @@ const JANGKAU = 13
 const PANDANG = 45
 const LUAS_CINCIN = 120
 /** Lama sebuah gerakan harus ditahan, dalam detik. */
-const LAMA = { lanjut: 0.8, latih: 0.9, antar: 0.6, tuju: 0.5, langkah: 1.7, pisah: 0.9 }
+const LAMA = { lanjut: 0.8, latih: 0.9, antar: 0.6, tuju: 0.5, langkah: 1.7, jawab: 0.8, selingan: 0.9 }
 type Tahan = keyof typeof LAMA
 
-/** Dunia 3D Jelajah Sel: satu kanvas selayar penuh, satu ruang aktif, dan kamera yang diterbangkan siswa. */
-export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, panah, contoh, still, tindak, latihBeres }: Opsi) {
+/** Dunia 3D sebuah permainan: satu kanvas selayar penuh, satu ruang aktif, dan kamera yang diterbangkan siswa. */
+export function bukaDunia({ ruang: RUANG, buatRuang, kanvas, lapis, cincin, kursor: elKursor, garis, panah, contoh, still, tindak, latihBeres }: Opsi) {
   const gl = new THREE.WebGLRenderer({ canvas: kanvas, alpha: true, antialias: true, powerPreference: 'high-performance' })
   gl.toneMapping = THREE.NoToneMapping
   const kamera = new THREE.PerspectiveCamera(56, 1, 0.1, 140)
@@ -52,8 +54,11 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
   lampu(adegan)
 
   let ruang: Ruang | null = null
-  let id: IdRuang | 'latihan' = 'sel'
+  let id = ''
   let main: Main | null = null
+  const data = () => RUANG.find((x) => x.id === id)
+  /** Langkah yang sedang dikerjakan di ruang kerja. */
+  const langkah = () => langkahMain(data(), main)
   let pamer = true
   let layar = { w: 1, h: 1 }
   let bebas: Bebas = { atas: 0, kanan: 0, bawah: 0, kiri: 0 }
@@ -69,7 +74,8 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
   let tangan: Tangan = TANPA_TANGAN
   let diTombol = false
   /** Gerakan yang sedang dilatih. `jeda`: baru saja berhasil, menunggu yang berikutnya. */
-  let latih: IdLatih | 'jeda' | null = null
+  let latih: Latih | 'jeda' | null = null
+  const dilatih = () => (latih === 'jeda' ? undefined : latih?.id)
   const tombol = new Set<string>()
 
   // ---------- Kamera ----------
@@ -130,7 +136,7 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
   const v = new THREE.Vector3()
   /** Selama latihan, tindakannya hanya membuktikan gerakannya bisa. Misinya belum berjalan. */
   function lakukan(aksi: string) {
-    if (aksi === 'seret' && (latih === 'cubit' || latih === 'seret')) bereskan()
+    if (aksi === 'seret' && latih && latih !== 'jeda' && latih.lalu) bereskan()
     return latih || id === 'latihan' ? main! : tindak(aksi)
   }
   function bereskan() {
@@ -166,7 +172,7 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
   function pilih(p: Titik | null, longgar = 46, baru = false) {
     let hasil: Sasaran | null = null
     let min = Infinity
-    const r = RUANG.find((x) => x.id === id)
+    const r = data()
     const lewati = baru && r && main && tahap(r, main) === 'cari' ? main.temuan : []
     if (p && ruang?.terbang)
       for (const s of ruang.terbang.sasaran) {
@@ -181,7 +187,7 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
   const terdekat = (semua: Sasaran[]) => [...semua].sort((a, b) => a.dari.distanceToSquared(di) - b.dari.distanceToSquared(di))[0] as Sasaran | undefined
   /** Bagian berikutnya: yang belum ditemukan, atau yang berikut dalam daftar saat menjawab, supaya jawabannya tidak bocor. */
   function berikut() {
-    const r = RUANG.find((x) => x.id === id)
+    const r = data()
     if (!main || !ruang?.terbang || !r || !('temuan' in r)) return
     const t = tahap(r, main)
     if (t === 'selesai') return
@@ -195,13 +201,13 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
     terbangKe(s.dari, s.di, 1.6, () => {
       tiba = s
       diam = tangan.isyarat === 'tunjuk'
-      if (latih === 'dekat') bereskan()
+      if (dilatih() === 'dekat') bereskan()
     })
   /** Sentuhan pertama terbang ke sana, sentuhan kedua memeriksanya. */
   function sentuh(s: Sasaran | null) {
     if (!s) return
     if (s !== tiba) return antarKe(s)
-    if (latih === 'dekat') return bereskan()
+    if (dilatih() === 'dekat') return bereskan()
     if (latih) return
     dekat = s
     lakukan(s.id)
@@ -210,7 +216,7 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
   const label: { grup: THREE.Object3D; label: Label[] } = { grup: adegan, label: [] }
   const tempel = pasangLabel(lapis, label as Parameters<typeof pasangLabel>[1])
   function labelTerbang(sasaran: Sasaran[]): Label[] {
-    const r = RUANG.find((x) => x.id === id)
+    const r = data()
     if (!main || !r || !('temuan' in r) || tahap(r, main) === 'selesai') return []
     const cari = tahap(r, main) === 'cari'
     const sudah = new Set<string>()
@@ -240,7 +246,7 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
   /** Panah kecil di sekitar tengah layar: ke mana harus menoleh supaya bagian berikutnya terlihat. */
   const balik = new THREE.Quaternion()
   function gambarPanah() {
-    const r = RUANG.find((x) => x.id === id)
+    const r = data()
     const s = ruang?.terbang && !pamer && !antar && !latih && r && main && tahap(r, main) === 'cari' ? berikut() : undefined
     if (s) v.copy(s.di).sub(kamera.position).applyQuaternion(balik.copy(kamera.quaternion).invert())
     const tepi = Math.tan((kamera.fov * Math.PI) / 360) * 0.86
@@ -254,50 +260,88 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
   // ---------- Gerakan yang ditahan ----------
   const tombolLanjut = () => document.querySelector<HTMLElement>('[data-lanjut]:not(:disabled)')
   let tahan = { id: '', u: 0, usai: false }
+  /** Gerakan yang baru saja dipakai menjawab. Harus dilepas dulu sebelum menjawab soal berikutnya. */
+  let bekas: Tangan['isyarat'] = null
   /** Kemajuan langkah yang sedang dikerjakan. Tidak berkurang saat tangannya lepas. */
   let alir = 0
   const menahan = () => !!mulaiTekan && !mulaiTekan.tangan
-  function yangDitahan(): Tahan | `tuju:${string}` | '' {
+  /** `jenis:rincian`. Rincian yang berganti memulai hitungannya dari awal. */
+  function yangDitahan(): `${Tahan}:${string}` | '' {
     const { isyarat } = tangan
     if (latih) {
-      if (isyarat === latih && !(isyarat === 'cubit' && ruang?.kerja)) return 'latih'
-      return latih === 'tahan' && (menahan() || tombol.has('Space')) ? 'latih' : ''
+      if (latih === 'jeda' || latih.lalu) return ''
+      return isyarat === latih.id || (latih.id === 'tahan' && (menahan() || tombol.has('Space'))) ? 'latih:' : ''
     }
-    if (isyarat === 'jempol' && tombolLanjut()) return 'lanjut'
-    const r = RUANG.find((x) => x.id === id)
+    if (isyarat === 'jempol' && tombolLanjut()) return 'lanjut:'
+    const r = data()
     if (!main || !r || pamer || antar) return ''
     if (ruang?.terbang) {
-      if (isyarat === 'dua' && berikut()) return 'antar'
+      if (isyarat === 'dua' && berikut()) return 'antar:'
       return tertunjuk && tertunjuk !== tiba ? `tuju:${tertunjuk.id}` : ''
     }
+    if (isyarat !== bekas) bekas = null
+    if (ruang?.kerja?.sibuk?.()) return ''
     const butuh = isyaratTahan(r, main)
-    if (butuh && ((isyarat === butuh && !diTombol) || menahan() || tombol.has('Space'))) return 'langkah'
-    return isyarat === 'dua' ? 'pisah' : ''
+    if (butuh && ((isyarat === butuh && !diTombol) || menahan() || tombol.has('Space'))) return `langkah:${main.langkah}`
+    const pilihan = diTombol || bekas ? undefined : langkah()?.jawab?.find((j) => j.isyarat === isyarat)
+    if (pilihan) return `jawab:${pilihan.aksi}`
+    return 'selingan' in r && r.selingan?.isyarat === isyarat ? `selingan:${r.selingan.aksi}` : ''
   }
-  function selesaiTahan(apa: string) {
-    if (apa === 'lanjut') tombolLanjut()?.click()
-    else if (apa === 'antar') antarKe(berikut())
-    else if (apa === 'pisah') lakukan('pisah')
-    else if (apa === 'latih') {
-      if (latih === 'dua') antarKe(berikut())
+  function selesaiTahan(jenis: Tahan, rincian: string) {
+    if (jenis === 'lanjut') tombolLanjut()?.click()
+    else if (jenis === 'antar') antarKe(berikut())
+    else if (jenis === 'jawab' || jenis === 'selingan') {
+      bekas = tangan.isyarat
+      lakukan(rincian)
+    } else if (jenis === 'latih') {
+      if (dilatih() === 'dua') antarKe(berikut())
       bereskan()
-    } else if (apa === 'langkah') {
-      const r = RUANG.find((x) => x.id === id)
+    } else if (jenis === 'langkah') {
       alir = 0
-      mulaiTekan = null
-      if (r && main && 'langkah' in r) lakukan(langkahKini(r, main).langkah!.id)
+      lakukan(langkah()?.id ?? '')
     } else antarKe(tertunjuk ?? undefined)
   }
   function hitungTahan(dt: number) {
     const apa = yangDitahan()
-    if (apa !== tahan.id) tahan = { id: apa, u: apa === 'langkah' ? alir : 0, usai: false }
+    const [jenis, rincian] = apa.split(':') as [Tahan, string]
+    if (apa !== tahan.id) tahan = { id: apa, u: jenis === 'langkah' ? alir : 0, usai: false }
     if (!apa || tahan.usai) return
-    tahan.u = Math.min(1, tahan.u + dt / LAMA[apa.split(':')[0] as Tahan])
-    if (apa === 'langkah') alir = tahan.u
-    if (apa === 'langkah' || apa === 'latih') ruang?.kerja?.alirkan(tahan.u, latih === 'jeda' ? undefined : (latih ?? undefined))
+    tahan.u = Math.min(1, tahan.u + dt / ((jenis === 'langkah' && langkah()?.lama) || LAMA[jenis]))
+    if (jenis === 'langkah') alir = tahan.u
+    if (jenis === 'langkah' || jenis === 'latih') ruang?.kerja?.alirkan(tahan.u, latih === 'jeda' ? undefined : (latih ?? undefined))
     if (tahan.u < 1) return
     tahan.usai = true
-    selesaiTahan(apa)
+    selesaiTahan(jenis, rincian)
+  }
+  /** Seberapa penuh garis di bawah tugasnya. */
+  function kemajuan() {
+    if (latih === 'jeda') return 1
+    if (latih) return latih.lalu ? (ruang?.kerja?.maju?.() ?? 0) : tahan.id === 'latih:' ? tahan.u : 0
+    return langkah()?.jenis === 'gerak' ? (ruang?.kerja?.maju?.() ?? 0) : alir
+  }
+
+  // ---------- Menggenggam ----------
+  /** Gerakan yang memegang benda. Mencubit selalu bisa; langkah atau latihannya boleh meminta yang lain, misalnya mengepal. */
+  const penggenggam = () => {
+    if (latih) return latih !== 'jeda' && latih.lalu ? latih.id : ''
+    const l = langkah()
+    return l?.jenis === 'gerak' ? l.isyarat : ''
+  }
+  let menggenggam = false
+  function tekan(p: Titik, dariTangan = false) {
+    if (!ruang || pamer || antar) return
+    kursor = p
+    mulaiTekan = { lalu: p, kapan: performance.now(), jauh: 0, tangan: dariTangan }
+    ruang.kerja?.tekan(p)
+    if (dariTangan && ruang.terbang) sentuh(pilih(p, 70) ?? tiba)
+  }
+  function lepas(p: Titik) {
+    if (!mulaiTekan) return
+    const ketuk = mulaiTekan.jauh < 10 && performance.now() - mulaiTekan.kapan < 450
+    const { tangan: dariTangan } = mulaiTekan
+    mulaiTekan = null
+    ruang?.kerja?.lepas(p, ketuk)
+    if (ketuk && !dariTangan && ruang?.terbang) sentuh(pilih(p))
   }
 
   // ---------- Tangan di atas layar ----------
@@ -316,6 +360,7 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
   let mulaiLatih = 0
   /** Gerakan yang dicontohkan. Tetap terlihat sebentar setelah berhasil ditiru. */
   let dicontohkan = ''
+  let ayun: Latih['ayun']
   function taruh(h: Tangan3d, p: Titik, telapak: number, poros: THREE.Vector3) {
     const s = satuan()
     h.grup.scale.setScalar(telapak * s)
@@ -341,7 +386,10 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
       elKursor.style.setProperty('--u', String(tahan.id && !tahan.usai ? tahan.u : 0))
     }
     const bingkai = latih ? contoh.current?.getBoundingClientRect() : undefined
-    if (latih && latih !== 'jeda') dicontohkan = latih
+    if (latih && latih !== 'jeda') {
+      dicontohkan = latih.id
+      ayun = latih.ayun
+    }
     const nama = dicontohkan as keyof typeof POSE
     teladan.grup.visible = !!bingkai?.width && nama in POSE
     if (!bingkai || !teladan.grup.visible) return
@@ -356,7 +404,11 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
       min.min(p)
       max.max(p)
     }
-    taruh(teladan, { x: bingkai.left + bingkai.width / 2, y: bingkai.top + bingkai.height * 0.45 }, Math.min(bingkai.height * 0.36, bingkai.width * 0.44), min.add(max).multiplyScalar(0.5).setZ(0))
+    // Gerakan yang harus digeser atau diputar ikut dicontohkan arahnya.
+    const geser = ayun && !still ? bingkai.width * 0.2 * e : 0
+    const x = bingkai.left + bingkai.width / 2 + Math.sin(mulaiLatih * 3.4) * geser
+    const y = bingkai.top + bingkai.height * 0.45 - (ayun === 'putar' ? Math.cos(mulaiLatih * 3.4) * geser * 0.7 : 0)
+    taruh(teladan, { x, y }, Math.min(bingkai.height * 0.36, bingkai.width * 0.44) * (ayun ? 0.78 : 1), min.add(max).multiplyScalar(0.5).setZ(0))
   }
   function gambarMeja(dt: number) {
     gambarTangan(dt)
@@ -418,7 +470,7 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
     laju = damp(laju, k.maju * t.laju * (tunjuk ? 0.55 : 1), 4, dt)
     di.addScaledVector(hadap(), laju * dt)
     jejak.tempuh += Math.max(0, laju * dt)
-    if ((latih === 'toleh' && jejak.toleh > 0.22) || (latih === 'maju' && jejak.tempuh > 2.5)) bereskan()
+    if ((dilatih() === 'toleh' && jejak.toleh > 0.22) || (dilatih() === 'maju' && jejak.tempuh > 2.5)) bereskan()
     t.batas(di)
     if (tiba && !terjangkau(tiba)) tiba = null
     const keluar = v.copy(di).normalize()
@@ -458,12 +510,13 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
       }
     }
     hitungTahan(dt)
+    if (tombol.has('Space') && !latih && langkah()?.jenis === 'gerak') ruang.kerja?.dorong?.(dt)
     if (ruang.terbang) terbang(dt, waktu)
     const sasarCondong = kursor && !mulaiTekan && !still && !pamer && ruang.terbang ? { x: -(kursor.x / layar.w - 0.5) * 0.14, y: -(kursor.y / layar.h - 0.5) * 0.1 } : { x: 0, y: 0 }
     condong.x = damp(condong.x, sasarCondong.x, 4, dt)
     condong.y = damp(condong.y, sasarCondong.y, 4, dt)
     aturKamera(dt)
-    ruang.detak(still ? 0 : dt, still ? 0 : waktu)
+    ruang.detak(still ? 0 : dt, still ? 0 : waktu, dt)
     for (const [b, t] of denyut) {
       const u = Math.min(1, t + dt / 0.5)
       b.scale.setScalar(1 + Math.sin(u * Math.PI) * 0.16)
@@ -487,7 +540,7 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
     gambarCincin()
     gambarPanah()
     const bilah = garis.current
-    if (bilah) bilah.style.transform = `scaleX(${latih === 'jeda' ? 1 : tahan.id === 'latih' ? tahan.u : latih ? 0 : alir})`
+    if (bilah) bilah.style.transform = `scaleX(${kemajuan()})`
   }
 
   function ukur() {
@@ -500,10 +553,11 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
   ukur()
   bingkai = requestAnimationFrame(putar)
 
+  let latar = '--bg'
   function warnai() {
     if (!ruang) return
     const [near, far] = ruang.kabut
-    kabut.color.set(getComputedStyle(document.documentElement).getPropertyValue(ruang.latar).trim() || '#c6e6d0')
+    kabut.color.set(getComputedStyle(document.documentElement).getPropertyValue(latar).trim() || '#c6e6d0')
     Object.assign(kabut, { near, far })
     aturKabut(kabut.color, near, far)
   }
@@ -514,19 +568,20 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
 
   /** Menyelesaikan satu langkah tanpa menahan atau menyeret. */
   function lakukanSatu(aksi = '') {
-    if (latih === 'tahan') return bereskan()
-    const r = RUANG.find((x) => x.id === id)
-    if (r && main && isyaratTahan(r, main) && 'langkah' in r) {
+    if (dilatih() === 'tahan') return bereskan()
+    const r = data()
+    if (r && main && !latih && isyaratTahan(r, main)) {
       alir = 0
-      lakukan(langkahKini(r, main).langkah!.id)
+      lakukan(langkah()!.id)
     } else ruang?.kerja?.bantu(aksi)
   }
 
   return {
     warnai,
-    /** `sebagaiPamer`: hanya latar layar pembuka, kameranya mengitari ruang sendiri. */
-    async masuk(baru: IdRuang | 'latihan', m: Main, sebagaiPamer = false) {
-      const r = buatRuang(baru, alat)
+    /** `untuk`: ruang yang latihannya sedang dibuka. `sebagaiPamer`: hanya latar layar pembuka, kameranya mengitari ruang sendiri. */
+    async masuk(baru: string, m: Main, untuk = baru, sebagaiPamer = false) {
+      const r = buatRuang(baru, alat, untuk)
+      latar = RUANG.find((x) => x.id === untuk)!.latar
       const lamaRuang = ruang
       ruang = null
       if (lamaRuang) buang(lamaRuang)
@@ -550,10 +605,18 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
       ruang = r
       warnai()
       r.terapkan(m)
+      bekas = tangan.isyarat
     },
     terapkan(m: Main) {
       const diperiksa = m.pesan !== main?.pesan && m.pesan?.nada !== 'keliru' && ruang?.terbang ? dekat : null
+      const lalu = langkah()
       main = m
+      // Langkah yang diulang boleh ditahan terus. Langkah baru harus ditekan lagi, supaya penjelasannya sempat dibaca.
+      if (langkah() !== lalu) {
+        mulaiTekan = null
+        if (ruang?.kerja) tombol.delete('Space')
+        bekas = tangan.isyarat
+      }
       if (diperiksa) {
         if (diperiksa.benda && !still) denyut.set(diperiksa.benda, 0)
         const jalan = ruang!.terbang!.sasaran.flatMap((s) => (s.id === diperiksa.id && s.peraga ? [s.peraga] : []))
@@ -562,19 +625,25 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
       ruang?.terapkan(m)
     },
     /** Gerakan yang harus dibuktikan siswa sekarang. Null berarti misinya berjalan. */
-    latih(baru: IdLatih | null) {
+    latih(baru: Latih | null) {
       const misiMulai = latih !== null && baru === null && !tiba
       latih = baru
       mulaiLatih = jejak.toleh = jejak.tempuh = 0
       tahan = { id: '', u: 0, usai: false }
       if (baru) ruang?.kerja?.alirkan(0, baru)
+      // Tangan yang kebetulan sudah terbuka saat misinya mulai bukan jawaban.
+      else bekas = tangan.isyarat
       // Setelah menoleh dan maju, bisa jadi tidak ada tanda tanya yang terlihat.
-      if ((baru === 'dekat' || misiMulai) && ruang?.terbang) terbangKe(ruang.terbang.awal, v.set(0, 0, 0), 1.1)
+      if ((baru?.id === 'dekat' || misiMulai) && ruang?.terbang) terbangKe(ruang.terbang.awal, v.set(0, 0, 0), 1.1)
     },
-    /** Tangan terbaru dari kamera. `padaTombol`: kursornya sedang di atas tombol. */
-    tangan(t: Tangan, padaTombol: boolean) {
+    /** Tangan terbaru dari kamera. `p`: letaknya di layar. `padaTombol`: kursornya sedang di atas tombol. */
+    tangan(t: Tangan, p: Titik, padaTombol: boolean) {
       tangan = t
       diTombol = padaTombol
+      const pegang = t.ada && !!t.isyarat && (t.isyarat === 'cubit' || t.isyarat === penggenggam())
+      if (pegang && !menggenggam && !padaTombol) tekan(p, true)
+      else if (!pegang && menggenggam && mulaiTekan?.tangan) lepas(p)
+      menggenggam = pegang
     },
     aturBebas(b: Bebas) {
       bebas = b
@@ -593,22 +662,9 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
       const s = ((kamera.fov * Math.PI) / 180 / layar.h) * 1.7
       putarPandang(x * s, y * s)
     },
-    /** `dariTangan`: cubitan langsung berlaku. Mouse dan sentuhan menunggu dilepas, karena bisa jadi sedang menggeser. */
-    tekan(p: Titik, dariTangan = false) {
-      if (!ruang || pamer || antar) return
-      kursor = p
-      mulaiTekan = { lalu: p, kapan: performance.now(), jauh: 0, tangan: dariTangan }
-      ruang.kerja?.tekan(p)
-      if (dariTangan && ruang.terbang) sentuh(pilih(p, 70) ?? tiba)
-    },
-    lepas(p: Titik) {
-      if (!mulaiTekan) return
-      const ketuk = mulaiTekan.jauh < 10 && performance.now() - mulaiTekan.kapan < 450
-      const { tangan: dariTangan } = mulaiTekan
-      mulaiTekan = null
-      ruang?.kerja?.lepas(p, ketuk)
-      if (ketuk && !dariTangan && ruang?.terbang) sentuh(pilih(p))
-    },
+    /** Mouse dan sentuhan menunggu dilepas, karena bisa jadi sedang menggeser. Tangan yang menggenggam langsung berlaku. */
+    tekan: (p: Titik) => tekan(p),
+    lepas,
     /** Roda mouse: maju dan mundur. */
     roda(n: number) {
       if (!ruang?.terbang || pamer || antar) return
@@ -625,7 +681,7 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
       }
       if (kode === 'Enter' || kode === 'KeyN') {
         if (antar) return true
-        const r = RUANG.find((x) => x.id === id)
+        const r = data()
         const sudah = !!tiba && !!r && !!main && tahap(r, main) === 'cari' && main.temuan.includes(tiba.id)
         sentuh(kode === 'KeyN' || !tiba || sudah ? (berikut() ?? null) : tiba)
         return true
@@ -641,6 +697,8 @@ export function bukaDunia({ kanvas, lapis, cincin, kursor: elKursor, garis, pana
       if (ruang?.kerja) lakukanSatu(aksi)
       else antarKe(terdekat(ruang?.terbang?.sasaran.filter((s) => s.id === aksi) ?? []))
     },
+    /** Jawaban lewat tombol. Menunggu peragaannya selesai, sama seperti jawaban lewat tangan. */
+    jawab: (aksi: string) => !ruang?.kerja?.sibuk?.() && lakukan(aksi),
     antarBerikut: () => !antar && antarKe(berikut()),
     /** Terbang menembus pintu ruang, kalau ada. */
     keluar: () =>

@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowDown, faArrowRight, faBars, faCircle, faCircleCheck, faCircleXmark, faCube, faHand, faLightbulb, faMoon, faSun } from '@fortawesome/free-solid-svg-icons'
+import { faArrowDown, faArrowRight, faBars, faCircle, faCircleCheck, faCircleXmark, faCube, faHand, faLightbulb, faMoon, faPenToSquare, faSun } from '@fortawesome/free-solid-svg-icons'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
 import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Tombol } from '../beranda/komponen.tsx'
@@ -10,7 +10,7 @@ import type { Lab } from './lab.ts'
 import { TINGKAT, baca, catatJawaban, simpan, tingkat, type Catatan, type Kemajuan } from './kemajuan.ts'
 import { Model } from './Model.tsx'
 import { SoalKartu, Susun } from './Soal.tsx'
-import { KartuIstilah, Kaya } from './teks.tsx'
+import { KartuIstilah, Kaya, Rumus } from './teks.tsx'
 
 const lihatHash = (f: () => void) => {
   window.addEventListener('hashchange', f)
@@ -445,6 +445,59 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
             </table>
           </div>
         </section>
+      )
+    case 'rumus':
+      return (
+        <Ikuti {...ikut} atur={x.atur} className="m-blok">
+          <h3>{x.judul}</h3>
+          {x.pengantar && (
+            <p>
+              <Kaya isi={x.pengantar} />
+            </p>
+          )}
+          <figure className="m-rumus">
+            <p aria-hidden>
+              <Rumus isi={x.rumus} />
+            </p>
+            <figcaption>{x.baca}</figcaption>
+          </figure>
+          <dl className="m-arti">
+            {x.arti.map(([simbol, arti]) => (
+              <div key={simbol}>
+                <dt>
+                  <Rumus isi={simbol} />
+                </dt>
+                <dd>
+                  <Kaya isi={arti} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Ikuti>
+      )
+    case 'contoh':
+      return (
+        <Ikuti {...ikut} atur={x.atur} className="m-contoh">
+          <h3>
+            <FontAwesomeIcon icon={faPenToSquare} aria-hidden /> {x.judul}
+          </h3>
+          <p>
+            <Kaya isi={x.soal} />
+          </p>
+          <details>
+            <summary>Coba hitung dulu, lalu buka langkahnya</summary>
+            <ol>
+              {x.langkah.map((l) => (
+                <li key={l}>
+                  <Kaya isi={l} />
+                </li>
+              ))}
+            </ol>
+            <p>
+              <Kaya isi={x.jawab} />
+            </p>
+          </details>
+        </Ikuti>
       )
     case 'awas':
       return (

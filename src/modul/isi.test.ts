@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PETA } from '../materi/peta.ts'
+import { MODUL as induksiMagnet } from './induksi-magnet/isi.ts'
 import type { Modul, Soal } from './jenis.ts'
 import { MODUL as pembelahanSel } from './pembelahan-sel/isi.ts'
 
-const SEMUA: Modul[] = [pembelahanSel]
+const SEMUA: Modul[] = [pembelahanSel, induksiMagnet]
 
 /** Semua teks di dalam data, beserta jalurnya. */
 function* teks(x: unknown, jalur = ''): Generator<[string, string]> {
