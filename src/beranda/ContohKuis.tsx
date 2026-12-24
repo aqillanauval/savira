@@ -15,6 +15,7 @@ const CONTOH = [
   ['gelombang-elektromagnetik', 'polarisasi'],
   ['relativitas', 'postulat'],
   ['elektrokimia', 'korosi'],
+  ['kimia-organik', 'gugus'],
 ].map(([modul, bagian]) => {
   const m = SEMUA.find((x) => x.id === modul)!
   const b = m.bagian.find((x) => x.id === bagian)!

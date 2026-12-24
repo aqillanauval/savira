@@ -57,6 +57,9 @@ export function Rumus({ isi }: { isi: string }): ReactNode {
   })
 }
 
+/** Nama seperti 2-metilbutana atau GLUT-4 tidak boleh terpotong di tanda hubungnya. */
+const utuh = (t: string) => t.replace(/(?<=\d)-(?=[a-z])|(?<=[A-Za-z])-(?=\d)/g, '-\u2060')
+
 const POLA = /\*\*(.+?)\*\*|\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|\$([^$]+)\$/g
 
 /** Teks materi: `**tebal**`, `$rumus$`, dan `[[istilah]]` yang bisa diketuk. */
@@ -65,7 +68,7 @@ export function Kaya({ isi }: { isi: string }) {
   const hasil: ReactNode[] = []
   let akhir = 0
   for (const m of isi.matchAll(POLA)) {
-    hasil.push(isi.slice(akhir, m.index))
+    hasil.push(utuh(isi.slice(akhir, m.index)))
     akhir = m.index + m[0].length
     const [, tebal, kata, istilah = kata, rumus] = m
     // Tanda baca di belakang istilah tidak boleh jatuh sendirian ke baris berikutnya.
@@ -73,7 +76,7 @@ export function Kaya({ isi }: { isi: string }) {
     akhir += ekor.length
     hasil.push(
       tebal ? (
-        <strong key={m.index}>{tebal}</strong>
+        <strong key={m.index}>{utuh(tebal)}</strong>
       ) : rumus ? (
         <span key={m.index} className="m-simbol">
           <Rumus isi={rumus} />
@@ -81,7 +84,7 @@ export function Kaya({ isi }: { isi: string }) {
       ) : (
         <span key={m.index} className="m-rapat">
           <button type="button" className="m-kata" aria-haspopup="dialog" onClick={(e) => buka(istilah, e.currentTarget)}>
-            {kata}
+            {utuh(kata)}
           </button>
           {ekor}
         </span>
@@ -91,7 +94,7 @@ export function Kaya({ isi }: { isi: string }) {
   return (
     <>
       {hasil}
-      {isi.slice(akhir)}
+      {utuh(isi.slice(akhir))}
     </>
   )
 }

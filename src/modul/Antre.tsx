@@ -1,14 +1,16 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCircleCheck, faRotateLeft } from '@fortawesome/free-solid-svg-icons'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Tombol } from '../beranda/komponen.tsx'
 import type { Atur } from './jenis.ts'
 import { Pilihan } from './kendali.tsx'
 import type { SisipProps } from './lab.ts'
 
-type Kasus<J extends string> = { nama: string; jawab: J; sebab: string; atur?: Atur }
+type Isi<J extends string> = readonly (readonly [J, string])[]
+/** `gambar` tampil di atas pertanyaannya. `pilihan` mengganti pilihan bersama kalau tiap kasus punya jawabannya sendiri. */
+type Kasus<J extends string> = { nama: string; jawab: J; sebab: string; atur?: Atur; gambar?: ReactNode; pilihan?: Isi<J> }
 /** Kasus datang satu per satu. Jawaban yang belum tepat boleh dicoba lagi, dan sebabnya baru tampil setelah tepat. */
-export function Antre<J extends string>({ kasus, pilihan, label, bantuan, onAtur }: { kasus: readonly Kasus<J>[]; pilihan: readonly (readonly [J, string])[]; label: string; /** Tampil saat jawabannya belum tepat. */ bantuan: string } & SisipProps) {
+export function Antre<J extends string>({ kasus, pilihan, label, bantuan, onAtur }: { kasus: readonly Kasus<J>[]; pilihan: Isi<J>; label: string; /** Tampil saat jawabannya belum tepat. */ bantuan: string } & SisipProps) {
   const [ke, setKe] = useState(0)
   const [jawab, setJawab] = useState<J | ''>('')
   const [sekali, setSekali] = useState(0)
@@ -21,7 +23,7 @@ export function Antre<J extends string>({ kasus, pilihan, label, bantuan, onAtur
           <strong>
             <FontAwesomeIcon icon={faCircleCheck} aria-hidden /> Semua {kasus.length} selesai, {sekali} tepat sekali coba
           </strong>
-          {kasus.map((k) => `${k.nama.replace(/\.$/, '')}: ${pilihan.find(([id]) => id === k.jawab)![1].toLowerCase()}`).join('. ')}.
+          {kasus.map((k) => `${k.nama.replace(/\.$/, '')}: ${(k.pilihan ?? pilihan).find(([id]) => id === k.jawab)![1].toLowerCase()}`).join('. ')}.
         </p>
         <Tombol jenis="kedua" onClick={() => (setKe(0), setSekali(0), setJawab(''), setMeleset(false))}>
           <FontAwesomeIcon icon={faRotateLeft} aria-hidden /> Ulangi
@@ -34,13 +36,14 @@ export function Antre<J extends string>({ kasus, pilihan, label, bantuan, onAtur
       <p className="m-ket">
         {ke + 1} dari {kasus.length}
       </p>
+      {x.gambar && <div className="m-grafik">{x.gambar}</div>}
       <p>
         <strong>{x.nama}</strong>
       </p>
       <Pilihan
         label={label}
         nilai={jawab}
-        isi={pilihan as readonly (readonly [J | '', string])[]}
+        isi={(x.pilihan ?? pilihan) as readonly (readonly [J | '', string])[]}
         onUbah={(j) => {
           if (tepat) return
           setJawab(j)

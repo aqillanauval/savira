@@ -1,8 +1,8 @@
 # SAVIRA
 
-Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, Misi Oralit, Pabrik Insulin, Jejak Energi, Kereta Es Krim, Penjinak Petir, Kapal Tujuh Gelombang, Kota Cahaya Lambat, dan Robot Penjaga Penyu juga bisa dikendalikan dengan gerakan tangan di depan kamera. Siswa yang bingung bisa bertanya ke Vira, tutor AI yang menjawab dengan bahan dari modul yang sedang dibuka.
+Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, Misi Oralit, Pabrik Insulin, Jejak Energi, Kereta Es Krim, Penjinak Petir, Kapal Tujuh Gelombang, Kota Cahaya Lambat, Robot Penjaga Penyu, dan Peracik Aroma juga bisa dikendalikan dengan gerakan tangan di depan kamera. Siswa yang bingung bisa bertanya ke Vira, tutor AI yang menjawab dengan bahan dari modul yang sedang dibuka.
 
-**Status:** Fase 2. Sebelas modul sudah bisa dipelajari: pembelahan sel, induksi magnet, bentuk molekul, transpor membran, sintesis protein, metabolisme, termodinamika, medan listrik, gelombang elektromagnetik, relativitas, dan elektrokimia. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah dibuat, tetapi belum pernah dijalankan dengan Gemini sungguhan.
+**Status:** Fase 2. Dua belas modul sudah bisa dipelajari: pembelahan sel, induksi magnet, bentuk molekul, transpor membran, sintesis protein, metabolisme, termodinamika, medan listrik, gelombang elektromagnetik, relativitas, elektrokimia, dan kimia organik. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah dibuat, tetapi belum pernah dijalankan dengan Gemini sungguhan.
 
 ## Menjalankan
 
@@ -38,6 +38,8 @@ npm run dev
 | `http://localhost:5173/kota-cahaya-lambat.html` | Permainan Kota Cahaya Lambat, bagian dari modul relativitas |
 | `http://localhost:5173/elektrokimia.html` | Modul elektrokimia |
 | `http://localhost:5173/robot-penjaga-penyu.html` | Permainan Robot Penjaga Penyu, bagian dari modul elektrokimia |
+| `http://localhost:5173/kimia-organik.html` | Modul kimia organik |
+| `http://localhost:5173/peracik-aroma.html` | Permainan Peracik Aroma, bagian dari modul kimia organik |
 | `http://localhost:5173/tentang.html` | Cara kerja Vira, privasi, dan kredit |
 | `http://localhost:5173/gaya.html` | Warna, huruf, loader, dan lencana (hanya untuk pengembangan, tidak ikut dibangun) |
 | `http://localhost:5173/spike-gestur.html` | Percobaan cubit dan geser (hanya untuk pengembangan) |

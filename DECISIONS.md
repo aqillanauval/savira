@@ -631,6 +631,50 @@ Keenam ruang diselesaikan dengan sentuhan di lebar HP, keyboard, dan gerakan tan
 
 Di halaman depan, kartu kemajuan yang melebar keluar layar HP dan gambar kumparan yang menutupi pengantar tabel materi ikut diperbaiki.
 
+## Modul kedua belas: kimia organik, 25 Desember 2026
+
+Tujuh bagian (atom karbon, deret alkana, alkena, dan alkuna, tata nama, isomer, gugus fungsi, reaksi, lalu benzena), 28 soal di dalam bagian, dan 14 soal uji akhir. Format datanya tidak berubah. Dengan ini kesembilan modul prioritas selesai dibangun.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Benang merah | Karbon selalu digambar dengan empat tangan, dan semua molekul dirangkai dari aturan itu | Rantai, cabang, cincin, dan ikatan rangkap jadi akibat dari satu aturan, bukan daftar hafalan |
+| Molekul dari notasi | Semua model, gambar, rumus, dan nama hidrokarbon dihitung [struktur.ts](src/modul/kimia-organik/struktur.ts) dari satu tulisan pendek per molekul | Nama, rumus, dan bentuknya tidak bisa saling bertentangan, dan tesnya memeriksa ketiganya |
+| Tata nama | Arah penomoran yang jauh boleh dicoba, lalu namanya diberi keterangan bahwa angkanya terlalu besar | Siswa melihat kenapa aturannya ada |
+| Isomer | Dua molekul bisa diputar dan ditumpuk | Cara paling langsung untuk memeriksa apakah dua gambar adalah molekul yang sama |
+| Reaksi | Hanya awal dan akhirnya yang dianggap tepat, dan halamannya mengatakan itu | Mekanisme lengkapnya di luar materi SMA |
+| Salah paham yang dituju | Organik berarti alami dan aman, LPG di tabung berupa gas, rantai induk selalu mendatar, memutar rantai menghasilkan isomer baru, metanol sama dengan etanol, air esterifikasi berasal dari asam sulfat, aromatik berarti harum dan aman | Dibahas lewat tebakan, model, dan soal |
+| Nama senyawa | Tanda hubung di samping angka tidak menjadi tempat ganti baris, di teks pelajaran semua modul | "3-metil-1-butanol" sulit dibaca kalau terpotong di tengah |
+| Kata "eter" | Masuk daftar istilah dengan penunjuk ke eter di modul relativitas | Vira sempat menjawab pertanyaan alkohol dan eter dengan eter cahaya |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari OpenStax Chemistry 2e bab 7 dan 20, OpenStax Organic Chemistry, NIST, IUPAC, LibreTexts, Science History Institute, Kementerian ESDM, Médecins Sans Frontières, CDC, dan buku Kimia Kelas XII Kemendikbudristek. Daftarnya ada di halaman rangkuman modul. **Semuanya belum diperiksa guru.** Yang paling perlu diperiksa:
+
+- Reaksi digambar tanpa zat antara, dan ikatan hidrogen digambar untuk satu pasang molekul saja
+- Suhu lantai menara penyulingan disederhanakan. Di kilang sungguhan batas tiap hasilnya bertumpang tindih
+- Zat harum tiap tanaman hanya satu contoh. Wangi aslinya campuran banyak zat
+- Beberapa kalimat di permainan belum punya sumber sendiri: serai untuk mengusir nyamuk dan isi lilin
+
+## Permainan Peracik Aroma, 25 Desember 2026
+
+Enam ruang: kebun rempah, bengkel rantai, menara penyulingan, ruang isomer, rak gugus, lalu dapur ester. Buku resep aroma di kedai es lilin Nenek hilang, dan siswa membuat lagi aroma pisangnya dari molekul.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Cerita | Tiap ruang memberi satu kemampuan yang dipakai di dapur ester | Siswa tahu untuk apa ia menyambung karbon atau memasang gugus |
+| Gerakan dan materi | Tiap ruang punya campuran sendiri: menyambung karbon, memutar ikatan, memanaskan tungku, mengantar uap ke lantainya, mencocokkan bayangan cermin, memasang gugus, mengocok, menuang, dan mengaduk | Tangan meniru kerjanya, dan gerakannya dilatih sebelum misinya |
+| Giliran | Hanya benda yang sedang diminta yang bisa dipegang | Di percobaan pertama, molekul yang bertumpuk di satu tempat bisa terambil yang keliru |
+| Menara | Selain diseret, molekul bisa dikirim dengan mengetuk pintu lantainya | Menyeret jauh ke atas melelahkan di HP |
+| Pilihan yang belum tepat | Botol, gugus, dan lantai yang belum tepat boleh dipilih, lalu alasannya dijelaskan | Siswa tahu alasannya, bukan hanya bahwa pilihannya belum tepat |
+
+### Pengukuran modul kedua belas
+
+Hasil build di laptop pengembang, sekali ukur, layar 1280 x 800 dengan CPU diperlambat 4 kali. Di permainan, median 16,7 ms dan p95 16,8 ms di keenam ruang. Di halaman pelajaran, median 16,7 ms di ketujuh lab, dan p95 antara 16,8 dan 33,4 ms.
+
+Keenam ruang diselesaikan dengan sentuhan di lebar HP, mouse, dan gerakan tangan tiruan, dan ruang 2 sampai 6 dengan keyboard. Latihan sebelum misinya dicoba di ruang 2 sampai 6 dengan gerakan tangan tiruan, dan pilihan yang belum tepat di ruang 3, 5, dan 6. Mode gelap dicoba di ruang 5, dan gerak dikurangi di ruang 6. Ruang 2 sampai 6 juga dimainkan di hasil build. Ketujuh bagian pelajaran diselesaikan otomatis di hasil build, dari tebakan sampai soal, lalu uji akhirnya. Pemeriksaan axe tidak menemukan pelanggaran di layar modul (terang dan gelap) dan layar permainan.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
 ## Vira dan halaman depan, 24 Desember 2026
 
 | Topik | Keputusan | Alasan |

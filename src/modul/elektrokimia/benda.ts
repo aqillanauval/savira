@@ -121,6 +121,8 @@ export function buatGelas(r: number, h: number, warna = WARNA_LARUTAN.Zn, penuh 
   return {
     grup,
     permukaan,
+    /** Hanya cairannya, untuk gelas yang bisa kosong. */
+    cairan: [cairan, lapisDepan, atas],
     /** Dari warna `a` ke warna `b`. */
     warnai(a: string, b = a, u = 0) {
       c.set(a).lerp(CAMPUR.set(b), u)

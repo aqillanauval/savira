@@ -274,6 +274,14 @@ test('pertanyaan yang wajar menemukan bagian materi yang tepat', () => {
     ['elektrolisis larutan garam dapur', 'elektrokimia', /elektrolisis|klorin|natrium/i],
     ['massa endapan perak dari arus listrik', 'elektrokimia', /massa|faraday|endapan/i],
     ['kenapa besi berkarat', 'elektrokimia', /karat|korosi/i],
+    ['kenapa karbon bisa membentuk banyak senyawa', 'kimia-organik', /karbon|organik/i],
+    ['beda alkana alkena dan alkuna', 'kimia-organik', /alkana|alkena|alkuna/i],
+    ['cara memberi nama alkana bercabang', 'kimia-organik', /nama|induk|cabang/i],
+    ['apa itu isomer', 'kimia-organik', /isomer/i],
+    ['kenapa etanol mendidih lebih tinggi dari eter', 'kimia-organik', /eter|hidrogen|didih/i],
+    ['beda reaksi adisi dan eliminasi', 'kimia-organik', /adisi|eliminasi/i],
+    ['bagaimana ester dibuat dari asam dan alkohol', 'kimia-organik', /ester/i],
+    ['kenapa benzena stabil', 'kimia-organik', /benzena|stabil/i],
   ]
   for (const [tanya, modul, judul] of COBA) {
     const [c] = cari(tanya)

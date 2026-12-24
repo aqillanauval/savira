@@ -171,4 +171,20 @@ export const DAFTAR: Ringkas[] = [
     ],
     permainan: { judul: 'Robot Penjaga Penyu', alamat: '/robot-penjaga-penyu.html', gambar: '/brand/robot-penjaga-penyu.webp', ruang: 6 },
   },
+  {
+    id: 'kimia-organik',
+    simbol: 'Og',
+    judul: 'Kimia organik',
+    subjek: 'kimia',
+    bagian: [
+      { id: 'karbon', judul: 'Keunikan atom karbon' },
+      { id: 'deret', judul: 'Alkana, alkena, dan alkuna' },
+      { id: 'nama', judul: 'Memberi nama molekul' },
+      { id: 'isomer', judul: 'Rumus sama, molekul berbeda' },
+      { id: 'gugus', judul: 'Gugus fungsi' },
+      { id: 'reaksi', judul: 'Reaksi senyawa organik' },
+      { id: 'benzena', judul: 'Benzena dan turunannya' },
+    ],
+    permainan: { judul: 'Peracik Aroma', alamat: '/peracik-aroma.html', gambar: '/brand/peracik-aroma.webp', ruang: 6 },
+  },
 ]

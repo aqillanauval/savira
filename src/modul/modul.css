@@ -2630,6 +2630,19 @@ main.m-isi {
   stroke-width: 1.5;
 }
 
+/* Kimia organik */
+.m-grafik text.pada {
+  fill: var(--ink);
+  font-weight: 800;
+}
+.m-grafik rect.kosong {
+  fill: var(--surface);
+}
+/* Nama seperti 3-metil-1-butanol tidak boleh terpotong di tiap tanda hubungnya. */
+.m-ester .m-pilihan button {
+  white-space: nowrap;
+}
+
 /* Elektrokimia */
 .m-notasi {
   padding: 10px 12px;

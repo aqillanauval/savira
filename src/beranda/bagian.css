@@ -538,6 +538,8 @@ button.unsur:active {
   grid-template-columns: 1fr auto;
 }
 .m-tanya {
+  /* Rumus panjang seperti CH₃CH₂CH(CH₃)CH₂CH₂CH₃ tidak punya spasi. */
+  overflow-wrap: break-word;
   max-width: 40ch;
   margin: 32px 0 26px;
   font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
