@@ -2584,3 +2584,43 @@ main.m-isi {
   stroke-linecap: round;
   stroke-width: 3;
 }
+
+/* Gelombang elektromagnetik */
+.m-grafik rect.pita {
+  stroke: var(--outline);
+  stroke-width: 2;
+}
+.m-grafik path.putih {
+  stroke: #fff;
+  stroke-width: 3;
+}
+.m-grafik rect.dinding {
+  fill: color-mix(in srgb, var(--text) 38%, var(--surface));
+  stroke: var(--outline);
+  stroke-width: 3;
+}
+.m-grafik circle.cincin,
+.m-grafik circle.lingkar {
+  fill: none;
+}
+.m-grafik circle.lingkar {
+  stroke: color-mix(in srgb, var(--text) 40%, transparent);
+  stroke-width: 2;
+}
+.m-grafik circle.saring {
+  fill: color-mix(in srgb, #8a7fe0 22%, var(--surface));
+}
+.m-grafik .medan-e {
+  stroke: #e0483c;
+}
+.m-grafik .lolos {
+  stroke: var(--outline);
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+.m-grafik path.topi {
+  fill: var(--kuning);
+  stroke: var(--outline);
+  stroke-linecap: round;
+  stroke-width: 3;
+}

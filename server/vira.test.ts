@@ -250,6 +250,14 @@ test('pertanyaan yang wajar menemukan bagian materi yang tepat', () => {
     ['kapasitor seri dan paralel', 'medan-listrik', /kapasitor|susun|seri|paralel/i],
     ['gimana petir bisa terjadi', 'medan-listrik', /petir|awan/i],
     ['cara kerja penangkal petir', 'medan-listrik', /penangkal/i],
+    ['kenapa cahaya bisa lewat ruang hampa', 'gelombang-elektromagnetik', /bentuk|medan|gelombang|ciri|hampa/i],
+    ['apa itu hukum maxwell', 'gelombang-elektromagnetik', /maxwell|medan/i],
+    ['urutan spektrum elektromagnetik', 'gelombang-elektromagnetik', /spektrum|tujuh/i],
+    ['kenapa lampu makin jauh makin redup', 'gelombang-elektromagnetik', /meter|jauh|redup/i],
+    ['polarisasi cahaya itu apa', 'gelombang-elektromagnetik', /polarisasi|filter/i],
+    ['bedanya radio am sama fm', 'gelombang-elektromagnetik', /am|fm|modulasi/i],
+    ['cara kerja radar', 'gelombang-elektromagnetik', /radar/i],
+    ['apakah sinyal hp bahaya', 'gelombang-elektromagnetik', /ponsel|mengion|bahaya/i],
   ]
   for (const [tanya, modul, judul] of COBA) {
     const [c] = cari(tanya)

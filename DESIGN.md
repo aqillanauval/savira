@@ -65,10 +65,10 @@ Aku melihat setiap gambar. Isinya sesuai dengan tabel di master prompt. Heks ber
 | `--outline` | `#1F1C1D` | `#F3EEE3` | Garis tepi |
 | `--bayang` | `#1F1C1D` | `#6F6860` | Bayangan keras |
 | `--aksen` | `#1967D6` | `#7CC9F7` | Tombol utama, tautan, fokus |
-| `--latar-sel` | `#C6E6D0` | `#1C3227` | Kedalaman sel, modul transpor membran, sintesis protein, dan metabolisme, layar gestur, ruang meja rakit, gerbang membran, sel darah putih, meja sunting, kloroplas, stroma, bengkel lokomotif, gerbong es, dan bengkel muatan |
-| `--latar-molekul` | `#C5E4F5` | `#182C3A` | Kedalaman molekul, penutup, ruang tetes air, piring, dinding sel usus, jalur pengiriman insulin, membran tilakoid, dan langit di sekitar awan badai |
-| `--latar-medan` | `#DCD9FB` | `#262442` | Modul induksi magnet, termodinamika, dan medan listrik, ruang medan, kumparan, awan elektron, aliran darah, inti sel beta, meja salin, klinik gen, saluran cerna, krista, korek api piston, silinder, neraca Coulomb, dan ruang kapasitor |
-| `--latar-kota` | `#C9D5F7` | `#1C2546` | Langit di ruang kota, sampul permainannya, galeri bentuk, ruang mesin pompa, ribosom, mitokondria otot, ketel uap, roda penggerak, peta medan, dan menara petir |
+| `--latar-sel` | `#C6E6D0` | `#1C3227` | Kedalaman sel, modul transpor membran, sintesis protein, dan metabolisme, layar gestur, ruang meja rakit, gerbang membran, sel darah putih, meja sunting, kloroplas, stroma, bengkel lokomotif, gerbong es, bengkel muatan, anjungan radar, dan klinik kapal |
+| `--latar-molekul` | `#C5E4F5` | `#182C3A` | Kedalaman molekul, penutup, ruang tetes air, piring, dinding sel usus, jalur pengiriman insulin, membran tilakoid, langit di sekitar awan badai, dan Mercusuar Lentera |
+| `--latar-medan` | `#DCD9FB` | `#262442` | Modul induksi magnet, termodinamika, medan listrik, dan gelombang elektromagnetik, ruang medan, kumparan, awan elektron, aliran darah, inti sel beta, meja salin, klinik gen, saluran cerna, krista, korek api piston, silinder, neraca Coulomb, ruang kapasitor, dan ruang radio |
+| `--latar-kota` | `#C9D5F7` | `#1C2546` | Langit di ruang kota, sampul permainannya, galeri bentuk, ruang mesin pompa, ribosom, mitokondria otot, ketel uap, roda penggerak, peta medan, menara petir, dan dek pengamat |
 | `--biologi` | `#8ED1AB` | sama | Lab Biologi |
 | `--fisika` | `#8F8BFF` | sama | Lab Fisika |
 | `--kimia` | `#F6CC62` | sama | Lab Kimia |

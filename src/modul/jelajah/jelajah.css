@@ -571,6 +571,12 @@
 .j-jawab button {
   flex: 1 1 64px;
 }
+/* Jawaban berupa kalimat: satu baris satu jawaban, kalau layarnya cukup tinggi. */
+@media (min-width: 900px) and (min-height: 640px) {
+  .j-jawab.j-panjang button {
+    flex-basis: 100%;
+  }
+}
 /* Empat jawaban: dua baris yang sama lebar, bukan tiga dan satu yang membentang. */
 .j-jawab:has(> :nth-child(4)) button {
   flex-basis: calc(50% - 4px);

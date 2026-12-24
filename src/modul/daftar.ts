@@ -123,4 +123,20 @@ export const DAFTAR: Ringkas[] = [
     ],
     permainan: { judul: 'Penjinak Petir', alamat: '/penjinak-petir.html', gambar: '/brand/penjinak-petir.webp', ruang: 6 },
   },
+  {
+    id: 'gelombang-elektromagnetik',
+    simbol: 'Ge',
+    judul: 'Gelombang elektromagnetik',
+    subjek: 'fisika',
+    bagian: [
+      { id: 'lahir', judul: 'Lahirnya gelombang' },
+      { id: 'bentuk', judul: 'Bentuk dan lajunya' },
+      { id: 'spektrum', judul: 'Spektrum elektromagnetik' },
+      { id: 'energi', judul: 'Energi dan intensitas' },
+      { id: 'polarisasi', judul: 'Polarisasi' },
+      { id: 'sinyal', judul: 'Mengirim pesan dan mengindra jauh' },
+      { id: 'aman', judul: 'Manfaat, bahaya, dan cara aman' },
+    ],
+    permainan: { judul: 'Kapal Tujuh Gelombang', alamat: '/kapal-tujuh-gelombang.html', gambar: '/brand/kapal-tujuh-gelombang.webp', ruang: 6 },
+  },
 ]

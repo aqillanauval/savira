@@ -12,6 +12,7 @@ const CONTOH = [
   ['metabolisme', 'enzim'],
   ['termodinamika', 'mesin'],
   ['medan-listrik', 'medan'],
+  ['gelombang-elektromagnetik', 'polarisasi'],
 ].map(([modul, bagian]) => {
   const m = SEMUA.find((x) => x.id === modul)!
   const b = m.bagian.find((x) => x.id === bagian)!

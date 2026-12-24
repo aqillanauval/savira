@@ -349,7 +349,7 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
                     </div>
                   )}
                   {t === 'pilih' && 'akhir' in ruang && (
-                    <div className="j-jawab" role="group" aria-label={ruang.akhir.soal}>
+                    <div className={`j-jawab${ruang.akhir.pilihan.some((p) => p.teks.length > 24) ? ' j-panjang' : ''}`} role="group" aria-label={ruang.akhir.soal}>
                       {ruang.akhir.pilihan.map((p) => (
                         <button key={p.teks} type="button" onClick={() => tindak(p.teks)}>
                           {p.teks}

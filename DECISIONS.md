@@ -497,6 +497,49 @@ Keenam ruang dimainkan otomatis dengan mouse, dengan sentuhan di lebar HP, dan d
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Modul kesembilan: gelombang elektromagnetik, 24 Desember 2026
+
+Tujuh bagian (lahirnya gelombang, bentuk dan lajunya, spektrum, energi dan intensitas, polarisasi, mengirim pesan dan mengindra jauh, lalu manfaat dan cara aman), 28 soal di dalam bagian, dan 14 soal uji akhir. Format datanya tidak berubah.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Urutan | Mulai dari muatan yang bergetar, bukan dari daftar spektrum | Siswa melihat asal gelombangnya dulu, jadi spektrum tidak menjadi hafalan |
+| Tujuh gelombang | Tiap jenis disandingkan dengan benda yang seukuran: mobil, cangkir, sel darah, bakteri, virus, atom, dan inti atom | Selisih ukurannya terlalu besar untuk digambar dengan satu skala |
+| Angka | Angka di model dan alat dihitung oleh [hitung.ts](src/modul/gelombang-elektromagnetik/hitung.ts), dan angka di permainan dicocokkan dengannya lewat tes | Contoh soal, model, dan permainan tidak bisa saling bertentangan |
+| Bahaya | Garis pembatasnya energi satu foton, bukan terang atau tidaknya sumber | Banyak siswa mengira sinyal ponsel dan sinar-X berbahaya karena alasan yang sama |
+| Salah paham yang dituju | Radio adalah bunyi, sinar-X lebih cepat daripada radio, panah medan adalah jalur benda, lampu yang sangat terang bisa mengion, makanan dari oven gelombang mikro menjadi radioaktif | Dibahas lewat tebakan, model, dan soal |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari buku Fisika Kelas XII Kemendikbudristek, OpenStax College Physics 2e dan University Physics Volume 2 dan 3, NASA, WHO, FDA, CDC, RadiologyInfo, BMKG, Kementerian Kominfo, dan World Nuclear Association. Daftarnya ada di halaman rangkuman modul. **Semuanya belum diperiksa guru.** Yang paling perlu diperiksa:
+
+- Batas antarjenis gelombang tidak tajam, dan tiap sumber memakai angka yang sedikit berbeda
+- Batas radiasi pengion memakai sekitar 10 elektronvolt. Batas sebenarnya bergantung pada atomnya
+- Saran tentang ultraviolet, sinar-X, dan ponsel, termasuk contoh dosis foto rontgen
+- Garis medan yang melekuk dibuat miliaran kali lebih lambat daripada aslinya, dan kerapatan gelombang AM serta FM tidak berskala
+- Lampu ultraviolet untuk air dan foto baja dengan sinar gamma di permainan hanya contoh pemakaian, bukan petunjuk
+
+## Permainan Kapal Tujuh Gelombang, 24 Desember 2026
+
+Enam ruang: di atas laut, ruang radio, anjungan radar, dek pengamat, klinik kapal, lalu Mercusuar Lentera. Siswa menjadi juru gelombang di kapal penolong, dan memakai ketujuh gelombang untuk menemukan pulau yang terputus kabarnya.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Gerakan dan materi | Kepal menggoyang elektron, memutar filter, menggeser tabung sinar-X, dan memutar lensa. Telapak memutar radar, menyalakan lampu ultraviolet, dan menjauhkan petugas. Telunjuk menala radio, mengirim pulsa, dan menggeser kamera panas. Cubit memasang antena, lampu, pelindung, dan keping spektrum | Tangan meniru kerja alatnya, dan tiap ruang punya campuran gerakan sendiri |
+| Memilih sendiri | Antena, pintu oven, lampu, dan pelindung yang belum tepat tetap dipasang dulu, lalu akibatnya diperlihatkan | Siswa melihat sinar-X menembus kaca, bukan hanya membaca bahwa kaca tidak cukup |
+| Menggeser benda | Hanya gerakan tangan yang dihitung, bukan letak tangannya | Benda yang dipegang saat kamera masih bergerak tidak lagi melompat dari tempatnya |
+| Filter kacamata | Bisa diputar terus, dan sasarannya berulang tiap 180 derajat | Siswa yang memutar kelewatan dulu harus berbalik arah, padahal filter sungguhan tidak begitu |
+| Jawaban panjang | Jawaban berupa kalimat disusun satu baris satu jawaban di layar lebar. Berlaku di semua permainan | Tiga kolom sempit membuat tiap jawaban menjadi lima atau enam baris |
+| Gambar sampul | Disusun dari model permainannya sendiri di adegan yang lebar | Layar permainan terlalu tinggi untuk dipotong menjadi sampul |
+
+### Pengukuran modul kesembilan
+
+Server pengembangan, laptop pengembang, sekali ukur, lebar HP dengan CPU diperlambat 4 kali. Di permainan, median 16,7 ms di keenam ruang, dan p95 paling tinggi 33,4 ms di ruang 6. Di halaman pelajaran, median 33,3 ms dan p95 paling tinggi 50 ms saat dua alat uji lain ikut berjalan. Tanpa diperlambat, keduanya 16,7 ms.
+
+Keenam ruang diselesaikan otomatis dengan mouse, dengan sentuhan di lebar HP, dan dengan gerakan tangan tiruan. Ruang 2 sampai 6 juga dengan keyboard. Semua latihan sebelum misinya dicoba, kecuali latihan tangan di ruang 1. Pilihan yang belum tepat dicoba di keempat rak. Tema gelap dimainkan di ruang 3, 5, dan 6, gerak dikurangi di ruang 6. Di hasil build, ruang 5 dan 6 dimainkan sekali lagi sampai selesai. Pemeriksaan axe tidak menemukan pelanggaran di delapan layar modul (tema gelap) dan tiga belas layar permainan (tema terang). Tidak ada isi modul yang melebar keluar layar di lebar HP.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
 ## Vira dan halaman depan, 24 Desember 2026
 
 | Topik | Keputusan | Alasan |
