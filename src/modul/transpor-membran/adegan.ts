@@ -11,7 +11,7 @@ const { clamp, damp, lerp } = THREE.MathUtils
 const halus = (u: number) => THREE.MathUtils.smoothstep(u, 0, 1)
 const angka = (a: unknown) => Number(a)
 /** Angka acak yang selalu sama, supaya tampilannya tidak berubah tiap kali dibuka. */
-const acak = (i: number) => {
+export const acak = (i: number) => {
   const x = Math.sin(i * 127.1 + 11.7) * 43758.5453
   return x - Math.floor(x)
 }
@@ -290,7 +290,7 @@ function adeganDifusi(): Adegan {
 const Z = v3(0, 0, 1)
 
 // ================================================================ 3. Osmosis
-function adeganOsmosis(): Adegan {
+export function adeganOsmosis(): Adegan {
   const grup = new THREE.Group()
   const darah = buatSelDarah()
   const daun = buatSelTumbuhan()
@@ -346,7 +346,8 @@ function adeganOsmosis(): Adegan {
     tetap: true,
     label: [],
     atur(a, langsung) {
-      tuju = clamp(angka(a.t), 0, 2)
+      // Penggeser di pelajaran hanya 0 sampai 2. Air suling dan air laut di permainan sedikit melewatinya.
+      tuju = clamp(angka(a.t), -2, 2.3)
       sel = a.sel as JenisSel
       if (langsung) t = tuju
       letak(0)
@@ -361,10 +362,14 @@ function adeganOsmosis(): Adegan {
 }
 
 // ================================================================ 4. Transpor aktif
-function adeganAktif(): Adegan {
+/** Tempat menempel ion di kantong pompa. */
+export const SLOT_NA = [[-0.27, -0.62], [0.27, -0.62], [0, -0.16]] as const
+export const SLOT_K = [[-0.24, 0.5], [0.24, 0.42]] as const
+/** `lebar`: banyaknya fosfolipid di satu baris membrannya. */
+export function adeganAktif(lebar = 16) {
   const grup = new THREE.Group()
   const K = 1.28
-  const membran = buatMembran(16, 4, [[0, 1.32]], 0.42)
+  const membran = buatMembran(lebar, 4, [[0, 1.32]], 0.42)
   grup.add(membran.mesh)
   const mesin = { pompa: new THREE.Group(), gandeng: new THREE.Group() }
   grup.add(mesin.pompa, mesin.gandeng)
@@ -397,8 +402,6 @@ function adeganAktif(): Adegan {
 
   let [t, tuju, macet] = [0, 0, 0]
   let [jenis, ada]: ['pompa' | 'gandeng', boolean] = ['pompa', true]
-  const SLOT_NA = [[-0.27, -0.62], [0.27, -0.62], [0, -0.16]] as const
-  const SLOT_K = [[-0.24, 0.5], [0.24, 0.42]] as const
   const pindah = (m: THREE.Object3D, a: readonly number[], b: readonly number[], u: number, z = 0.35) => m.position.set(lerp(a[0], b[0], halus(u)), lerp(a[1], b[1], halus(u)), z)
   function letak(waktu: number) {
     mesin.pompa.visible = jenis === 'pompa'
@@ -494,7 +497,7 @@ function adeganAktif(): Adegan {
       letak(waktu)
     },
   }
-  return adegan
+  return Object.assign(adegan, { na, k })
 }
 
 // ================================================================ 5. Vesikel
@@ -502,6 +505,8 @@ type Cara = 'fagositosis' | 'reseptor' | 'eksositosis'
 /** Jari-jari vesikelnya, dan tinggi lengan membran saat memeluk. */
 const VESIKEL: Record<Cara, readonly [jari: number, lengan: number]> = { fagositosis: [1.3, 0.95], reseptor: [1.18, 0], eksositosis: [0.98, 0] }
 const RAPAT = 0.235
+/** Banyaknya fosfolipid di kiri dan di kanan lekukannya. */
+const SISI = 40
 const BESAR = 0.4
 /**
  * Garis tengah membran. `s` 0: datar, 2: menutup jadi lingkaran, 3: vesikelnya sudah terlepas ke dalam.
@@ -518,7 +523,7 @@ export function garisMembran(s: number, r: number, lengan: number) {
     const a = -phi + ((i + 0.5) / n) * 2 * phi
     return v3(R * Math.sin(a), h + R * Math.cos(phi) - R * Math.cos(a))
   })
-  const sisi = (arah: number) => Array.from({ length: 22 }, (_, i) => v3(arah * (mulut + (i + 0.5) * RAPAT), h * Math.exp(-(((i * RAPAT) / 0.75) ** 2))))
+  const sisi = (arah: number) => Array.from({ length: SISI }, (_, i) => v3(arah * (mulut + (i + 0.5) * RAPAT), h * Math.exp(-(((i * RAPAT) / 0.75) ** 2))))
   const lepas = clamp(s - 2, 0, 1)
   lekuk.forEach((p) => (p.y -= halus(lepas) * 1.15))
   const semua = [...sisi(-1).reverse(), ...lekuk, ...sisi(1)]
@@ -526,17 +531,17 @@ export function garisMembran(s: number, r: number, lengan: number) {
   if (lepas === 0)
     for (let ulang = 0; ulang < 5; ulang++)
       for (let i = 1; i < semua.length - 1; i++) {
-        if (s > 1.96 && (i === 21 || i === 22 || i === 21 + n || i === 22 + n)) continue
+        if (s > 1.96 && (i === SISI - 1 || i === SISI || i === SISI - 1 + n || i === SISI + n)) continue
         semua[i].x = (semua[i - 1].x + semua[i].x * 2 + semua[i + 1].x) / 4
         semua[i].y = (semua[i - 1].y + semua[i].y * 2 + semua[i + 1].y) / 4
       }
   const pusat = v3(0, h + R * Math.cos(phi) - R + r - halus(lepas) * 1.15)
   return { semua, n, terlepas: lepas > 0 || s > 1.96, pusat }
 }
-function adeganVesikel(): Adegan {
+export function adeganVesikel() {
   const grup = new THREE.Group()
   const BARIS = 3
-  const PALING = 44 + Math.round((2 * Math.PI * 1.3) / RAPAT) + 1
+  const PALING = 2 * SISI + Math.round((2 * Math.PI * 1.3) / RAPAT) + 1
   const KUMAN = 0.8
   const l = buatLipid(PALING * 2 * BARIS, true)
   grup.add(l.mesh)
@@ -551,19 +556,21 @@ function adeganVesikel(): Adegan {
   grup.add(kuman.grup, ...ldl, ...reseptor, ...klatrin, ...pesan, lisosom)
   let cara: Cara = 'fagositosis'
   let [t, tuju] = [0, 0]
+  const tengahnya = v3(0, 0)
   function letak(waktu: number) {
     const keluar = cara === 'eksositosis'
     const s = keluar ? 3 - t : t
     const [r, lengan] = VESIKEL[cara]
     const { semua, n, terlepas, pusat } = garisMembran(s, r, lengan)
-    const bagianPutus = (i: number) => terlepas && (i === 21 || i === 21 + n)
+    tengahnya.copy(pusat)
+    const bagianPutus = (i: number) => terlepas && (i === SISI - 1 || i === SISI - 1 + n)
     let j = 0
     const normal: [number, number][] = []
     for (let i = 0; i < semua.length; i++) {
       // Di vesikel yang sudah lepas, tetangga titik pertama adalah titik terakhirnya.
-      const diVesikel = i >= 22 && i < 22 + n
-      const a = bagianPutus(i - 1) || i === 0 ? (terlepas && diVesikel ? semua[21 + n] : terlepas && i === 22 + n ? semua[21] : semua[i]) : semua[i - 1]
-      const b = bagianPutus(i) || i === semua.length - 1 ? (terlepas && diVesikel ? semua[22] : terlepas && i === 21 ? semua[22 + n] : semua[i]) : semua[i + 1]
+      const diVesikel = i >= SISI && i < SISI + n
+      const a = bagianPutus(i - 1) || i === 0 ? (terlepas && diVesikel ? semua[SISI - 1 + n] : terlepas && i === SISI + n ? semua[SISI - 1] : semua[i]) : semua[i - 1]
+      const b = bagianPutus(i) || i === semua.length - 1 ? (terlepas && diVesikel ? semua[SISI] : terlepas && i === SISI - 1 ? semua[SISI + n] : semua[i]) : semua[i + 1]
       const sudut = Math.atan2(b.y - a.y, b.x - a.x)
       normal[i] = [-Math.sin(sudut), Math.cos(sudut)]
       const gelombang = Math.sin(waktu * 1.4 + i * 0.5) * 0.02
@@ -582,12 +589,12 @@ function adeganVesikel(): Adegan {
     kuman.cambuk.rotation.x = waktu * 5
     const cerna = clamp(t - 2.75, 0, 0.25) * 4
     // Mula-mula tergeletak di atas membran, lalu ikut ke tengah vesikelnya.
-    kuman.grup.position.set(0, lerp(semua[22 + Math.floor(n / 2)].y + 0.78, pusat.y, halus(clamp(t - 1, 0, 1))), 0)
+    kuman.grup.position.set(0, lerp(semua[SISI + Math.floor(n / 2)].y + 0.78, pusat.y, halus(clamp(t - 1, 0, 1))), 0)
     kuman.grup.scale.setScalar(KUMAN - cerna * 0.12)
     kuman.cambuk.visible = t < 1.7
     lisosom.visible = fago && t > 2.05
     lisosom.position.set(lerp(3.2, r + 0.72, halus(clamp((t - 2.05) / 0.9, 0, 1))), pusat.y - 0.2, 0.1)
-    const tengah = 22 + (n - 1) / 2
+    const tengah = SISI + (n - 1) / 2
     reseptor.forEach((m, i) => {
       m.visible = res
       const p = Math.round(tengah + (i - 3) * (n / 7.6))
@@ -603,7 +610,7 @@ function adeganVesikel(): Adegan {
       m.position.set(lerp((i - 1) * 1.1 + Math.sin(waktu + i) * 0.08, di.position.x + c * 0.5, datang), lerp(1.75 + (i % 2) * 0.3, di.position.y + d * 0.5, datang), 0.15)
     })
     klatrin.forEach((m, i) => {
-      const p = clamp(Math.round(22 + ((i + 0.5) / 11) * n), 22, 21 + n)
+      const p = clamp(Math.round(SISI + ((i + 0.5) / 11) * n), SISI, SISI - 1 + n)
       const [nx, ny] = normal[p]
       const ada = res ? halus(clamp(t / 0.8, 0, 1)) * (1 - halus(clamp((t - 2.6) / 0.4, 0, 1))) : 0
       m.visible = ada > 0.02
@@ -625,7 +632,7 @@ function adeganVesikel(): Adegan {
     if (fago) {
       label.push({ teks: 'Bakteri', di: kuman.grup.position.clone().add(v3(0.2, 0.1, 0.4)), ke: t < 1.6 ? [104, -46] : [-20, 106] })
       if (lisosom.visible) label.push({ teks: 'Lisosom', di: lisosom.position.clone(), ke: [26, -74] })
-      else if (t > 0.4 && t < 1.8) label.push({ teks: 'Membran memeluk', di: semua[22].clone(), ke: [-70, -56] })
+      else if (t > 0.4 && t < 1.8) label.push({ teks: 'Membran memeluk', di: semua[SISI].clone(), ke: [-70, -56] })
     } else if (res) {
       label.push({ teks: 'LDL', di: ldl[1].position.clone(), ke: [92, -44] })
       if (t < 1.8) label.push({ teks: 'Reseptor', di: reseptor[0].position.clone(), ke: [-74, -48] })
@@ -653,7 +660,7 @@ function adeganVesikel(): Adegan {
       letak(waktu)
     },
   }
-  return adegan
+  return Object.assign(adegan, { kuman, lisosom, /** Tengah vesikelnya sekarang. */ pusat: tengahnya, jari: VESIKEL.fagositosis[0] })
 }
 
 const BUAT: Record<string, () => Adegan> = { membran: adeganMembran, difusi: adeganDifusi, osmosis: adeganOsmosis, aktif: adeganAktif, vesikel: adeganVesikel }

@@ -12,7 +12,7 @@ export const MODUL: Modul = {
   reviewStatus: 'needs-review',
   jelajah: {
     judul: 'Misi Oralit',
-    ajakan: 'Seorang anak lemas karena diare, dan air yang diminumnya lewat begitu saja. Menyusutlah sampai seukuran molekul, buka gerbang membran, selamatkan sel darahnya, lalu cari tahu kenapa sejumput garam dan gula bisa menolongnya. Tiap ruang dibuka dengan latihan gerakan.',
+    ajakan: 'Adikmu lemas karena diare, dan air yang diminumnya lewat begitu saja. Menyusutlah sampai seukuran molekul, buka gerbang membran, selamatkan sel darahnya, lalu cari tahu kenapa sejumput garam dan gula bisa menolongnya. Tiap ruang dibuka dengan latihan gerakan.',
     tombol: 'Masuk ke usus',
     alamat: '/misi-oralit.html',
     gambar: '/brand/misi-oralit.webp',
@@ -743,7 +743,7 @@ export const MODUL: Modul = {
         {
           jenis: 'daftar',
           judul: 'Tiga cara masuk',
-          pengantar: 'Ketiganya termasuk [[endositosis]].',
+          pengantar: 'Ketiganya termasuk [[endositosis]]. Sel darah putihmu mengandalkan [[fagositosis]].',
           butir: [
             ['Fagositosis', 'Makan sel. Untuk benda padat yang besar, misalnya bakteri atau sel yang sudah rusak.'],
             ['Pinositosis', 'Minum sel. Untuk cairan dan zat yang larut di dalamnya, tanpa memilih.'],
@@ -987,6 +987,7 @@ export const MODUL: Modul = {
     'difusi terfasilitasi': 'Difusi lewat protein kanal atau protein pembawa. Tetap tidak memakai energi sel.',
     eksositosis: 'Pengeluaran muatan dari sel dengan menyatukan vesikel ke membran.',
     endositosis: 'Pemasukan muatan ke sel dengan membungkusnya memakai membran.',
+    fagositosis: 'Endositosis untuk benda padat yang besar. Membran memeluk bendanya, misalnya bakteri, lalu membungkusnya menjadi vesikel.',
     fosfolipid: 'Molekul lemak dengan satu kepala yang suka air dan dua ekor yang menghindari air. Bahan utama membran.',
     'gradien elektrokimia': 'Gabungan beda konsentrasi dan beda muatan di kedua sisi membran.',
     'gradien konsentrasi': 'Beda konsentrasi antara dua tempat. Zat berdifusi menuruni gradiennya.',

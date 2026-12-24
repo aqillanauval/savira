@@ -7,6 +7,7 @@ const CONTOH = [
   ['pembelahan-sel', 'meiosis'],
   ['induksi-magnet', 'faraday'],
   ['bentuk-molekul', 'polar'],
+  ['transpor-membran', 'osmosis'],
 ].map(([modul, bagian]) => {
   const m = SEMUA.find((x) => x.id === modul)!
   const b = m.bagian.find((x) => x.id === bagian)!

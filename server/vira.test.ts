@@ -217,6 +217,11 @@ test('pertanyaan yang wajar menemukan bagian materi yang tepat', () => {
     ['trafo step up cara kerjanya', 'induksi-magnet', /trafo|transformator/i],
     ['apa itu pasangan elektron bebas', 'bentuk-molekul', /bebas/i],
     ['fluks magnetik', 'induksi-magnet', /fluks/i],
+    ['kenapa timun ditaburi garam jadi berair', 'transpor-membran', /osmosis|air|garam|pekat/i],
+    ['bedanya difusi sama osmosis', 'transpor-membran', /difusi|osmosis/i],
+    ['pompa natrium kalium butuh atp ya', 'transpor-membran', /pompa|aktif|atp/i],
+    ['kenapa oralit pakai gula dan garam', 'transpor-membran', /oralit|gula|glukosa|kotranspor|air/i],
+    ['fagositosis itu apa', 'transpor-membran', /fagositosis|endositosis|vesikel|membran/i],
   ]
   for (const [tanya, modul, judul] of COBA) {
     const [c] = cari(tanya)

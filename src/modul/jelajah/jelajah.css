@@ -848,7 +848,7 @@
 }
 
 /* Laptop pendek: daftar misi dan kotak Vira berbagi sisi kiri. */
-@media (max-height: 760px) {
+@media (max-height: 800px) {
   .j-misi > p:not(.j-untai),
   .j-misi small {
     display: none;

@@ -5,11 +5,12 @@ import type { Label } from '../../../scenes/label.ts'
 import { bola, gambar, panah, pipa, selaput, v3, type Bagian } from '../../../scenes/tinta.ts'
 import { langkahKini } from '../../jelajah/aturan.ts'
 import { putarKe, sebar, type Alat, type Ruang, type Titik } from '../../jelajah/ruang.ts'
+import { buatSeret, lunak, pegas } from '../../jelajah/seret.ts'
 import { buatPelat, panahIkatan } from '../adegan.ts'
 import { ATOM, buatBanyak, buatKerumunanAir, buatRangka, ke3, lambang, muatanNegatif, tongkat } from '../benda.ts'
 import { MOLEKUL, arahDomain, banyakDomain, jumlahTarikan, molekul } from '../susunan.ts'
 import { KUTUB, polar } from './aturan.ts'
-import { buatMeja, buatSeret, lunak, pegas, ruangIsi } from './meja.ts'
+import { buatMeja, ruangIsi } from './meja.ts'
 
 const { clamp, damp, lerp } = THREE.MathUtils
 const ATAS = v3(0, 1)

@@ -6,11 +6,12 @@ const CERITA: Record<string, string> = {
   'pembelahan-sel': 'Kulitmu lecet. Masuk ke dalam satu sel, salin DNA-nya, lalu belah sampai lukanya menutup.',
   'induksi-magnet': 'Badai memadamkan satu kota. Gerakkan magnet raksasa sampai semua jendelanya menyala lagi.',
   'bentuk-molekul': 'Piring berminyak tidak mau bersih dengan air saja. Rakit molekulnya, lalu kalahkan minyaknya.',
+  'transpor-membran': 'Adikmu lemas karena diare. Menyusut masuk ke ususnya, lalu cari tahu cara gula dan garam menolongnya.',
 }
 
 export const Permainan = ({ modul }: { modul: Diikuti[] }) => (
   <section id="permainan" className="blok">
-    <h2>Tiga dunia untuk dijelajahi</h2>
+    <h2>Empat dunia untuk dijelajahi</h2>
     <p className="pengantar">Tiap ruang dibuka dengan latihan singkat, jadi kamu tahu gerakannya sebelum misinya dimulai.</p>
     <div className="dunia">
       {modul.map((m) => {

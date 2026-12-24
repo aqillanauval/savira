@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCheck, faCircleCheck, faJar, faRotateLeft } from '@fortawesome/free-solid-svg-icons'
+import { faCheck, faCircleCheck, faRotateLeft } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'
 import { Tombol } from '../../beranda/komponen.tsx'
 import type { Atur } from '../jenis.ts'
@@ -37,11 +37,11 @@ function Antre<J extends string>({ kasus, pilihan, label, onAtur }: { kasus: rea
     )
   const tepat = jawab === x.jawab
   return (
-    <div>
+    <div className="m-antre">
       <p className="m-ket">
         {ke + 1} dari {kasus.length}
       </p>
-      <p className="m-cerita">
+      <p>
         <strong>{x.nama}</strong>
       </p>
       <Pilihan
@@ -241,7 +241,7 @@ function Kentang() {
         </svg>
         <figcaption>Kadar gula, dalam mol tiap liter</figcaption>
       </figure>
-      <Pilihan label="Rendam di larutan gula" nilai={String(akhir ?? '')} isi={LARUTAN.map((m) => [String(m), `${tulis(m)} M`] as const)} onUbah={(m) => (setUji([...uji.filter((k) => k !== Number(m)), Number(m)]), setCek(false))} />
+      <Pilihan label="Rendam di larutan gula, dalam M" nilai={String(akhir ?? '')} isi={LARUTAN.map((m) => [String(m), tulis(m)] as const)} onUbah={(m) => (setUji([...uji.filter((k) => k !== Number(m)), Number(m)]), setCek(false))} />
       {cukup && (
         <>
           <label className="m-titik">
@@ -260,9 +260,7 @@ function Kentang() {
             {beda < 0.03 ? 'Di titik ini air yang masuk dan keluar sama banyak, jadi larutannya isotonik dengan sel kentang.' : 'Titik seimbang berarti massanya tidak berubah. Lihat di mana garisnya menyentuh angka 0.'}
           </>
         ) : akhir === undefined ? (
-          <>
-            <FontAwesomeIcon icon={faJar} aria-hidden /> Pilih kadar gulanya untuk merendam sepotong kentang. Tebak dulu: massanya naik atau turun?
-          </>
+          'Pilih kadar gulanya untuk merendam sepotong kentang. Tebak dulu: massanya naik atau turun?'
         ) : (
           <>
             <strong>

@@ -205,9 +205,9 @@ PDF belum menempatkan panduan awal di fase mana pun, dan landing lengkap dibangu
 | 0. Fondasi | repo, analisis gambar, `DESIGN.md`, style tile; percobaan singkat hand tracking | style tile disetujui; gestur genggam terbukti atau masalahnya diketahui |
 | 1. Tiga modul pertama | satu format data untuk semua modul; pembelahan sel, induksi magnet, dan bentuk molekul, lengkap dengan enam langkah belajar, soal, dan uji akhir; kendali mouse, sentuh, dan keyboard | ketiganya bisa dipelajari sampai selesai di HP; modul ketiga selesai tanpa mengubah kode halaman modul |
 | 1b. Vira dan halaman depan | tanya jawab dengan Gemini dan cadangannya, halaman depan tanpa contoh palsu, halaman privasi dan kredit | selesai dibangun 24 Desember 2026; delapan kasus wajib lulus dengan kunci sungguhan |
-| 2. Sembilan modul prioritas | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
+| 2. Sembilan modul prioritas (transpor membran selesai dibangun 24 Desember 2026) | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
 | 3. Akun dan skor | tamu, Kode Lanjut, penilaian server, lampu, leaderboard | skor tidak bisa dipalsukan; 36 tamu bisa masuk dari satu IP |
-| 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel, Nyalakan Kota, dan Rakit Molekul | kriteria Fase 3 di PDF |
+| 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, dan Misi Oralit | kriteria Fase 3 di PDF |
 | 5. Panduan awal | onboarding 5 langkah (langkah Vira menyusul di Fase 6) | siswa baru sampai ke misi pertama tanpa bantuan |
 | 6. Ajari Vira | siswa menjelaskan ulang ke Vira | Vira tidak membenarkan penjelasan yang keliru |
 | 7. Hub dan QA | plaza, lampu kampus, aksesibilitas, performa, uji 2 | anggaran performa terukur |

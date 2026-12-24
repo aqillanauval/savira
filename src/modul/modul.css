@@ -554,6 +554,27 @@ main.m-isi {
 .m-pilihan button:focus-visible {
   outline-offset: -6px;
 }
+/* Enam jawaban panjang tidak muat sebaris. */
+.m-antre .m-pilihan:has(> :nth-child(5)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(46%, 130px), 1fr));
+  gap: 2px;
+  overflow: hidden;
+  background: var(--outline);
+}
+.m-antre .m-pilihan:has(> :nth-child(5)) button {
+  border: 0;
+  background: var(--surface);
+}
+.m-antre .m-pilihan:has(> :nth-child(5)) button[aria-pressed='true'] {
+  background: var(--text);
+}
+.m-rapat {
+  white-space: nowrap;
+}
+.m-rapat button {
+  white-space: normal;
+}
 /* Dua pilihan pendek berdampingan, supaya modelnya mendapat tempat lebih. */
 .m-sebaris {
   display: grid;
@@ -1185,7 +1206,7 @@ main.m-isi {
 .m-grafik figure {
   position: relative;
 }
-.m-grafik svg {
+.m-grafik svg:not(.svg-inline--fa) {
   width: 100%;
   overflow: visible;
 }
@@ -2004,4 +2025,12 @@ main.m-isi {
 .m-sel legend {
   padding: 0;
   font-weight: 800;
+}
+/* Dua kolom sudah sempit, jadi pengaturnya turun ke bawah namanya. */
+.m-sel .m-titik {
+  grid-template-columns: minmax(0, 1fr);
+}
+.m-sel .m-titik input {
+  grid-row: auto;
+  grid-column: 1;
 }

@@ -403,7 +403,7 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
       return (
         <section className="m-blok">
           <h3>{x.judul}</h3>
-          {x.pengantar && <p>{x.pengantar}</p>}
+          {x.pengantar && <p><Kaya isi={x.pengantar} /></p>}
           {x.butir.map((f) => (
             <Ikuti key={f.nama} {...ikut} atur={f.atur} nama={f.nama} className="m-fase">
               <h4>{f.nama}</h4>
@@ -427,7 +427,7 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
       return (
         <Ikuti {...ikut} atur={x.atur} nama={x.judul} className="m-blok">
           <h3>{x.judul}</h3>
-          {x.pengantar && <p>{x.pengantar}</p>}
+          {x.pengantar && <p><Kaya isi={x.pengantar} /></p>}
           <dl>
             {x.butir.map(([nama, isi]) => (
               <div key={nama}>
@@ -444,7 +444,7 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
       return (
         <section className="m-blok">
           <h3>{x.judul}</h3>
-          {x.pengantar && <p>{x.pengantar}</p>}
+          {x.pengantar && <p><Kaya isi={x.pengantar} /></p>}
           <div className="m-tabel" tabIndex={0} role="region" aria-label={x.judul}>
             <table>
               <thead>
@@ -554,7 +554,7 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
       return (
         <Ikuti {...ikut} atur={x.atur} className="m-blok">
           <h3>{x.judul}</h3>
-          {x.pengantar && <p>{x.pengantar}</p>}
+          {x.pengantar && <p><Kaya isi={x.pengantar} /></p>}
           <div className="m-alat">
             <Alat onAtur={onIkuti} />
           </div>

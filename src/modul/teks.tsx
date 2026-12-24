@@ -68,6 +68,9 @@ export function Kaya({ isi }: { isi: string }) {
     hasil.push(isi.slice(akhir, m.index))
     akhir = m.index + m[0].length
     const [, tebal, kata, istilah = kata, rumus] = m
+    // Tanda baca di belakang istilah tidak boleh jatuh sendirian ke baris berikutnya.
+    const ekor = (kata && isi.slice(akhir).match(/^[.,;:?!)]+/)?.[0]) || ''
+    akhir += ekor.length
     hasil.push(
       tebal ? (
         <strong key={m.index}>{tebal}</strong>
@@ -76,9 +79,12 @@ export function Kaya({ isi }: { isi: string }) {
           <Rumus isi={rumus} />
         </span>
       ) : (
-        <button key={m.index} type="button" className="m-kata" aria-haspopup="dialog" onClick={(e) => buka(istilah, e.currentTarget)}>
-          {kata}
-        </button>
+        <span key={m.index} className="m-rapat">
+          <button type="button" className="m-kata" aria-haspopup="dialog" onClick={(e) => buka(istilah, e.currentTarget)}>
+            {kata}
+          </button>
+          {ekor}
+        </span>
       ),
     )
   }

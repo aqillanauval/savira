@@ -270,13 +270,57 @@ Kelima ruang diselesaikan otomatis dengan mouse, dengan gerakan tangan tiruan, d
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Modul keempat: transpor membran, 24 Desember 2026
+
+Modul pertama dari sembilan modul prioritas. Lima bagian (membran sel, difusi, osmosis, transpor aktif, transpor vesikel), 20 soal di dalam bagian, dan 10 soal uji akhir. Format datanya tidak berubah.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Benang merah | Diare dan oralit, dari pertanyaan pembuka sampai permainannya | Dekat dengan siswa, dan satu kejadian ini memakai semua jenis transpor |
+| Model sel di osmosis | Volume dihitung dari kadar garam ([hitung.ts](src/modul/transpor-membran/hitung.ts)). Sel darah merah pecah di bawah 0,45% | Siswa menggeser satu kadar dan melihat pecah, normal, dan mengerut sebagai satu rangkaian. **Hitungan sederhana, bukan data klinis** |
+| Percobaan kentang | Data contoh dengan titik seimbang di 0,3 M | Siswa menaksir titik isotonik dari grafiknya sendiri. **Bukan hasil pengukuran kami** |
+| Salah paham yang dituju | Protein selalu butuh energi, ukuran adalah satu-satunya penentu, air ikut dipompa | Ketiganya dibahas lewat tebakan, model, dan soal |
+| Penjelasan pembuka blok | Istilahnya kini bisa diketuk seperti di isi materi, dan tanda bacanya tidak lagi jatuh sendirian ke baris berikutnya. Berlaku di semua modul | Istilah baru sering muncul pertama kali di kalimat pembuka |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari OpenStax Biology 2e bagian 5.1 sampai 5.4 dan beberapa artikel Wikipedia. Daftarnya ada di halaman rangkuman modul. **Semuanya belum diperiksa guru.** Yang paling perlu diperiksa:
+
+- Penjelasan oralit dan diare, termasuk pesan untuk tetap ke dokter, sebaiknya juga dibaca tenaga kesehatan
+- Batas 0,45% untuk sel darah merah yang pecah, dan perbandingan 0,9% dengan isi sel
+- Rumus potensial zat terlarut dan contoh hitungannya: gula 0,1 M pada 27 °C menjadi −2,49 bar
+- Istilah Indonesia seperti protein pembawa, kotranspor, dan transpor vesikel
+- Ukuran, warna, dan jumlah molekul di model dipilih supaya mudah dibaca, tidak menurut skala
+
+## Permainan Misi Oralit, 24 Desember 2026
+
+Lima ruang: dinding sel usus, gerbang membran, aliran darah, ruang mesin, lalu sel darah putih. Ceritanya dibuka oleh adik yang lemas karena diare, dan ditutup saat ia segar lagi.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Gerakan dan materi | Tangan meniru cara zatnya lewat. Telapak membiarkan zat menyebar, dua jari membuka kanal dan membawa dua zat sekaligus, cubit mengantar satu per satu, kepal memompa tuas dan membungkus bakteri | Mana yang butuh tenaga terasa di tangan |
+| Pompa | Tiga natrium dan dua kalium diangkut sendiri pada putaran pertama, lalu tiga putaran berikutnya cukup dengan tuas | Urutannya dikerjakan sekali dengan pelan, sesudah itu terlihat sebagai mesin yang terus berputar |
+| Jarak tuas | Kira-kira satu naik turun tiap putaran | Jarak semula melelahkan saat diuji dengan tangan tiruan |
+| Mencubit setelah terbang | Memeriksa bagian yang baru didatangi, di mana pun tangannya, kecuali cubitannya tepat di tanda tanya lain. Berlaku di semua permainan | Tangan sering masih di tempat ia menunjuk, dan cubitannya malah menerbangkan siswa ke bagian lain |
+| Daftar misi | Langkah yang babaknya sama ditulis dengan tugasnya | Tanpa itu, empat baris berturut-turut hanya berbunyi "Pompa Na⁺/K⁺" |
+| Kode bersama | Menyeret benda ke tujuannya pindah ke [seret.ts](src/modul/jelajah/seret.ts) | Dipakai Rakit Molekul dan Misi Oralit |
+| Penilaian, waktu, lampu modul | Sama dengan Jelajah Sel | |
+
+### Pengukuran modul keempat
+
+Server pengembangan, laptop pengembang, sekali ukur, dengan mouse. Median 16,7 ms dan p95 16,8 ms di kelima ruang pada 1366 x 768. Di lebar HP dengan CPU diperlambat 4 kali, median tetap 16,7 ms, dan p95 paling lama 33,4 ms di ruang aliran darah.
+
+Kelima ruang diselesaikan otomatis dengan mouse dan dengan gerakan tangan tiruan, termasuk latihannya. Ruang 2 sampai 5 diselesaikan dengan keyboard, dua di antaranya dengan gerak dikurangi. Dengan sentuhan di lebar HP, ruang 2, 3, dan 5 diselesaikan, sedangkan ruang 1 sampai semua bagiannya ditemukan dan ruang 4 sampai soal ketiga. Kelima bagian modul dan uji akhirnya diselesaikan otomatis. Pemeriksaan axe tidak menemukan pelanggaran di halaman modul maupun permainan, di tema terang dan gelap.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
 ## Vira dan halaman depan, 24 Desember 2026
 
 | Topik | Keputusan | Alasan |
 | --- | --- | --- |
 | Penyedia AI | Gemini, model diatur lewat `GEMINI_MODEL` | Pilihan pemilik. Ketentuannya melarang pengguna di bawah 18 tahun; lihat [konsep.md](docs/konsep.md) bagian 7.1 |
 | Tanpa kunci atau saat gagal | Vira mengutip materi SAVIRA dan menautkan bagiannya | Siswa tidak pernah menemui layar galat, dan situs bisa dipakai tanpa biaya |
-| Bahan jawaban | Bagian yang sedang dibuka ikut dikirim, ditambah hasil pencarian di tiga modul | Jawabannya memakai istilah dan contoh yang sama dengan pelajarannya |
+| Bahan jawaban | Bagian yang sedang dibuka ikut dikirim, ditambah hasil pencarian di semua modul yang sudah jadi | Jawabannya memakai istilah dan contoh yang sama dengan pelajarannya |
 | Krisis dan permintaan berbahaya | Dijawab naskah tetap di server, sebelum AI dipanggil | Jawabannya pasti, dan tetap muncul saat AI mati atau batas pesan habis |
 | Uji akhir | Tombol Vira hilang, dan servernya menolak memberi kunci | Aturan PDF. Statusnya disimpan di kuki, jadi siswa yang paham peramban masih bisa menghapusnya |
 | Batas pesan | 20 per 10 menit per siswa, 400 per alamat IP, 2.000 per hari untuk seluruh situs | Satu kelas sering memakai satu Wi-Fi. Hitungannya per proses server, jadi angkanya longgar di Vercel |

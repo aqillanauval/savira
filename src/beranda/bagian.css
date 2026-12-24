@@ -722,7 +722,7 @@ button.unsur:active {
     box-shadow var(--d-mikro) var(--ease);
 }
 .dunia-kartu:first-child {
-  grid-row: span 2;
+  grid-row: span 3;
 }
 .dunia-kartu:not(:first-child) {
   grid-template: none / 0.85fr 1fr;
@@ -1192,5 +1192,9 @@ button.unsur:active {
     gap: 14px;
     padding: 12px 14px;
     font-size: 1rem;
+  }
+  .m-soal .opsi-kartu em {
+    flex: none;
+    max-width: 84px;
   }
 }

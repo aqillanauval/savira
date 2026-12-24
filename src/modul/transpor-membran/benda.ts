@@ -197,12 +197,6 @@ const bulatan = (rinci: number) => {
   g.deleteAttribute('normal')
   return mergeVertices(g, 1e-4)
 }
-const warnai = (g: THREE.BufferGeometry, warna: (x: number, y: number, z: number) => THREE.Color) => {
-  const p = g.attributes.position
-  const w = new Float32Array(p.count * 3)
-  for (let i = 0; i < p.count; i++) warna(p.getX(i), p.getY(i), p.getZ(i)).toArray(w, i * 3)
-  g.setAttribute('color', new THREE.BufferAttribute(w, 3))
-}
 /** Titik-titik yang tersebar rata di bola. */
 const tersebar = (i: number, n: number) => {
   const u = 1 - (2 * (i + 0.5)) / n
@@ -222,7 +216,9 @@ export function buatSelDarah() {
   const n = geo.attributes.position.count
   // Cekungannya digambar lebih gelap, supaya tidak terbaca sebagai kilap di permukaan bola.
   const [merah, cekung] = [new THREE.Color('#f4604f'), new THREE.Color('#c23a30')]
-  warnai(geo, (x, _y, z) => cekung.clone().lerp(merah, smoothstep(Math.hypot(x, z), 0.34, 0.62)))
+  const dalam = Array.from({ length: n }, (_, i) => 1 - smoothstep(Math.hypot(asal[i * 3], asal[i * 3 + 2]), 0.34, 0.62))
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3))
+  const warna = new THREE.Color()
   const duri = new Float32Array(n)
   const ujung = Array.from({ length: 34 }, (_, i) => tersebar(i, 34))
   for (let i = 0; i < n; i++) for (const d of ujung) duri[i] = Math.max(duri[i], Math.exp((asal[i * 3] * d.x + asal[i * 3 + 1] * d.y + asal[i * 3 + 2] * d.z - 1) * 70))
@@ -260,8 +256,9 @@ export function buatSelDarah() {
       const d = 1 + kerut * 0.24 * duri[i]
       const k = LEBAR_DARAH * kecil
       pos.setXYZ(i, lerp(x * k * d, x * jari, bulatnya), lerp((y * f + kerut * 0.16 * duri[i] * y) * k * lerp(1, 1.25, kerut), y * jari, bulatnya), lerp(z * k * d, z * jari, bulatnya))
+      warna.lerpColors(merah, cekung, dalam[i] * (1 - bulatnya)).toArray(geo.attributes.color.array, i * 3)
     }
-    pos.needsUpdate = true
+    pos.needsUpdate = geo.attributes.color.needsUpdate = true
     geo.computeVertexNormals()
   }
   atur(1)

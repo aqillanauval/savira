@@ -184,6 +184,13 @@ export function bukaDunia({ ruang: RUANG, buatRuang, kanvas, lapis, cincin, kurs
       }
     return hasil
   }
+  /** Tangan sering masih di tempat ia menunjuk tadi. Mencubit memeriksa bagian yang sudah didatangi, kecuali cubitannya tepat di tanda tanya lain. */
+  function dicubit(p: Titik | null) {
+    const s = pilih(p, 70)
+    if (!s || !p || !tiba) return s ?? tiba
+    const q = alat.keLayar(s.di)
+    return Math.hypot(q.x - p.x, q.y - p.y) > 46 ? tiba : s
+  }
   const terdekat = (semua: Sasaran[]) => [...semua].sort((a, b) => a.dari.distanceToSquared(di) - b.dari.distanceToSquared(di))[0] as Sasaran | undefined
   /** Bagian berikutnya: yang belum ditemukan, atau yang berikut dalam daftar saat menjawab, supaya jawabannya tidak bocor. */
   function berikut() {
@@ -333,7 +340,8 @@ export function bukaDunia({ ruang: RUANG, buatRuang, kanvas, lapis, cincin, kurs
     kursor = p
     mulaiTekan = { lalu: p, kapan: performance.now(), jauh: 0, tangan: dariTangan }
     ruang.kerja?.tekan(p)
-    if (dariTangan && ruang.terbang) sentuh(pilih(p, 70) ?? tiba)
+    if (!dariTangan || !ruang.terbang) return
+    sentuh(dicubit(p))
   }
   function lepas(p: Titik) {
     if (!mulaiTekan) return
@@ -462,7 +470,8 @@ export function bukaDunia({ ruang: RUANG, buatRuang, kanvas, lapis, cincin, kurs
     const mundur = tombol.has('KeyS') || (tangan.isyarat === 'kepal' && !diTombol)
     const maju = (tombol.has('Space') || tombol.has('KeyW') ? 1 : 0) - (mundur ? 0.6 : 0)
     if (tangan.isyarat !== 'tunjuk') diam = false
-    const tunjuk = tangan.isyarat === 'tunjuk' && !diTombol && kursor
+    // Saat latihan, menunjuk hanya mengemudi selama gerakan itu yang dilatih. Kalau tidak, kameranya hanyut ke tempat kosong.
+    const tunjuk = tangan.isyarat === 'tunjuk' && !diTombol && (!latih || dilatih() === 'tunjuk') && kursor
     // Tanda tanya di dekat ujung jari menahan arahnya, supaya mudah dibidik.
     tertunjuk = tunjuk && !latih ? pilih(tunjuk, 84, true) : null
     const k = tertunjuk || (tunjuk && diam) ? { x: 0, y: 0, maju: 0 } : tunjuk ? kemudi(clamp((tunjuk.x - a.x) / (a.w / 2), -1, 1), clamp((a.y - tunjuk.y) / (a.h / 2), -1, 1)) : { x: x * 0.7, y: y * 0.7, maju }
@@ -529,7 +538,7 @@ export function bukaDunia({ ruang: RUANG, buatRuang, kanvas, lapis, cincin, kurs
       if (peraga.u === 1) peraga = null
     }
     if (ruang.terbang) {
-      dekat = pamer || antar || diTombol ? null : (pilih(kursor) ?? tiba)
+      dekat = pamer || antar || diTombol ? null : tangan.ada ? dicubit(kursor) : (pilih(kursor) ?? tiba)
       label.label = pamer || antar ? [] : labelTerbang(ruang.terbang.sasaran)
     } else label.label = ruang.label
     kanvas.dataset.dekat = dekat ? 'ya' : ''

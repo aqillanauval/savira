@@ -532,10 +532,11 @@ function Misi({ ruang: r, main, onBantu, Tambahan }: MisiProps & Pick<Permainan,
             {r.langkah.map((l, i) => {
               const { ke, sudah } = langkahKini(r, main)
               const kini = ke === i
-              // Fase yang berganti tiap langkah lebih penting untuk diingat daripada tugasnya.
-              const nama = l.fase === r.fase ? l.teks : l.fase
+              // Fase yang berganti tiap langkah lebih penting untuk diingat daripada tugasnya. Fase yang dipakai berulang tidak membedakan apa pun.
+              const nama = l.fase === r.fase || r.langkah.filter((x) => x.fase === l.fase).length > 1 ? l.teks : l.fase
               const hitung = kini && l.kali > 1 ? ` (${sudah} dari ${l.kali})` : ''
-              return butir(l.id, (kini && nama !== l.teks ? `${nama}: ${l.teks[0].toLowerCase()}${l.teks.slice(1)}` : nama) + hitung, ke > i, kini && !l.nilai, 'Kerjakan langkah ini')
+              // Soalnya sudah tertulis di spanduk dan kotak Vira.
+              return butir(l.id, (kini && nama !== l.teks && !l.nilai ? `${nama}: ${l.teks[0].toLowerCase()}${l.teks.slice(1)}` : nama) + hitung, ke > i, kini && !l.nilai, 'Kerjakan langkah ini')
             })}
           </ul>
           {r.langkah.every((l) => !l.nilai) && <small>Sulit melakukannya? Pilih langkahnya, nanti dibantu.</small>}
