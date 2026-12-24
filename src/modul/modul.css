@@ -2624,3 +2624,8 @@ main.m-isi {
   stroke-linecap: round;
   stroke-width: 3;
 }
+
+/* Relativitas */
+.m-grafik circle.titik {
+  stroke-width: 1.5;
+}

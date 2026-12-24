@@ -139,4 +139,20 @@ export const DAFTAR: Ringkas[] = [
     ],
     permainan: { judul: 'Kapal Tujuh Gelombang', alamat: '/kapal-tujuh-gelombang.html', gambar: '/brand/kapal-tujuh-gelombang.webp', ruang: 6 },
   },
+  {
+    id: 'relativitas',
+    simbol: 'Re',
+    judul: 'Relativitas',
+    subjek: 'fisika',
+    bagian: [
+      { id: 'kerangka', judul: 'Bergerak menurut siapa?' },
+      { id: 'postulat', judul: 'Dua janji Einstein' },
+      { id: 'serentak', judul: 'Serentak menurut siapa?' },
+      { id: 'waktu', judul: 'Jam yang melambat' },
+      { id: 'panjang', judul: 'Kereta yang memendek' },
+      { id: 'kecepatan', judul: 'Setengah tambah setengah' },
+      { id: 'energi', judul: 'Massa adalah energi' },
+    ],
+    permainan: { judul: 'Kota Cahaya Lambat', alamat: '/kota-cahaya-lambat.html', gambar: '/brand/kota-cahaya-lambat.webp', ruang: 6 },
+  },
 ]

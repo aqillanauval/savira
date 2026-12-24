@@ -258,6 +258,14 @@ test('pertanyaan yang wajar menemukan bagian materi yang tepat', () => {
     ['bedanya radio am sama fm', 'gelombang-elektromagnetik', /am|fm|modulasi/i],
     ['cara kerja radar', 'gelombang-elektromagnetik', /radar/i],
     ['apakah sinyal hp bahaya', 'gelombang-elektromagnetik', /ponsel|mengion|bahaya/i],
+    ['kenapa laju cahaya selalu sama', 'relativitas', /cahaya|postulat/i],
+    ['kerangka acuan inersia itu apa', 'relativitas', /kerangka|inersia/i],
+    ['percobaan michelson morley', 'relativitas', /michelson|eter/i],
+    ['dilatasi waktu itu gimana', 'relativitas', /waktu|jam/i],
+    ['paradoks kembar', 'relativitas', /kembar/i],
+    ['kenapa benda bergerak jadi lebih pendek', 'relativitas', /pendek|kereta/i],
+    ['bukti relativitas dari muon', 'relativitas', /muon|bukti/i],
+    ['apa arti e = mc2', 'relativitas', /energi|massa/i],
   ]
   for (const [tanya, modul, judul] of COBA) {
     const [c] = cari(tanya)

@@ -81,7 +81,7 @@ export const PETA: Topik[] = [
   t('Ac', 'Arus bolak-balik', 'Arus bolak-balik', 'fisika', ['XII'], 'simulasi', 3, 'Putar fasor dan lihat beda fase tegangan dengan arus.'),
   t('Ge', 'Gelombang elektro\u00admagnetik', 'Gelombang elektromagnetik', 'fisika', ['XII'], 'lab3d', 2, 'Putar gelombangnya dan cari arah medan listrik, medan magnet, dan rambatnya.'),
   t('Id', 'Instrumen digital', 'Pengantar instrumen digital', 'fisika', ['XII'], 'simulasi', 3, 'Susun gerbang logika sampai lampu keluarannya menyala.'),
-  t('Re', 'Relativitas', 'Relativitas khusus', 'fisika', ['XII'], 'lab3d', 2, 'Naikkan kecepatan kapal mendekati cahaya dan bandingkan dua jam.'),
+  t('Re', 'Relativitas', 'Relativitas khusus', 'fisika', ['XII'], 'lab3d', 2, 'Naikkan laju kereta mendekati laju cahaya, lalu bandingkan dua jam.'),
   t('Ku', 'Fisika kuantum', 'Gejala kuantum: efek fotolistrik dan Compton', 'fisika', ['XII'], 'simulasi', 3, 'Ubah warna dan terang cahaya, lalu cari yang bisa melepaskan elektron.'),
   t('In', 'Fisika inti', 'Fisika inti dan radioaktivitas', 'fisika', ['XII'], 'simulasi', 3, 'Biarkan inti atom meluruh dan cari waktu paruhnya.'),
   t('Ec', 'Elektrokimia', 'Elektrokimia: sel Volta, elektrolisis, dan korosi', 'kimia', ['XII'], 'lab3d', 2, 'Pasang elektrode dan jembatan garam, lalu ikuti jalan elektron dan ionnya.'),

@@ -11,12 +11,13 @@ const CERITA: Record<string, string> = {
   termodinamika: 'Desa di puncak gunung menunggu es krim. Hidupkan lokomotif uap tua dari sebutir bara, lalu jaga gerbongnya tetap dingin.',
   'medan-listrik': 'Awan badai mengarah ke sekolahmu. Pelajari cara muatan terkumpul, simpan energinya, lalu beri petirnya jalan yang aman ke tanah.',
   'gelombang-elektromagnetik': 'Mercusuar Pulau Lentera padam di tengah kabut. Naik ke kapal, lalu pakai tujuh gelombang untuk menemukan jalan dan menyalakannya lagi.',
+  relativitas: 'Di kota ini cahaya cuma melaju 30 km/jam, dan jam menaranya berhenti. Naik keretanya, cari tahu kenapa jam warga tidak pernah cocok, lalu hidupkan lagi menaranya.',
   metabolisme: 'Besok kamu lomba lari. Masuk ke daun padi, tangkap cahaya matahari, lalu ikuti energinya sampai ke otot kakimu.',
 }
 
 export const Permainan = ({ modul }: { modul: Diikuti[] }) => (
   <section id="permainan" className="blok">
-    <h2>Sembilan dunia untuk dijelajahi</h2>
+    <h2>Sepuluh dunia untuk dijelajahi</h2>
     <p className="pengantar">Tiap ruang dibuka dengan latihan singkat, jadi kamu tahu gerakannya sebelum misinya dimulai.</p>
     <div className="dunia">
       {modul.map((m) => {

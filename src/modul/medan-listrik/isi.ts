@@ -1241,7 +1241,7 @@ export const MODUL: Modul = {
   },
 
   sumber: [
-    { nama: 'Fisika untuk SMA/MA Kelas XII, Kemendikbudristek 2022', url: 'https://static.buku.kemdikbud.go.id/content/pdf/bukuteks/kurikulum21/Fisika_BS_KLS_XII.pdf' },
+    { nama: 'Fisika untuk SMA/MA Kelas XII, Kemendikbudristek 2022', url: 'https://buku.kemendikdasmen.go.id/katalog/buku-kurikulum-merdeka' },
     { nama: 'OpenStax, College Physics 2e: 18.1 Static Electricity and Charge', url: 'https://openstax.org/books/college-physics-2e/pages/18-1-static-electricity-and-charge-conservation-of-charge' },
     { nama: 'OpenStax, College Physics 2e: 18.2 Conductors and Insulators', url: 'https://openstax.org/books/college-physics-2e/pages/18-2-conductors-and-insulators' },
     { nama: 'OpenStax, College Physics 2e: 18.3 Coulomb’s Law', url: 'https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law' },

@@ -13,6 +13,7 @@ const CONTOH = [
   ['termodinamika', 'mesin'],
   ['medan-listrik', 'medan'],
   ['gelombang-elektromagnetik', 'polarisasi'],
+  ['relativitas', 'postulat'],
 ].map(([modul, bagian]) => {
   const m = SEMUA.find((x) => x.id === modul)!
   const b = m.bagian.find((x) => x.id === bagian)!

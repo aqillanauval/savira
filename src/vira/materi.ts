@@ -49,9 +49,9 @@ const cuplikModul = (m: Modul): Cuplikan[] => [
 const UMUM = new Set('ada adalah agar akan kerja aku apa apakah atau bagaimana bagi bahwa banyak beri beda bisa boleh bukan buat cara coba contoh dalam dan dapat dari dengan di dia gimana hal hanya harus ini itu jadi jelaskan jika juga kalau kamu karena ke kenapa kita kok lagi lalu lebih maksud maksudnya masih mana mengapa namun nggak oleh pada paham saat saja sama sampai saya sebuah sedang sederhana seperti siapa sih sudah supaya tapi telah tentang terhadap terjadi tetapi tidak tolong tuh untuk vira yang berapa belum bingung arti istilah tahap proses fungsi what how why the is are and does explain'.split(' '))
 /** Sebutan sehari-hari untuk istilah yang dipakai di materi. */
 const SEBUTAN: Record<string, string> = { trafo: 'transformator', crossing: 'pindah', over: 'silang', bengkok: 'sudut', magnetik: 'magnet', dinamo: 'generator', kawin: 'gamet', kembar: 'homolog', deterjen: 'sabun' }
-/** Kata penting, tanpa imbuhan yang paling umum. */
+/** Kata penting, tanpa imbuhan yang paling umum. Siswa mengetik mc2 atau CO2, sedangkan materinya menulis mc² dan CO₂. */
 export const kata = (s: string) =>
-  [...s.toLowerCase().matchAll(/[a-z0-9]+/g)]
+  [...s.normalize('NFKD').replaceAll('^', '').toLowerCase().matchAll(/[a-z0-9]+/g)]
     .map(([k]) => k)
     .filter((k) => k.length > 2 && !UMUM.has(k))
     .map((k) => k.replace(/(nya|kah|lah)$/, ''))

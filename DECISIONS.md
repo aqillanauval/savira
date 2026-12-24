@@ -540,6 +540,53 @@ Keenam ruang diselesaikan otomatis dengan mouse, dengan sentuhan di lebar HP, da
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Modul kesepuluh: relativitas, 25 Desember 2026
+
+Tujuh bagian (kerangka acuan, dua postulat, keserentakan, pemuaian waktu, penyusutan panjang, menjumlahkan kecepatan, lalu massa dan energi), 28 soal di dalam bagian, dan 14 soal uji akhir. Format datanya tidak berubah.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Latar | Kereta dan peron di semua model, bukan pesawat ruang angkasa | Situs ini tidak memakai tema angkasa, dan siswa bisa membandingkannya dengan kereta yang pernah dinaiki |
+| Urutan | Mulai dari melempar bola di kereta, baru laju cahaya | Aturan yang biasa dipakai harus jelas dulu sebelum diperlihatkan batasnya |
+| Dua pengamat | Lima dari tujuh model punya sakelar "dari peron" dan "dari dalam kereta" | Inti relativitas adalah dua ukuran yang sama-sama benar |
+| Keserentakan | Diajarkan sebelum pemuaian waktu dan penyusutan panjang | Teka-teki kereta di terowongan tidak bisa dijelaskan tanpanya |
+| Massa | Memakai massa diam saja. Massa relativistik dibahas di satu blok untuk siswa yang bukunya masih memakainya | Fisikawan sekarang memakai massa diam, tetapi soal ujian kadang memakai cara lama |
+| Angka | Angka di model dan alat dihitung oleh [hitung.ts](src/modul/relativitas/hitung.ts), dan angka di permainan dicocokkan dengannya lewat tes | Contoh soal, model, dan permainan tidak bisa saling bertentangan |
+| Salah paham yang dituju | Orang di tanah melihat gerak yang sebenarnya, semuanya relatif, peron hanya tertipu cahaya yang terlambat, kereta memendek karena tertekan udara, laju cahaya hanya batas mesin, E = mc² hanya untuk bom | Dibahas lewat tebakan, model, dan soal |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari OpenStax University Physics jilid 3, College Physics 2e, dan Astronomy 2e, BIPM, American Physical Society, Particle Data Group, CERN, U.S. Naval Observatory, Ohio State University, TU Wien, World Nuclear Association, BRIN, dan buku Fisika Kelas XII Kemendikbudristek. Daftarnya ada di halaman rangkuman modul. **Semuanya belum diperiksa guru.** Yang paling perlu diperiksa:
+
+- Yang digambar adalah hasil pengukuran, bukan yang tertangkap mata. Benda secepat itu akan terlihat terputar, dan ini hanya disebut singkat
+- Paradoks kembar dijelaskan lewat kembar yang berbalik arah, tanpa hitungan percepatannya
+- Fusi di model langsung dari empat hidrogen menjadi satu helium. Di Matahari prosesnya bertahap
+- Kecepatan di model diperlambat, dan jarak serta ukurannya tidak berskala
+
+## Permainan Kota Cahaya Lambat, 25 Desember 2026
+
+Enam ruang: alun-alun, gerbong, bengkel jam, terowongan, gardu tenaga, lalu menara jam. Siswa menjadi penjaga jam di kota yang cahayanya hanya melaju 30 km/jam. Kota dengan cahaya lambat terinspirasi dari cerita Mr Tompkins karya George Gamow. Tokoh, tempat, dan kalimatnya dibuat sendiri.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Laju cahaya 30 km/jam | Semua rumus tetap, hanya nilai c yang diganti | Sepeda 18 km/jam sudah 0,6c, jadi efeknya terlihat di jalan, bukan hanya di angka |
+| Gerakan dan materi | Tiap ruang punya campuran sendiri: melempar bola, menahan senter, memasang cermin jam cahaya, menggeser laju kereta, memutar engkol pemacu elektron, memutar kenop jam, dan memasang keping rumus | Tangan meniru kerja alatnya, dan gerakannya dilatih sebelum misinya |
+| Memilih sendiri | Komponen, bentuk, dan angka yang belum tepat tetap dipasang dulu, lalu akibatnya diperlihatkan | Siswa melihat kilat yang tidak kembali, bukan hanya membaca bahwa pilihannya belum tepat |
+| Tuas laju | Skalanya merapat di dekat laju cahaya, bukan rata | Di skala rata, 0,8c sampai 0,99c hanya seperlima panjang tuas, padahal di situ perubahannya paling besar |
+| Menjelajah alun-alun | Setelah tiba, kamera ikut menoleh kalau bendanya bergerak. Berlaku di semua permainan | Sepeda dan gerbong yang terus melaju dulu keluar dari layar HP sebelum sempat diketuk |
+| Kerangka ruang kerja | Pegangan, rak, dan latihan gerakannya dipindah dari permainan gelombang ke [kerangka.ts](src/modul/jelajah/kerangka.ts) | Dua permainan memakai kode yang sama |
+| Pencarian Vira | Pangkat dan indeks dibaca sebagai angka biasa | Siswa mengetik mc2, sedangkan materinya menulis mc² |
+
+### Pengukuran modul kesepuluh
+
+Server pengembangan, laptop pengembang, sekali ukur, layar 1280 x 800 dengan CPU diperlambat 4 kali. Di permainan, median 16,7 ms di keenam ruang, dan p95 paling tinggi 33,3 ms di ruang 1. Di halaman pelajaran, median paling tinggi 16,9 ms dan p95 paling tinggi 33,5 ms.
+
+Ruang 1 dimainkan otomatis sampai selesai dengan sentuhan dan gerakan tangan tiruan. Dengan keyboard, semua benda ditemukan dan semua pertanyaannya terjawab, dan dengan mouse semua bendanya ditemukan. Ruang 2 sampai 6 diselesaikan dengan mouse, sentuhan di lebar HP, keyboard, dan gerakan tangan tiruan. Latihan sebelum misinya dicoba di semua ruang, dan pilihan yang belum tepat di ketiga rak. Tema gelap dimainkan di ruang 3, gerak dikurangi di ruang 5. Di hasil build, ruang 1 dan 4 dimainkan sekali lagi. Pemeriksaan axe tidak menemukan pelanggaran di delapan layar modul (tema gelap) dan tiga belas layar permainan (terang dan gelap). Tidak ada isi modul yang melebar keluar layar di lebar HP.
+
+Karena kamera menjelajahnya dipakai bersama, ruang pertama kesembilan permainan lama dicoba ulang dan semua bendanya masih ditemukan.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
 ## Vira dan halaman depan, 24 Desember 2026
 
 | Topik | Keputusan | Alasan |

@@ -1322,6 +1322,6 @@ export const MODUL: Modul = {
     { nama: 'BMKG, radar cuaca di Cilacap', url: 'https://www.bmkg.go.id/siaran-pers/bmkg-operasikan-radar-cuaca-s-band-di-cilacap-untuk-lindungi-nelayan-dan-pesisir-selatan-jawa' },
     { nama: 'Kementerian Kominfo, Peraturan Menteri Nomor 5 Tahun 2023 (pita siaran radio)', url: 'https://jdih.komdigi.go.id/produk_hukum/view/id/872/t/peraturan-menteri-komunikasi-dan-informatika-nomor-5-tahun-2023' },
     { nama: 'World Nuclear Association, Radioisotopes in Industry', url: 'https://world-nuclear.org/Information-Library/Non-power-nuclear-applications/Radioisotopes-Research/Radioisotopes-in-Industry' },
-    { nama: 'Kemendikbudristek, buku siswa Fisika untuk SMA/MA Kelas XII', url: 'https://static.buku.kemdikbud.go.id/content/pdf/bukuteks/kurikulum21/Fisika_BS_KLS_XII.pdf' },
+    { nama: 'Kemendikbudristek, buku siswa Fisika untuk SMA/MA Kelas XII', url: 'https://buku.kemendikdasmen.go.id/katalog/buku-kurikulum-merdeka' },
   ],
 }

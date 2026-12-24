@@ -203,13 +203,37 @@ export function bukaDunia({ ruang: RUANG, buatRuang, kanvas, lapis, cincin, kurs
     const n = r.temuan.findIndex((x) => x.id === tiba?.id)
     return terdekat(sasaran.filter((s) => s.id === r.temuan[(n + 1) % r.temuan.length].id))
   }
-  const antarKe = (s: Sasaran | undefined) =>
-    s &&
+  function antarKe(s: Sasaran | undefined) {
+    if (!s) return
     terbangKe(s.dari, s.di, 1.6, () => {
       tiba = s
+      diIkut.copy(s.di)
+      sisa.x = sisa.y = 0
       diam = tangan.isyarat === 'tunjuk'
       if (dilatih() === 'dekat') bereskan()
     })
+    // Bendanya boleh terus bergerak selama kameranya terbang ke sana.
+    if (antar) antar.tuju = s.di
+  }
+  /** Letak benda yang dikunjungi pada bingkai sebelumnya, dan sudut yang belum diikuti kameranya. */
+  const diIkut = new THREE.Vector3()
+  const sisa = { x: 0, y: 0 }
+  const sudutKe = (p: THREE.Vector3) => {
+    v.subVectors(p, di)
+    return [Math.atan2(-v.x, -v.z), Math.atan2(v.y, Math.hypot(v.x, v.z))]
+  }
+  /** Kameranya ikut menoleh kalau benda yang dikunjungi bergerak, supaya tidak keluar dari layar yang sempit. */
+  function ikuti(s: Sasaran, dt: number) {
+    const [lalu, kini] = [sudutKe(diIkut), sudutKe(s.di)]
+    diIkut.copy(s.di)
+    sisa.x += Math.atan2(Math.sin(kini[0] - lalu[0]), Math.cos(kini[0] - lalu[0]))
+    sisa.y += kini[1] - lalu[1]
+    const g = still ? 1 : 1 - Math.exp(-4 * dt)
+    toleh += sisa.x * g
+    dongak = clamp(dongak + sisa.y * g, -1.25, 1.25)
+    sisa.x *= 1 - g
+    sisa.y *= 1 - g
+  }
   /** Sentuhan pertama terbang ke sana, sentuhan kedua memeriksanya. */
   function sentuh(s: Sasaran | null) {
     if (!s) return
@@ -482,6 +506,7 @@ export function bukaDunia({ ruang: RUANG, buatRuang, kanvas, lapis, cincin, kurs
     if ((dilatih() === 'toleh' && jejak.toleh > 0.22) || (dilatih() === 'maju' && jejak.tempuh > 2.5)) bereskan()
     t.batas(di)
     if (tiba && !terjangkau(tiba)) tiba = null
+    if (tiba) ikuti(tiba, dt)
     const keluar = v.copy(di).normalize()
     const lurusKeluar = hadap().dot(keluar)
     if (laju > 0.5 && di.length() > t.luar - 0.5 && lurusKeluar > 0.2) pulang = true
