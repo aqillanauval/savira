@@ -587,6 +587,50 @@ Karena kamera menjelajahnya dipakai bersama, ruang pertama kesembilan permainan 
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Modul kesebelas: elektrokimia, 25 Desember 2026
+
+Tujuh bagian (reaksi redoks, sel Volta, potensial elektrode, baterai dan sel bahan bakar, elektrolisis, hukum Faraday, lalu korosi), 28 soal di dalam bagian, dan 14 soal uji akhir. Format datanya tidak berubah.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Benang merah | Semua bagian mengikuti elektron yang sama, digambar sebagai bola kuning bertanda minus | Baterai, sepuhan, dan karat terasa seperti tiga bab terpisah kalau elektronnya tidak terlihat |
+| Urutan | Redoks di satu gelas dulu, baru selnya dipisah menjadi dua gelas | Siswa melihat dulu bahwa elektronnya melompat langsung, lalu mengerti kenapa sel Volta memisahkannya |
+| Anode dan katode | Selalu dijelaskan lewat reaksinya (oksidasi atau reduksi), baru tandanya | Tanda kutubnya bertukar antara sel Volta dan elektrolisis, sedangkan reaksinya tidak |
+| Potensial | Logam disusun sebagai tangga, dan voltase adalah jarak antara dua anak tangga | Selisih dua angka lebih mudah dilihat sebagai jarak |
+| Angka | Voltase, massa endapan, dan arah reaksi dihitung oleh [hitung.ts](src/modul/elektrokimia/hitung.ts) dari satu tabel potensial, dan dipakai bersama oleh model, alat, dan permainan | Contoh soal, model, dan permainan tidak bisa saling bertentangan |
+| Salah paham yang dituju | Reduksi berarti kehilangan elektron, elektron menyeberang lewat jembatan garam, lempeng yang lebih besar memberi voltase lebih besar, baterai menyimpan listrik, anode selalu kutub negatif, massa endapan mengikuti voltase, besi berkarat hanya karena air | Dibahas lewat tebakan, model, dan soal |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari OpenStax Chemistry 2e bab 17 dan lampiran L, NIST, National MagLab, Science History Institute, Nobel Prize, EPA, USGS, International Aluminium Institute, Kementerian ESDM, Katadata, Inspectioneering, dan buku Kimia Kelas XII Kemendikbudristek. Daftarnya ada di halaman rangkuman modul. **Semuanya belum diperiksa guru.** Yang paling perlu diperiksa:
+
+- Voltase di model memakai keadaan standar dan tidak turun saat selnya dipakai
+- Larutan garam dapur dianggap pekat, jadi anodenya menghasilkan klorin. Larutan yang sangat encer dan tegangan lebih hanya disebut singkat
+- Laju karat di keenam tabung adalah ilustrasi, bukan hasil pengukuran
+- Beberapa kalimat di permainan belum punya sumber sendiri: seng dan tembaga larut di makanan asam sehingga kaleng memakai timah, alternator mengisi aki, dan membilas air laut memperlambat karat
+
+## Permainan Robot Penjaga Penyu, 25 Desember 2026
+
+Enam ruang: pantai penyu, meja reaksi, bengkel sel, dada robot, bak pelapis, lalu kaki robot. Siswa menjadi mekanik baru yang harus menghidupkan lagi robot penjaga sarang penyu. Akinya kosong, roda giginya aus, dan kakinya berkarat.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Cerita | Tiap ruang memperbaiki satu bagian robot dengan satu konsep, dan robotnya baru bangun di ruang terakhir | Siswa selalu tahu untuk apa ia menyusun sel atau melapisi roda gigi |
+| Gerakan dan materi | Tiap ruang punya campuran sendiri: mencelupkan logam, memindahkan elektron, menaikkan logam di tangga potensial, memutar engkol pengisi aki, menggeser ion litium, memutar pengatur arus, menggosok karat, dan mengecat | Tangan meniru kerja alatnya, dan gerakannya dilatih sebelum misinya |
+| Memilih sendiri | Sedotan plastik, batang karbon, dan logam pelapis yang belum tepat tetap boleh dipilih, lalu akibatnya dijelaskan | Siswa tahu alasannya, bukan hanya bahwa pilihannya belum tepat |
+| Tangga potensial | Penunjuk diterima begitu labelnya menyebut logam yang diminta | Di percobaan pertama labelnya sudah betul, tetapi penunjuknya belum dianggap sampai |
+| Nama di rak | Rak memakai nama pendek, misalnya "Sedotan" | Nama lengkapnya melewati tepi tombol di layar HP |
+
+### Pengukuran modul kesebelas
+
+Hasil build di laptop pengembang, sekali ukur, layar 1280 x 800 dengan CPU diperlambat 4 kali. Di permainan, median 16,7 ms di keenam ruang, dan p95 paling tinggi 33,3 ms di ruang 1. Di halaman pelajaran, enam dari tujuh lab punya median 16,7 ms dan p95 33,4 ms. Lab potensial elektrode paling berat: dari tiga kali ukur, mediannya antara 16,7 dan 33,3 ms dan p95 sampai 50 ms. Tanpa perlambatan, semuanya 16,7 ms.
+
+Keenam ruang diselesaikan dengan sentuhan di lebar HP, keyboard, dan gerakan tangan tiruan. Dengan mouse, ruang 2 sampai 6. Latihan sebelum misinya dicoba di semua ruang, dan enam pilihan yang belum tepat di ruang 3, 5, dan 6. Gerak dikurangi dicoba di ruang 6. Di hasil build, ruang 2 sampai 5 dimainkan sekali lagi. Ketujuh bagian pelajaran diselesaikan otomatis di hasil build, dari tebakan sampai soal, lalu uji akhirnya, dan lampunya tercatat di halaman depan. Pemeriksaan axe tidak menemukan pelanggaran di layar modul (terang dan gelap) dan layar permainan.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
+Di halaman depan, kartu kemajuan yang melebar keluar layar HP dan gambar kumparan yang menutupi pengantar tabel materi ikut diperbaiki.
+
 ## Vira dan halaman depan, 24 Desember 2026
 
 | Topik | Keputusan | Alasan |

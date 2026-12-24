@@ -155,4 +155,20 @@ export const DAFTAR: Ringkas[] = [
     ],
     permainan: { judul: 'Kota Cahaya Lambat', alamat: '/kota-cahaya-lambat.html', gambar: '/brand/kota-cahaya-lambat.webp', ruang: 6 },
   },
+  {
+    id: 'elektrokimia',
+    simbol: 'Ec',
+    judul: 'Elektrokimia',
+    subjek: 'kimia',
+    bagian: [
+      { id: 'redoks', judul: 'Elektron berpindah tangan' },
+      { id: 'volta', judul: 'Sel Volta' },
+      { id: 'potensial', judul: 'Potensial elektrode' },
+      { id: 'baterai', judul: 'Baterai dan sel bahan bakar' },
+      { id: 'elektrolisis', judul: 'Elektrolisis' },
+      { id: 'faraday', judul: 'Menghitung endapan' },
+      { id: 'korosi', judul: 'Korosi dan cara melawannya' },
+    ],
+    permainan: { judul: 'Robot Penjaga Penyu', alamat: '/robot-penjaga-penyu.html', gambar: '/brand/robot-penjaga-penyu.webp', ruang: 6 },
+  },
 ]

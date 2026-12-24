@@ -1,4 +1,5 @@
 import { MODUL as bentukMolekul } from './bentuk-molekul/isi.ts'
+import { MODUL as elektrokimia } from './elektrokimia/isi.ts'
 import { MODUL as induksiMagnet } from './induksi-magnet/isi.ts'
 import type { Modul } from './jenis.ts'
 import { MODUL as metabolisme } from './metabolisme/isi.ts'
@@ -11,4 +12,4 @@ import { MODUL as relativitas } from './relativitas/isi.ts'
 import { MODUL as transporMembran } from './transpor-membran/isi.ts'
 
 /** Isi lengkap semua modul. Beratnya ratusan KB, jadi di peramban hanya dimuat saat dibutuhkan. */
-export const SEMUA: Modul[] = [pembelahanSel, induksiMagnet, bentukMolekul, transporMembran, sintesisProtein, metabolisme, termodinamika, medanListrik, gelombangElektromagnetik, relativitas]
+export const SEMUA: Modul[] = [pembelahanSel, induksiMagnet, bentukMolekul, transporMembran, sintesisProtein, metabolisme, termodinamika, medanListrik, gelombangElektromagnetik, relativitas, elektrokimia]

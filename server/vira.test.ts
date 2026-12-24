@@ -266,6 +266,14 @@ test('pertanyaan yang wajar menemukan bagian materi yang tepat', () => {
     ['kenapa benda bergerak jadi lebih pendek', 'relativitas', /pendek|kereta/i],
     ['bukti relativitas dari muon', 'relativitas', /muon|bukti/i],
     ['apa arti e = mc2', 'relativitas', /energi|massa/i],
+    ['apa itu reaksi redoks', 'elektrokimia', /elektron|oksidasi|redoks/i],
+    ['beda anode dan katode', 'elektrokimia', /anode|katode/i],
+    ['jembatan garam gunanya apa', 'elektrokimia', /jembatan|ion/i],
+    ['cara menghitung potensial sel', 'elektrokimia', /potensial|E°/i],
+    ['kenapa baterai bisa diisi ulang', 'elektrokimia', /baterai|aki|litium/i],
+    ['elektrolisis larutan garam dapur', 'elektrokimia', /elektrolisis|klorin|natrium/i],
+    ['massa endapan perak dari arus listrik', 'elektrokimia', /massa|faraday|endapan/i],
+    ['kenapa besi berkarat', 'elektrokimia', /karat|korosi/i],
   ]
   for (const [tanya, modul, judul] of COBA) {
     const [c] = cari(tanya)

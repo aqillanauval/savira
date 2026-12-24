@@ -12,12 +12,13 @@ const CERITA: Record<string, string> = {
   'medan-listrik': 'Awan badai mengarah ke sekolahmu. Pelajari cara muatan terkumpul, simpan energinya, lalu beri petirnya jalan yang aman ke tanah.',
   'gelombang-elektromagnetik': 'Mercusuar Pulau Lentera padam di tengah kabut. Naik ke kapal, lalu pakai tujuh gelombang untuk menemukan jalan dan menyalakannya lagi.',
   relativitas: 'Di kota ini cahaya cuma melaju 30 km/jam, dan jam menaranya berhenti. Naik keretanya, cari tahu kenapa jam warga tidak pernah cocok, lalu hidupkan lagi menaranya.',
+  elektrokimia: 'Robot penjaga sarang penyu berhenti: akinya kosong dan kakinya berkarat. Ikuti elektronnya, isi lagi dayanya, lalu nyalakan sebelum telurnya menetas.',
   metabolisme: 'Besok kamu lomba lari. Masuk ke daun padi, tangkap cahaya matahari, lalu ikuti energinya sampai ke otot kakimu.',
 }
 
 export const Permainan = ({ modul }: { modul: Diikuti[] }) => (
   <section id="permainan" className="blok">
-    <h2>Sepuluh dunia untuk dijelajahi</h2>
+    <h2>Sebelas dunia untuk dijelajahi</h2>
     <p className="pengantar">Tiap ruang dibuka dengan latihan singkat, jadi kamu tahu gerakannya sebelum misinya dimulai.</p>
     <div className="dunia">
       {modul.map((m) => {

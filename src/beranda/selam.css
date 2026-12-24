@@ -739,9 +739,13 @@
     right: -44px;
     width: 130px;
   }
+  #materi .pengantar {
+    max-width: min(44ch, 72%);
+  }
   .hias-materi {
     top: 30px;
-    width: 140px;
+    right: -44px;
+    width: 130px;
   }
 }
 /* Laptop berlayar pendek: tinggi jendela sering hanya sekitar 640 px. */
