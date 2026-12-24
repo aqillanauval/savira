@@ -17,8 +17,8 @@ export type Latih = {
   peraga?: string
   /** Diisi bila gerakannya belum cukup ditahan: apa yang dilakukan setelah gerakannya terbaca. */
   lalu?: string
-  /** Arah gerakan tangan contohnya: ke kiri dan kanan, atau melingkar. */
-  ayun?: 'geser' | 'putar'
+  /** Arah gerakan tangan contohnya: ke kiri dan kanan, naik turun, atau melingkar. */
+  ayun?: 'geser' | 'naik' | 'putar'
 }
 
 type Umum = {
@@ -71,7 +71,7 @@ export type Langkah = {
   lain?: Record<string, Pesan>
 }
 /** Huruf awal dikecilkan untuk di tengah kalimat. Singkatan seperti DNA dan RNA dibiarkan. */
-export const awalKecil = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s[0].toLowerCase() + s.slice(1))
+export const awalKecil = (s: string) => (/^[A-Z]\S*[A-Z]/.test(s) ? s : s[0].toLowerCase() + s.slice(1))
 export type Pilihan = { soal: string; jawab: string; alasan: string; pilihan: { teks: string; keliru?: string }[] }
 /** Ruang yang dikerjakan dari depan, langkah demi langkah. */
 export type RuangIsi = Umum & {

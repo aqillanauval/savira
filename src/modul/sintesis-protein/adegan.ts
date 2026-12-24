@@ -7,34 +7,10 @@ import { TINTA, bola, cakram, gambar, panah, pipa, v3, type Bagian } from '../..
 import { H, KODON, WARNA_BASA, WARNA_INTRON, WARNA_RNA, buatAsam, buatDna, buatEkson, buatHenti, buatInsulin, buatPolimerase, buatPori, buatRantai, buatRibosomMini, buatRna, buatSabit, buatSelMerah, buatTudung, cetak, naik, type Basa } from './benda.ts'
 import { HENTI, PESAN, asam, keRna, kodon, mutasikan, namaAsam, type Mutasi } from './hitung.ts'
 import { buatMesin } from './mesin.ts'
+import { rangkaAdegan } from '../rangka.ts'
 
 const { clamp, damp, lerp } = THREE.MathUtils
 const angka = (a: unknown) => Number(a)
-
-/** Adegan dengan satu penggeser `t`, yang mengejar nilainya dengan halus. */
-function rangkaAdegan(kotak: Adegan['kotak'], awal: Adegan['awal'], grup: THREE.Group, maks: number, letak: (t: number, waktu: number) => Label[], saatDiatur?: (a: Parameters<Adegan['atur']>[0], langsung: boolean) => boolean | void, batas?: () => number): Adegan {
-  let [t, tuju] = [0, 0]
-  const ujungnya = () => Math.min(tuju, batas?.() ?? maks)
-  const adegan: Adegan = {
-    grup,
-    kotak,
-    awal,
-    tetap: true,
-    label: [],
-    atur(a, langsung) {
-      if (a.t !== undefined) tuju = clamp(angka(a.t), 0, maks)
-      const loncat = saatDiatur?.(a, langsung)
-      if (langsung || loncat) t = ujungnya()
-      adegan.label = letak(t, 0)
-    },
-    detak(dt, waktu) {
-      if (!dt) return
-      t = damp(t, ujungnya(), 9, dt)
-      adegan.label = letak(t, waktu)
-    },
-  }
-  return adegan
-}
 
 // ================================================================ 1. Gen dan pesannya
 function adeganGen(): Adegan {

@@ -117,7 +117,7 @@ export function buatPompa(warna = POMPA) {
 }
 
 // ---------------------------------------------------------------- Molekul
-const bulat = (warna: string, teks: string, r: number) => {
+export const bulat = (warna: string, teks: string, r: number) => {
   const g = new THREE.Group()
   g.add(gambar([[bola(r), warna]]), tulisan(teks, '#ffffff', r))
   return g

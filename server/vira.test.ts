@@ -227,6 +227,13 @@ test('pertanyaan yang wajar menemukan bagian materi yang tepat', () => {
     ['kenapa intron harus dibuang', 'sintesis-protein', /intron|ekson|rna/i],
     ['tugas trna di ribosom', 'sintesis-protein', /trna|ribosom|rna/i],
     ['mutasi geser bingkai itu gimana', 'sintesis-protein', /mutasi|bingkai/i],
+    ['kenapa enzim rusak kalau kepanasan', 'metabolisme', /enzim|suhu|denaturasi/i],
+    ['bedanya glikolisis sama siklus krebs', 'metabolisme', /glikolisis|krebs/i],
+    ['oksigen dipakai buat apa di rantai transpor elektron', 'metabolisme', /elektron|oksigen/i],
+    ['kenapa roti mengembang pakai ragi', 'metabolisme', /fermentasi|ragi|etanol/i],
+    ['fotosintesis reaksi terang itu gimana', 'metabolisme', /terang|cahaya|fotosistem/i],
+    ['siklus calvin ngapain aja', 'metabolisme', /calvin/i],
+    ['kenapa daun warnanya hijau', 'metabolisme', /klorofil|cahaya|warna|keliru/i],
   ]
   for (const [tanya, modul, judul] of COBA) {
     const [c] = cari(tanya)

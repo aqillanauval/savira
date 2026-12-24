@@ -5,7 +5,8 @@ import type { Label } from '../../../scenes/label.ts'
 import { Tali } from '../../../scenes/tali.ts'
 import { bola, cakram, cat, gambar, pipa, v3, type Bagian } from '../../../scenes/tinta.ts'
 import { langkahKini } from '../../jelajah/aturan.ts'
-import type { Alat, Ruang, Titik } from '../../jelajah/ruang.ts'
+import { buatPutar } from '../../jelajah/panggung.ts'
+import type { Alat, Ruang } from '../../jelajah/ruang.ts'
 import { buatGenerator } from '../adegan.ts'
 import { INTI, buatArus, intiBesi, lilitanKaki } from '../benda.ts'
 import { gglGenerator } from '../gerak.ts'
@@ -39,28 +40,6 @@ function buatEngkol() {
     },
     gagang: () => engkol.localToWorld(gagang.set(0, LENGAN, Z + 0.6)),
     pusat: () => engkol.localToWorld(pusat.set(0, 0, Z + 0.6)),
-  }
-}
-type Engkol = ReturnType<typeof buatEngkol>
-/** Memutar engkol dengan kursor: yang dihitung perubahan sudutnya di sekitar porosnya, di layar. */
-function pegangEngkol(alat: Alat, e: Engkol) {
-  let sudut: number | null = null
-  const arah = (p: Titik) => {
-    const c = alat.keLayar(e.pusat())
-    return Math.atan2(c.y - p.y, p.x - c.x)
-  }
-  return {
-    tekan: (p: Titik) => (sudut = arah(p)),
-    /** Bagian putaran sejak panggilan sebelumnya, positif searah jarum jam. */
-    gerak(p: Titik) {
-      if (sudut === null) return 0
-      const kini = arah(p)
-      const d = Math.atan2(Math.sin(sudut - kini), Math.cos(sudut - kini))
-      sudut = kini
-      return d / (Math.PI * 2)
-    },
-    lepas: () => (sudut = null),
-    dipegang: () => sudut !== null,
   }
 }
 
@@ -252,7 +231,7 @@ export function ruangKota(alat: Alat): Ruang {
   let oto = false
   let dorong = 0
   let tertunda = 0
-  const pegang = pegangEngkol(alat, engkol)
+  const pegang = buatPutar(alat, engkol.pusat)
   const terang = [0, 0, 0]
   let lama = ''
   /** Lampu hanya digambar ulang saat ada yang berubah. */
@@ -367,7 +346,7 @@ export function latihanKota(alat: Alat): Ruang {
   rumah.grup.scale.setScalar(1.15)
   grup.add(engkol.grup, trafo.grup, saluran, rumah.grup)
 
-  const pegang = pegangEngkol(alat, engkol)
+  const pegang = buatPutar(alat, engkol.pusat)
   let peraga = ''
   let u = 0
   let kini = 0

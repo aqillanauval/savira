@@ -75,4 +75,20 @@ export const DAFTAR: Ringkas[] = [
     ],
     permainan: { judul: 'Pabrik Insulin', alamat: '/pabrik-insulin.html', gambar: '/brand/pabrik-insulin.webp', ruang: 6 },
   },
+  {
+    id: 'metabolisme',
+    simbol: 'Mt',
+    judul: 'Metabolisme',
+    subjek: 'biologi',
+    bagian: [
+      { id: 'energi', judul: 'Energi dan ATP' },
+      { id: 'enzim', judul: 'Enzim' },
+      { id: 'krebs', judul: 'Glikolisis dan siklus Krebs' },
+      { id: 'elektron', judul: 'Rantai transpor elektron' },
+      { id: 'fermentasi', judul: 'Fermentasi' },
+      { id: 'terang', judul: 'Reaksi terang' },
+      { id: 'calvin', judul: 'Siklus Calvin' },
+    ],
+    permainan: { judul: 'Jejak Energi', alamat: '/jejak-energi.html', gambar: '/brand/jejak-energi.webp', ruang: 6 },
+  },
 ]

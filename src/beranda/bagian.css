@@ -727,6 +727,10 @@ button.unsur:active {
 .dunia-kartu:not(:first-child) {
   grid-template: none / 0.85fr 1fr;
 }
+/* Kartu genap yang terakhir tidak punya teman sebaris. */
+.dunia-kartu:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
 .dunia-kartu:hover {
   transform: translate(-3px, -3px);
   box-shadow: calc(var(--geser) + 4px) calc(var(--geser) + 4px) 0 var(--bayang);

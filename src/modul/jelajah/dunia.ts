@@ -414,8 +414,8 @@ export function bukaDunia({ ruang: RUANG, buatRuang, kanvas, lapis, cincin, kurs
     }
     // Gerakan yang harus digeser atau diputar ikut dicontohkan arahnya.
     const geser = ayun && !still ? bingkai.width * 0.2 * e : 0
-    const x = bingkai.left + bingkai.width / 2 + Math.sin(mulaiLatih * 3.4) * geser
-    const y = bingkai.top + bingkai.height * 0.45 - (ayun === 'putar' ? Math.cos(mulaiLatih * 3.4) * geser * 0.7 : 0)
+    const x = bingkai.left + bingkai.width / 2 + (ayun === 'naik' ? 0 : Math.sin(mulaiLatih * 3.4) * geser)
+    const y = bingkai.top + bingkai.height * 0.45 - (ayun === 'putar' ? Math.cos(mulaiLatih * 3.4) * geser * 0.7 : ayun === 'naik' ? Math.sin(mulaiLatih * 3.4) * geser * 0.7 : 0)
     taruh(teladan, { x, y }, Math.min(bingkai.height * 0.36, bingkai.width * 0.44) * (ayun ? 0.78 : 1), min.add(max).multiplyScalar(0.5).setZ(0))
   }
   function gambarMeja(dt: number) {

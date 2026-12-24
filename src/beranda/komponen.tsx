@@ -50,8 +50,8 @@ export const Lampu = ({ nyala, total = 5 }: { nyala: number; total?: number }) =
 
 const BENDA = { biologi: 'kromosom', fisika: 'magnet', kimia: 'molekul' } as const
 
-type PintuProps = { subjek: Subjek; nama: string; isi: string; modul: string; nyala: number; /** Halaman modulnya, kalau sudah ada. */ mulai?: string; onLihat: () => void }
-export function PintuLab({ subjek, nama, isi, modul, nyala, mulai, onLihat }: PintuProps) {
+type PintuProps = { subjek: Subjek; nama: string; isi: string; modul: string; nyala: number; dari: number; /** Halaman modulnya, kalau sudah ada. */ mulai?: string; onLihat: () => void }
+export function PintuLab({ subjek, nama, isi, modul, nyala, dari, mulai, onLihat }: PintuProps) {
   const reduce = useReducedMotion()
   const rx = useSpring(0, pegas)
   const ry = useSpring(0, pegas)
@@ -82,7 +82,7 @@ export function PintuLab({ subjek, nama, isi, modul, nyala, mulai, onLihat }: Pi
       <div className="pintu-kaki">
         <span className="pintu-modul">
           Mulai dari {modul}
-          <Lampu nyala={nyala} />
+          <Lampu nyala={nyala} total={dari} />
         </span>
         <span className="pintu-aksi">
           {mulai && (

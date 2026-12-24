@@ -65,9 +65,9 @@ Ruang yang modulnya belum dibuat tampil sebagai ruang yang sedang disiapkan, buk
 
 ### 3.1 Pintu masuk: Tabel Periodik Materi
 
-Siswa masuk ke modul dari Tabel Periodik Materi atau dari kartu lab di halaman depan. Lima lampu di kartu lab menunjukkan kemajuan modulnya. Gagasan awal, tumbuhan besar sebagai pusat dunia, **dibatalkan pada 23 Desember 2026** atas permintaan pemilik: waktunya dipakai untuk melengkapi isi modul.
+Siswa masuk ke modul dari Tabel Periodik Materi atau dari kartu lab di halaman depan. Tiap lab punya satu kartu, dan lampunya menunjukkan kemajuan modul pertama yang belum lengkap. Gagasan awal, tumbuhan besar sebagai pusat dunia, **dibatalkan pada 23 Desember 2026** atas permintaan pemilik: waktunya dipakai untuk melengkapi isi modul.
 
-Satu modul punya lima bagian, satu untuk tiap konsep di Bagian 3.3, ditambah uji akhir dan rangkuman. Sintesis protein punya enam, karena kode genetik dan mutasi masing-masing butuh model sendiri. Semua modul memakai satu format data, [jenis.ts](../src/modul/jenis.ts), dan satu halaman, [Modul.tsx](../src/modul/Modul.tsx). Yang ditulis baru untuk tiap modul adalah isi, model 3D, dan kendalinya.
+Satu modul punya lima bagian, satu untuk tiap konsep di Bagian 3.3, ditambah uji akhir dan rangkuman. Sintesis protein punya enam, karena kode genetik dan mutasi masing-masing butuh model sendiri. Metabolisme punya tujuh, karena enzim, respirasi, dan fotosintesis tidak muat dalam lima. Semua modul memakai satu format data, [jenis.ts](../src/modul/jenis.ts), dan satu halaman, [Modul.tsx](../src/modul/Modul.tsx). Yang ditulis baru untuk tiap modul adalah isi, model 3D, dan kendalinya.
 
 ### 3.2 Tiga tingkat penguasaan per konsep
 
@@ -205,9 +205,9 @@ PDF belum menempatkan panduan awal di fase mana pun, dan landing lengkap dibangu
 | 0. Fondasi | repo, analisis gambar, `DESIGN.md`, style tile; percobaan singkat hand tracking | style tile disetujui; gestur genggam terbukti atau masalahnya diketahui |
 | 1. Tiga modul pertama | satu format data untuk semua modul; pembelahan sel, induksi magnet, dan bentuk molekul, lengkap dengan enam langkah belajar, soal, dan uji akhir; kendali mouse, sentuh, dan keyboard | ketiganya bisa dipelajari sampai selesai di HP; modul ketiga selesai tanpa mengubah kode halaman modul |
 | 1b. Vira dan halaman depan | tanya jawab dengan Gemini dan cadangannya, halaman depan tanpa contoh palsu, halaman privasi dan kredit | selesai dibangun 24 Desember 2026; delapan kasus wajib lulus dengan kunci sungguhan |
-| 2. Sembilan modul prioritas (transpor membran dan sintesis protein selesai dibangun 24 Desember 2026) | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
+| 2. Sembilan modul prioritas (transpor membran, sintesis protein, dan metabolisme selesai dibangun 24 Desember 2026) | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
 | 3. Akun dan skor | tamu, Kode Lanjut, penilaian server, lampu, leaderboard | skor tidak bisa dipalsukan; 36 tamu bisa masuk dari satu IP |
-| 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, Misi Oralit, dan Pabrik Insulin | kriteria Fase 3 di PDF |
+| 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, Misi Oralit, Pabrik Insulin, dan Jejak Energi | kriteria Fase 3 di PDF |
 | 5. Panduan awal | onboarding 5 langkah (langkah Vira menyusul di Fase 6) | siswa baru sampai ke misi pertama tanpa bantuan |
 | 6. Ajari Vira | siswa menjelaskan ulang ke Vira | Vira tidak membenarkan penjelasan yang keliru |
 | 7. Hub dan QA | plaza, lampu kampus, aksesibilitas, performa, uji 2 | anggaran performa terukur |

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { Adegan, Label } from '../../scenes/label.ts'
 import type { Atur } from '../jenis.ts'
-import type { Alat, Kerja, Ruang } from './ruang.ts'
+import type { Alat, Kerja, Ruang, Titik } from './ruang.ts'
 
 const { clamp, damp } = THREE.MathUtils
 export type Kotak = [number, number, number, number]
@@ -65,6 +65,28 @@ export function buatAyunan(alat: Alat, sumbu: 'x' | 'y', luas: number, tempuh: (
       fase = Number.isNaN(fase) ? Math.asin(clamp(kini / luas, -1, 1)) : fase + nyata * 5
       pindah(Math.sin(fase) * luas)
     },
+  }
+}
+
+/** Memutar benda dengan kursor: yang dihitung perubahan sudutnya di sekitar porosnya, di layar. */
+export function buatPutar(alat: Alat, pusat: () => THREE.Vector3) {
+  let sudut: number | null = null
+  const arah = (p: Titik) => {
+    const c = alat.keLayar(pusat())
+    return Math.atan2(c.y - p.y, p.x - c.x)
+  }
+  return {
+    tekan: (p: Titik) => (sudut = arah(p)),
+    /** Bagian putaran sejak panggilan sebelumnya, positif searah jarum jam. */
+    gerak(p: Titik) {
+      if (sudut === null) return 0
+      const kini = arah(p)
+      const d = Math.atan2(Math.sin(sudut - kini), Math.cos(sudut - kini))
+      sudut = kini
+      return d / (Math.PI * 2)
+    },
+    lepas: () => (sudut = null),
+    dipegang: () => sudut !== null,
   }
 }
 

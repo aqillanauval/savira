@@ -132,11 +132,14 @@ export function Beranda() {
             <h2>Tiga lab untuk seluruh IPA SMA</h2>
             <p className="pengantar">Setiap konsep yang kamu kuasai menyalakan satu lampu, sampai seluruh kampus terang.</p>
             <div className="pintu-baris">
-              {modul.map((m, i) => {
-                const [nama, rentang] = ISI_PINTU[m.subjek]
+              {(Object.keys(ISI_PINTU) as Subjek[]).map((subjek, i) => {
+                const [nama, rentang] = ISI_PINTU[subjek]
+                const punya = modul.filter((m) => m.subjek === subjek)
+                // Satu pintu per lab. Pintunya membuka modul pertama yang lampunya belum lengkap.
+                const m = punya.find((m) => nyala(m.k) < m.bagian.length) ?? punya[0]
                 return (
-                  <Lapis key={m.id} jarak={JARAK[i]}>
-                    <PintuLab subjek={m.subjek} nama={nama} isi={`${jumlah(m.subjek)} topik, ${rentang}`} modul={m.judul.toLowerCase()} nyala={nyala(m.k)} mulai={`/${m.id}.html`} onLihat={() => setMapel(m.subjek)} />
+                  <Lapis key={subjek} jarak={JARAK[i]}>
+                    <PintuLab subjek={subjek} nama={nama} isi={`${jumlah(subjek)} topik, ${rentang}`} modul={m.judul.toLowerCase()} nyala={nyala(m.k)} dari={m.bagian.length} mulai={`/${m.id}.html`} onLihat={() => setMapel(subjek)} />
                   </Lapis>
                 )
               })}

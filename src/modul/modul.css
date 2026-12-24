@@ -1315,6 +1315,10 @@ main.m-isi {
   stroke: var(--outline);
   stroke-width: 3;
 }
+.m-grafik .svg-inline--fa path {
+  fill: currentColor;
+  stroke: none;
+}
 .m-grafik .lilit {
   fill: none;
   stroke: #ef9a4a;
@@ -2277,4 +2281,62 @@ main.m-isi {
     grid-template-columns: 1fr;
     gap: 4px;
   }
+}
+
+/* Metabolisme */
+.m-panen {
+  width: 100%;
+  margin-block: 12px 4px;
+}
+.m-panen rect {
+  stroke: var(--outline);
+  stroke-width: 2.5;
+}
+.m-panen text {
+  fill: var(--ink);
+  font: 800 14px var(--font-ui);
+  text-anchor: middle;
+}
+.m-panen .k0 {
+  fill: var(--kuning);
+}
+.m-panen .k1 {
+  fill: #45bcc8;
+}
+.m-panen .k2 {
+  fill: #7fb4f2;
+}
+.m-panen .k3 {
+  fill: #8fd46a;
+}
+.m-butir circle {
+  stroke-width: 2;
+}
+.m-grafik .p-a {
+  stroke: #3f9d5f;
+}
+.m-grafik .p-b {
+  stroke: #a3b52f;
+  stroke-dasharray: 11 5;
+}
+.m-grafik .p-karotenoid {
+  stroke: #ef8a3a;
+  stroke-dasharray: 3 5;
+}
+.m-grafik .bakteri {
+  fill: var(--text);
+  stroke: none;
+}
+.m-faktor rect {
+  fill: #7ed0a8;
+  stroke: var(--outline);
+  stroke-width: 2.5;
+}
+.m-faktor .alas {
+  fill: none;
+  stroke-dasharray: 5 6;
+  stroke-width: 1.5;
+}
+.m-faktor rect.kini {
+  fill: var(--kuning);
 }

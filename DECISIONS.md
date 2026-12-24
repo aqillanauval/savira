@@ -361,6 +361,50 @@ Keenam ruang diselesaikan otomatis dengan sentuhan di lebar HP, termasuk latihan
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Modul keenam: metabolisme, 24 Desember 2026
+
+Tujuh bagian (energi dan ATP, enzim, glikolisis dan siklus Krebs, rantai transpor elektron, fermentasi, reaksi terang, siklus Calvin), 28 soal di dalam bagian, dan 14 soal uji akhir. Format datanya tidak berubah.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Urutan | Energi dulu, lalu enzim, respirasi, dan fotosintesis | ATP dan enzim dipakai di semua bagian berikutnya |
+| Jumlah ATP | 30 sampai 32 per glukosa. Angka 36 dan 38 disebut sebagai hitungan lama | Banyak buku sekolah masih memakai angka lama, jadi siswa perlu tahu asalnya |
+| Hitungan | Hasil respirasi, laju enzim, dan siklus Calvin dihitung oleh kode ([hitung.ts](src/modul/metabolisme/hitung.ts)) | Angka di alat, model, dan permainan selalu sama |
+| Pembawa elektron | NADH, FADH₂, dan NADPH digambar sebagai truk yang terisi atau kosong | Muatannya terlihat berpindah, tidak hanya namanya yang berubah |
+| Salah paham yang dituju | Tumbuhan tidak bernapas, oksigen fotosintesis berasal dari CO₂, asam laktat penyebab pegal keesokan harinya | Dibahas lewat tebakan, model, dan soal |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari OpenStax Biology 2e dan beberapa artikel Wikipedia. Daftarnya ada di halaman rangkuman modul. **Semuanya belum diperiksa guru.** Yang paling perlu diperiksa:
+
+- Angka 30 sampai 32 ATP, dan cara menyandingkannya dengan 36 atau 38 di buku siswa
+- Kurva laju enzim terhadap suhu dan pH. Bentuknya disederhanakan, hanya suhu dan pH terbaiknya yang mengikuti sumber
+- Kalimat tentang kerja lipase dan tentang ATP yang mengerem glikolisis di permainan berasal dari pengetahuan umum, belum diberi sumber
+- Istilah Indonesia seperti penghambat bersaing, dari tempat lain, dan truk elektron
+- Siklus Krebs di model melepas karbon yang baru masuk. Di sel, karbon yang lepas pada putaran itu bukan karbon yang baru masuk
+
+## Permainan Jejak Energi, 24 Desember 2026
+
+Enam ruang: kloroplas daun padi, membran tilakoid, stroma, saluran cerna, mitokondria otot, lalu krista. Siswa besok lomba lari estafet, dan mengikuti energi dari matahari sampai ke otot kakinya.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Gerakan dan materi | Telapak menjadi antena penangkap foton dan pompa proton, dua jari membelah air dan glukosa, cubit mengantar elektron dan CO₂, kepal merapatkan enzim serta memutar siklus Krebs dan ATP sintase | Tangan meniru kerja mesinnya |
+| Gerakan naik turun | Jenis baru untuk memompa proton dan mengatur suhu, contohnya ikut diperagakan | Arah tangannya sama dengan arah proton dan angka termometer |
+| Urutan latihan | Telapak tidak pernah tepat sesudah cubit atau kepal | Tangan yang baru melepas genggaman ikut terbuka, jadi latihannya lulus tanpa disengaja |
+| Engkol | Satu kode dengan Nyalakan Kota (`buatPutar` di [panggung.ts](src/modul/jelajah/panggung.ts)) | Roda siklus Krebs diputar dengan cara yang sama |
+| Garis akhir | Pelari baru bergerak kalau ATP dialirkan ke ototnya | Ujung ceritanya kembali ke tubuh siswa |
+| Hitungan proton | 12 proton untuk 6 ATP | Disederhanakan supaya bisa dihitung di layar. Rasio aslinya lebih besar |
+| Kartu lab di halaman depan | Satu kartu per mata pelajaran, membuka modul pertama yang lampunya belum lengkap | Sejak modul keempat, tiap modul menambah kartu lab dengan gambar yang sama |
+
+### Pengukuran modul keenam
+
+Server pengembangan, laptop pengembang, sekali ukur. Median 16,7 ms dan p95 16,8 ms di ruang 1 sampai 5 pada 1180 x 700. Di lebar HP dengan CPU diperlambat 4 kali, ruang 2, 4, 5, dan 6 mendapat angka yang sama.
+
+Keenam ruang dimainkan otomatis. Dengan sentuhan di lebar HP dan dengan gerakan tangan tiruan, keenamnya selesai. Ruang 2 sampai 6 juga selesai dengan keyboard. Dengan mouse, semua selesai kecuali ruang 2, yang berhenti di soal warna setelah semua seretannya berhasil karena waktu ujinya habis. Latihannya ikut dicoba, kecuali latihan tangan di ruang 1. Ruang 6 dimainkan sekali lagi pada hasil build, sampai layar akhir dan catatan kemajuannya. Engkol di ruang Kota Nyalakan Kota diuji lagi dengan mouse setelah kodenya dipindah. Pemeriksaan axe tidak menemukan pelanggaran di lima layar modul dan tiga layar permainan, di tema terang dan gelap.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
 ## Vira dan halaman depan, 24 Desember 2026
 
 | Topik | Keputusan | Alasan |
