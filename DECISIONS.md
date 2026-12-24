@@ -453,6 +453,50 @@ Keenam ruang dimainkan otomatis sampai selesai dengan mouse, dengan sentuhan di 
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Modul kedelapan: medan listrik, 24 Desember 2026
+
+Tujuh bagian (muatan listrik, hukum Coulomb, medan listrik, fluks dan hukum Gauss, potensial listrik, kapasitor, lalu petir dan perlindungannya), 28 soal di dalam bagian, dan 14 soal uji akhir. Format datanya tidak berubah.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Urutan | Muatan dan gaya dulu, baru medan, fluks, potensial, dan kapasitor. Petir menjadi bagian penutup | Petir memakai semua konsep sebelumnya, dan siswa punya alasan sehari-hari untuk mempelajarinya |
+| Garis medan | Dihitung oleh kode dari letak muatannya ([hitung.ts](src/modul/medan-listrik/hitung.ts)), lalu dipakai bersama oleh model, alat, dan permainan | Garis yang digambar tangan mudah berpotongan atau tidak tegak lurus pada kepingnya |
+| Tanda muatan | Positif dan negatif selalu memakai tanda plus dan minus, bukan hanya merah dan biru | Warna tidak boleh menjadi satu-satunya penanda |
+| Hal yang bergerak | Hanya elektron yang berpindah, proton tetap di tempatnya | Banyak siswa mengira muatan positif ikut mengalir saat benda digosok |
+| Salah paham yang dituju | Gesekan menciptakan muatan, muatan yang besar mendorong lebih kuat daripada menerima, kapasitor sama dengan baterai, penangkal petir menolak petir | Dibahas lewat tebakan, model, dan soal |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari buku Fisika Kelas XII Kemendikbudristek 2022, OpenStax College Physics 2e dan University Physics Volume 2, NOAA dan National Weather Service, berita BMKG, serta beberapa artikel Wikipedia. Daftarnya ada di halaman rangkuman modul. **Semuanya belum diperiksa guru.** Yang paling perlu diperiksa:
+
+- Cara awan mendapat muatan. Modul memakai penjelasan tabrakan butiran es, yang paling banyak diterima tetapi belum lengkap
+- Pembagian muatan di awan disederhanakan menjadi positif di atas dan negatif di tengah
+- Ukuran, jumlah muatan, dan jarak di model diperbesar supaya terlihat. Lidah petir sungguhan jauh lebih panjang
+- Tetapan dielektrik dan kekuatan bahan adalah nilai khas. Bahan sungguhan berbeda-beda
+- Saran keselamatan saat ada petir, terutama jeda 30 menit dan mobil beratap logam
+- Alat kejut jantung di permainan hanya contoh kapasitor, bukan petunjuk pemakaian
+
+## Permainan Penjinak Petir, 24 Desember 2026
+
+Enam ruang: awan badai, bengkel muatan, neraca Coulomb, peta medan, ruang kapasitor, lalu menara petir. Siswa mempelajari badai yang mengarah ke sekolah, lalu memberi petirnya jalan yang aman ke tanah.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Gerakan dan materi | Kepal menggosok balon, menggeser bola neraca, memutar engkol, dan menarik tali lonceng. Telapak menghubungkan ke tanah dan merapatkan keping. Telunjuk menelusuri garis medan. Cubit memindahkan elektron, muatan, dan penyekat | Tangan meniru kerja alatnya, dan tiap ruang punya campuran gerakan sendiri |
+| Memilih sendiri | Bola, muatan, dan penyekat yang belum tepat tetap dipasang dulu dan akibatnya diperlihatkan | Siswa belajar dari garis medan yang masuk atau penyekat yang tembus, bukan dari tulisan saja |
+| Neraca | Jarak 17,5 sampai 22,5 cm dianggap tepat, lalu bolanya ditarik ke 20 cm | Rentang yang lebih sempit hanya selebar 14 piksel di HP |
+| Aman atau berbahaya | Orangnya selalu pergi dulu, baru petirnya menyambar tempat itu | Bahayanya jelas tanpa memperlihatkan orang terluka |
+| Sekolah | Dindingnya dibuka seperti rumah boneka | Semua orang di dalam kelihatan aman saat sambarannya lewat kabel |
+| Penutup | Awannya pergi, dan anak-anak baru keluar 30 menit setelah guntur terakhir | Mengulang aturan keselamatannya sekali lagi |
+
+### Pengukuran modul kedelapan
+
+Server pengembangan, laptop pengembang, sekali ukur, lebar HP dengan CPU diperlambat 4 kali. Median 16,7 ms dan p95 paling tinggi 16,8 ms di keenam ruang.
+
+Keenam ruang dimainkan otomatis dengan mouse, dengan sentuhan di lebar HP, dan dengan gerakan tangan tiruan. Ruang 2 sampai 6 juga dengan keyboard. Latihan sebelum misinya ikut dicoba, kecuali latihan tangan di ruang 1. Beberapa percobaan berhenti di soal-soal terakhir karena batas waktu alat ujinya, tetapi tiap ruang selesai sampai akhir setidaknya dengan dua cara. Ruang 4, 5, dan 6 diulang dengan gerak dikurangi sampai soal-soal terakhirnya. Pemeriksaan axe tidak menemukan pelanggaran di delapan layar modul dan sembilan layar permainan, di tema terang dan gelap. Di hasil build, ruang 6 dimainkan sekali lagi sampai layar akhir dan catatan kemajuannya tersimpan. Tidak ada isi modul yang melebar keluar layar di lebar HP.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
 ## Vira dan halaman depan, 24 Desember 2026
 
 | Topik | Keputusan | Alasan |

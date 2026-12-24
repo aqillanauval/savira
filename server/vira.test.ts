@@ -242,6 +242,14 @@ test('pertanyaan yang wajar menemukan bagian materi yang tepat', () => {
     ['entropi itu apa sih', 'termodinamika', /entropi/i],
     ['kenapa tekanan ban naik kalau panas', 'termodinamika', /ban/i],
     ['cara kerja kulkas', 'termodinamika', /kulkas|pendingin|kalor/i],
+    ['kenapa balon bisa nempel di dinding', 'medan-listrik', /balon|dinding|polarisasi/i],
+    ['hukum coulomb itu gimana', 'medan-listrik', /coulomb/i],
+    ['garis medan listrik itu apa', 'medan-listrik', /medan/i],
+    ['hukum gauss buat apa', 'medan-listrik', /gauss|fluks/i],
+    ['bedanya potensial sama energi potensial listrik', 'medan-listrik', /potensial/i],
+    ['kapasitor seri dan paralel', 'medan-listrik', /kapasitor|susun|seri|paralel/i],
+    ['gimana petir bisa terjadi', 'medan-listrik', /petir|awan/i],
+    ['cara kerja penangkal petir', 'medan-listrik', /penangkal/i],
   ]
   for (const [tanya, modul, judul] of COBA) {
     const [c] = cari(tanya)

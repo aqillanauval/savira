@@ -107,4 +107,20 @@ export const DAFTAR: Ringkas[] = [
     ],
     permainan: { judul: 'Kereta Es Krim', alamat: '/kereta-es-krim.html', gambar: '/brand/kereta-es-krim.webp', ruang: 6 },
   },
+  {
+    id: 'medan-listrik',
+    simbol: 'Ls',
+    judul: 'Medan listrik',
+    subjek: 'fisika',
+    bagian: [
+      { id: 'muatan', judul: 'Muatan listrik' },
+      { id: 'coulomb', judul: 'Hukum Coulomb' },
+      { id: 'medan', judul: 'Medan dan garis medan' },
+      { id: 'gauss', judul: 'Fluks dan hukum Gauss' },
+      { id: 'potensial', judul: 'Energi dan potensial' },
+      { id: 'kapasitor', judul: 'Kapasitor' },
+      { id: 'petir', judul: 'Petir dan pelindungnya' },
+    ],
+    permainan: { judul: 'Penjinak Petir', alamat: '/penjinak-petir.html', gambar: '/brand/penjinak-petir.webp', ruang: 6 },
+  },
 ]

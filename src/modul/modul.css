@@ -2492,3 +2492,95 @@ main.m-isi {
     animation: none;
   }
 }
+
+/* Medan listrik */
+.m-grafik circle.plus {
+  fill: #f0725e;
+}
+.m-grafik circle.minus {
+  fill: #4a9ff0;
+}
+.m-grafik circle.netral {
+  fill: var(--surface);
+  stroke-dasharray: 4 4;
+}
+.m-grafik circle.butir {
+  stroke-width: 1.5;
+}
+.m-grafik .tanda {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+.m-grafik .gaya {
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+.m-lapangan path:not(.tanda) {
+  stroke-width: 2.5;
+}
+.m-grafik .pudar {
+  stroke: color-mix(in srgb, var(--text) 28%, transparent);
+  stroke-width: 3;
+}
+.m-grafik :is(.jaring, .pelat, .kertas) {
+  stroke: var(--outline);
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+.m-grafik .pelat {
+  stroke-width: 5;
+}
+.m-grafik .kabel {
+  stroke: #c9782f;
+}
+.m-grafik text.alas {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 6px;
+}
+.m-grafik circle.incar {
+  fill: var(--surface);
+  stroke: var(--aksen);
+  stroke-dasharray: 5 4;
+}
+.m-grafik circle.jadi {
+  fill: var(--outline);
+}
+.m-grafik circle.nanti {
+  opacity: 0;
+}
+.m-grafik .palung {
+  fill: color-mix(in srgb, var(--text) 12%, transparent);
+}
+.m-grafik rect.isi {
+  fill: var(--kuning);
+  stroke: var(--outline);
+  stroke-width: 3;
+}
+.m-grafik rect.cukup {
+  fill: #6fcf97;
+}
+.m-grafik .patok {
+  stroke: var(--outline);
+  stroke-width: 4;
+}
+.m-grafik :is(circle, path).orang {
+  fill: var(--surface);
+  stroke: var(--outline);
+  stroke-linecap: round;
+}
+.m-grafik .awan {
+  fill: color-mix(in srgb, var(--text) 34%, var(--surface));
+  stroke: var(--outline);
+  stroke-width: 3;
+}
+.m-grafik .kilat {
+  stroke: #e0a100;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+.m-grafik .bunyi {
+  stroke-linecap: round;
+  stroke-width: 3;
+}

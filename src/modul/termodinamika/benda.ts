@@ -180,7 +180,7 @@ export function buatEs(lebar: number) {
 
 // ---------------------------------------------------------------- Alat ukur
 /** Pengukur tekanan bulat. Jarumnya berputar 270 derajat dari nol sampai `maks`. */
-export function buatPengukur(r: number, maks: number) {
+export function buatPengukur(r: number, maks: number, namaSatuan = 'kPa') {
   const grup = new THREE.Group()
   const sudut = (u: number) => (225 - 270 * clamp(u, 0, 1.03)) * (Math.PI / 180)
   grup.add(
@@ -197,7 +197,7 @@ export function buatPengukur(r: number, maks: number) {
   const jarum = new THREE.Group()
   jarum.add(gambar([[new THREE.ConeGeometry(0.075, r * 0.72, 10).rotateZ(-Math.PI / 2).translate(r * 0.3, 0, 0), '#ea4335'], [cakram(0.12, 0.12).rotateX(Math.PI / 2), TINTA]]))
   jarum.position.z = 0.27
-  const satuan = cetak('kPa', r * 0.26)
+  const satuan = cetak(namaSatuan, r * 0.26)
   satuan.position.set(0, -r * 0.46, 0.22)
   grup.add(jarum, satuan)
   return { grup, baca: (p: number, waktu = 0) => void (jarum.rotation.z = sudut(p / maks + (waktu ? 0.004 * Math.sin(waktu * 9) : 0))) }

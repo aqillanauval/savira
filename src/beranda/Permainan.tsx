@@ -9,12 +9,13 @@ const CERITA: Record<string, string> = {
   'transpor-membran': 'Adikmu lemas karena diare. Menyusut masuk ke ususnya, lalu cari tahu cara gula dan garam menolongnya.',
   'sintesis-protein': 'Gula darahmu naik, dan simpanan insulin menipis. Menyusut ke inti sel, lalu buat insulinnya dari gennya sendiri.',
   termodinamika: 'Desa di puncak gunung menunggu es krim. Hidupkan lokomotif uap tua dari sebutir bara, lalu jaga gerbongnya tetap dingin.',
+  'medan-listrik': 'Awan badai mengarah ke sekolahmu. Pelajari cara muatan terkumpul, simpan energinya, lalu beri petirnya jalan yang aman ke tanah.',
   metabolisme: 'Besok kamu lomba lari. Masuk ke daun padi, tangkap cahaya matahari, lalu ikuti energinya sampai ke otot kakimu.',
 }
 
 export const Permainan = ({ modul }: { modul: Diikuti[] }) => (
   <section id="permainan" className="blok">
-    <h2>Tujuh dunia untuk dijelajahi</h2>
+    <h2>Delapan dunia untuk dijelajahi</h2>
     <p className="pengantar">Tiap ruang dibuka dengan latihan singkat, jadi kamu tahu gerakannya sebelum misinya dimulai.</p>
     <div className="dunia">
       {modul.map((m) => {

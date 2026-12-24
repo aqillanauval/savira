@@ -1,8 +1,8 @@
 # SAVIRA
 
-Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, Misi Oralit, Pabrik Insulin, Jejak Energi, dan Kereta Es Krim juga bisa dikendalikan dengan gerakan tangan di depan kamera. Siswa yang bingung bisa bertanya ke Vira, tutor AI yang menjawab dengan bahan dari modul yang sedang dibuka.
+Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, Misi Oralit, Pabrik Insulin, Jejak Energi, Kereta Es Krim, dan Penjinak Petir juga bisa dikendalikan dengan gerakan tangan di depan kamera. Siswa yang bingung bisa bertanya ke Vira, tutor AI yang menjawab dengan bahan dari modul yang sedang dibuka.
 
-**Status:** Fase 2. Tujuh modul sudah bisa dipelajari: pembelahan sel, induksi magnet, bentuk molekul, transpor membran, sintesis protein, metabolisme, dan termodinamika. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah dibuat, tetapi belum pernah dijalankan dengan Gemini sungguhan.
+**Status:** Fase 2. Delapan modul sudah bisa dipelajari: pembelahan sel, induksi magnet, bentuk molekul, transpor membran, sintesis protein, metabolisme, termodinamika, dan medan listrik. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah dibuat, tetapi belum pernah dijalankan dengan Gemini sungguhan.
 
 ## Menjalankan
 
@@ -30,6 +30,8 @@ npm run dev
 | `http://localhost:5173/jejak-energi.html` | Permainan Jejak Energi, bagian dari modul metabolisme |
 | `http://localhost:5173/termodinamika.html` | Modul termodinamika |
 | `http://localhost:5173/kereta-es-krim.html` | Permainan Kereta Es Krim, bagian dari modul termodinamika |
+| `http://localhost:5173/medan-listrik.html` | Modul medan listrik |
+| `http://localhost:5173/penjinak-petir.html` | Permainan Penjinak Petir, bagian dari modul medan listrik |
 | `http://localhost:5173/tentang.html` | Cara kerja Vira, privasi, dan kredit |
 | `http://localhost:5173/gaya.html` | Warna, huruf, loader, dan lencana (hanya untuk pengembangan, tidak ikut dibangun) |
 | `http://localhost:5173/spike-gestur.html` | Percobaan cubit dan geser (hanya untuk pengembangan) |
