@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { acak, baca, catatJawaban, tingkat, type Catatan } from './kemajuan.ts'
+import { acak, baca, catatJawaban, lanjutkan, tingkat, type Catatan, type Kemajuan } from './kemajuan.ts'
 
 const HARI = 864e5
 
@@ -32,6 +32,15 @@ test('data rusak atau penyimpanan yang tidak ada berarti mulai dari awal', () =>
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, get: () => assert.fail('diblokir') })
   assert.deepEqual(baca('x'), { bagian: {} })
   if (lama) Object.defineProperty(globalThis, 'localStorage', lama)
+})
+
+test('tombol lanjutkan menuju bagian pertama yang lampunya belum menyala', () => {
+  const m = (id: string, k: Kemajuan) => ({ id, judul: id.toUpperCase(), bagian: [{ id: 'a', judul: 'A' }, { id: 'b', judul: 'B' }], k })
+  const paham: Catatan = { paham: 1 }
+  assert.equal(lanjutkan([m('x', { bagian: {} })]), null, 'belum ada yang dimulai')
+  assert.deepEqual(lanjutkan([m('x', { bagian: { a: { tebak: 1 } } }), m('y', { bagian: { a: paham } })]), { judul: 'B', alamat: '/y.html#b' }, 'yang paling dekat ke selesai')
+  assert.deepEqual(lanjutkan([m('x', { bagian: { a: paham, b: paham } })]), { judul: 'Uji akhir X', alamat: '/x.html#uji' })
+  assert.equal(lanjutkan([m('x', { bagian: { a: paham, b: paham }, uji: { benar: 7, dari: 10 } })]), null, 'semuanya beres')
 })
 
 test('potongan kalimat selalu teracak, tanpa ada yang hilang', () => {

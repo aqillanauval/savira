@@ -1,0 +1,33 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faPlay } from '@fortawesome/free-solid-svg-icons'
+import type { Diikuti } from './Kemajuanmu.tsx'
+
+const CERITA: Record<string, string> = {
+  'pembelahan-sel': 'Kulitmu lecet. Masuk ke dalam satu sel, salin DNA-nya, lalu belah sampai lukanya menutup.',
+  'induksi-magnet': 'Badai memadamkan satu kota. Gerakkan magnet raksasa sampai semua jendelanya menyala lagi.',
+  'bentuk-molekul': 'Piring berminyak tidak mau bersih dengan air saja. Rakit molekulnya, lalu kalahkan minyaknya.',
+}
+
+export const Permainan = ({ modul }: { modul: Diikuti[] }) => (
+  <section id="permainan" className="blok">
+    <h2>Tiga dunia untuk dijelajahi</h2>
+    <p className="pengantar">Tiap ruang dibuka dengan latihan singkat, jadi kamu tahu gerakannya sebelum misinya dimulai.</p>
+    <div className="dunia">
+      {modul.map((m) => {
+        const beres = m.k.jelajah?.ruang.length ?? 0
+        return (
+          <a key={m.id} className={`dunia-kartu ${m.subjek}`} href={m.permainan.alamat}>
+            <img src={m.permainan.gambar} alt="" loading="lazy" />
+            <span className="dunia-teks">
+              <b>{m.permainan.judul}</b>
+              <span>{CERITA[m.id]}</span>
+              <span className="dunia-main">
+                <FontAwesomeIcon icon={faPlay} aria-hidden /> {beres ? `Lanjutkan, ${beres} dari ${m.permainan.ruang} ruang selesai` : `Mainkan, ${m.permainan.ruang} ruang`}
+              </span>
+            </span>
+          </a>
+        )
+      })}
+    </div>
+  </section>
+)

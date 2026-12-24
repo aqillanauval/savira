@@ -270,11 +270,35 @@ Kelima ruang diselesaikan otomatis dengan mouse, dengan gerakan tangan tiruan, d
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Vira dan halaman depan, 24 Desember 2026
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Penyedia AI | Gemini, model diatur lewat `GEMINI_MODEL` | Pilihan pemilik. Ketentuannya melarang pengguna di bawah 18 tahun; lihat [konsep.md](docs/konsep.md) bagian 7.1 |
+| Tanpa kunci atau saat gagal | Vira mengutip materi SAVIRA dan menautkan bagiannya | Siswa tidak pernah menemui layar galat, dan situs bisa dipakai tanpa biaya |
+| Bahan jawaban | Bagian yang sedang dibuka ikut dikirim, ditambah hasil pencarian di tiga modul | Jawabannya memakai istilah dan contoh yang sama dengan pelajarannya |
+| Krisis dan permintaan berbahaya | Dijawab naskah tetap di server, sebelum AI dipanggil | Jawabannya pasti, dan tetap muncul saat AI mati atau batas pesan habis |
+| Uji akhir | Tombol Vira hilang, dan servernya menolak memberi kunci | Aturan PDF. Statusnya disimpan di kuki, jadi siswa yang paham peramban masih bisa menghapusnya |
+| Batas pesan | 20 per 10 menit per siswa, 400 per alamat IP, 2.000 per hari untuk seluruh situs | Satu kelas sering memakai satu Wi-Fi. Hitungannya per proses server, jadi angkanya longgar di Vercel |
+| Laporan jawaban | Masuk catatan server | Belum ada basis data. Di paket gratis Vercel catatannya cepat terhapus, jadi pindahkan saat fase akun |
+| Contoh palsu di halaman depan | Kuis, obrolan, dan papan peringkat tiruan diganti kuis asli, Vira asli, dan kemajuan siswa sendiri | Siswa bisa mencoba yang sebenarnya. Papan peringkat menunggu akun |
+| Topik yang belum dibuat | Lebih pucat di tabel, dengan saringan "Sudah bisa dipelajari" | Sebelumnya ke-54 topik terlihat sama, padahal baru tiga yang bisa dibuka |
+| Selama 3D dimuat | Potret modelnya tampil di tempat yang sama | Sebelumnya hanya lingkaran putus-putus, yang di HP menutupi tombol |
+| Berkas model tangan | Masih diunduh dari server Google saat kamera dinyalakan | Menyimpannya sendiri menunggu persetujuan pemilik |
+
+**Yang sudah diuji:** 127 tes otomatis; Vira dengan AI tiruan dan tanpa AI, di laptop dan lebar HP, tema terang dan gelap; hasil build dengan kepala keamanan yang sama seperti di Vercel, termasuk pelacak tangan dengan kamera tiruan; dan fungsi server yang dibangun dengan pembangun milik Vercel.
+
+**Belum diuji:** Gemini sungguhan (`npm run uji-vira` butuh kunci), pemasangan di Vercel, tangan dan HP sungguhan, pembaca layar, Safari, dan Firefox.
+
 ## Lighthouse
 
 ### Halaman depan sekarang
 
-Setelah maskot 3D, simulasi HP diukur dua kali: performa 59 dan 62, aksesibilitas 100, LCP 2,8 dan 2,5 detik, CLS 0, Total Blocking Time 4,0 detik. Desktop diukur sekali: performa 72, aksesibilitas 100. Target 80 di HP **belum tercapai**.
+Setelah Vira dan susunan baru, build produksi, simulasi HP, diukur dua kali: performa 61 dan 61, aksesibilitas, praktik baik, dan SEO 100, LCP 3,1 detik, CLS 0, Total Blocking Time 3,1 sampai 4,1 detik. Sekitar 1,9 detik di antaranya adalah Chrome uji yang menutup tab kosong sebelumnya sambil menunggu proses grafisnya, bukan pekerjaan halaman. Target 80 **belum tercapai**. Halaman Tentang, yang tanpa 3D, mendapat 100.
+
+### Halaman depan setelah maskot 3D
+
+Simulasi HP diukur dua kali: performa 59 dan 62, aksesibilitas 100, LCP 2,8 dan 2,5 detik, CLS 0, Total Blocking Time 4,0 detik. Desktop diukur sekali: performa 72, aksesibilitas 100. Target 80 di HP **belum tercapai**.
 
 ### Halaman depan sebelum maskot 3D
 

@@ -31,6 +31,7 @@
   translate: 0 -200%;
 }
 .merek {
+  flex: none;
   margin-right: auto;
 }
 .merek img {
@@ -63,6 +64,7 @@
   color: inherit;
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 }
 .nav-tautan a:hover,
 .tema:hover {
@@ -131,17 +133,19 @@
 .sel.siap canvas {
   opacity: 1;
 }
-.sel:not(.siap)::before {
-  content: '';
+.selam-potret img {
   position: absolute;
-  top: 54%;
-  left: 61%;
-  width: min(30vw, 340px);
-  aspect-ratio: 1;
-  border: 5px dashed var(--outline);
-  border-radius: 50%;
-  translate: -50% -50%;
-  animation: putar 9s linear infinite;
+  height: auto;
+}
+.selam-potret img:first-child {
+  top: 8.6%;
+  left: 33.2%;
+  width: min(48.8vw, 81svh);
+}
+.selam-potret img:last-child {
+  bottom: 0.4%;
+  left: 71.3%;
+  width: min(24.5vw, 40.5svh);
 }
 .sel-label {
   position: absolute;
@@ -265,7 +269,7 @@
   --warna: var(--kimia);
 }
 .hero-teks p {
-  max-width: 34ch;
+  max-width: min(34ch, 38vw);
   margin: clamp(20px, 4.2svh, 40px) 0 clamp(18px, 3svh, 28px);
   font-size: var(--t-2);
   font-weight: 500;
@@ -485,7 +489,7 @@
   width: clamp(180px, 23vw, 320px);
 }
 .hias-materi {
-  top: -130px;
+  top: 10px;
   right: -30px;
   width: clamp(170px, 20vw, 280px);
 }
@@ -671,13 +675,31 @@
   aspect-ratio: 3.7 / 3.25;
   max-height: 72svh;
 }
-.penutup .penutup-kaki {
+.penutup-kaki {
   position: absolute;
-  right: 20px;
-  bottom: 24px;
+  right: clamp(20px, 7vw, 120px);
+  bottom: 18px;
   left: clamp(20px, 7vw, 120px);
-  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 28px;
   font-size: 0.9375rem;
+}
+.penutup-kaki p {
+  max-width: 62ch;
+}
+.penutup-kaki nav {
+  display: flex;
+  gap: 20px;
+}
+.penutup-kaki a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 700;
 }
 
 /* Benda 3D kecil: potretnya menunggu di belakang kanvas. */
@@ -718,7 +740,7 @@
     width: 130px;
   }
   .hias-materi {
-    top: -50px;
+    top: 30px;
     width: 140px;
   }
 }
@@ -788,6 +810,7 @@
     font-size: clamp(3.2rem, min(16vw, 9.6svh), 7rem);
   }
   .hero-teks p {
+    max-width: 34ch;
     margin: 26px 0 18px;
     font-size: 1.0625rem;
   }
@@ -817,6 +840,16 @@
     border-radius: 16px 16px 16px 4px;
     font-size: 0.9375rem;
   }
+  .selam-potret img:first-child {
+    top: 55.7%;
+    left: 11.6%;
+    width: min(77.7vw, 50svh);
+  }
+  .selam-potret img:last-child {
+    bottom: 5%;
+    left: -1.6%;
+    width: min(44vw, 20.4svh);
+  }
   .penggaris {
     top: 80%;
     mask-image: linear-gradient(transparent 22%, #000 40% 60%, transparent 66%);
@@ -827,7 +860,7 @@
   .penutup {
     grid-template-columns: 1fr;
     align-content: center;
-    padding: 118px 20px 116px;
+    padding: 118px 20px 168px;
   }
   .penutup-logo {
     grid-row: 1;
@@ -840,6 +873,17 @@
   .layar small {
     margin-left: 0;
   }
+}
+/* Tablet tegak: magnetnya di kanan, sama seperti `pusat` di Panggung.tsx. */
+@media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 1) {
+  .selam-potret img:first-child {
+    top: 56.6%;
+    left: 46.4%;
+    width: 38.6svh;
+  }
+}
+/* Di bawah lebar ini keenam tautan tidak muat sebaris. */
+@media (max-width: 767px) {
   .menu {
     display: block;
     margin-left: -12px;

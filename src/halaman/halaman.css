@@ -1,0 +1,127 @@
+/* Halaman teks: Tentang dan 404. Tombol, judul, dan warnanya dari gaya bersama. */
+@import '../design/tokens.css';
+@import '../beranda/bagian.css';
+
+body {
+  background: var(--titik), var(--bg);
+}
+.kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px clamp(16px, 4vw, 40px) 0;
+}
+.kepala img {
+  width: auto;
+  height: 58px;
+}
+.kepala nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.kepala nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 700;
+}
+.tentang {
+  max-width: 1080px;
+  padding-bottom: 96px;
+}
+.tentang h1,
+.hilang h1 {
+  max-width: 14ch;
+  margin-top: clamp(36px, 7vw, 80px);
+  font: 400 clamp(2.8rem, 8vw, 5.6rem) / 1.08 var(--font-judul);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.tentang section {
+  display: grid;
+  grid-template-columns: 0.62fr 1.38fr;
+  gap: 20px clamp(24px, 5vw, 64px);
+  margin-top: clamp(56px, 8vw, 96px);
+  padding-top: 24px;
+  border-top: var(--border);
+  scroll-margin-top: 0;
+}
+.tentang section > div {
+  display: grid;
+  gap: 28px;
+  max-width: 64ch;
+}
+.tentang h3 {
+  font-size: var(--t-2);
+  font-weight: 800;
+}
+.tentang p {
+  margin-top: 6px;
+}
+.tentang :is(p, li) a {
+  color: var(--aksen);
+  font-weight: 700;
+}
+.tentang ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.tentang .penting {
+  padding: 18px 20px;
+  border: 3px solid var(--ink);
+  border-radius: var(--r-kartu);
+  background: var(--kuning);
+  color: var(--ink);
+}
+.tentang .penting a {
+  color: inherit;
+}
+.tentang .tombol {
+  margin-top: 14px;
+}
+.hilang {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 32px;
+  max-width: 1080px;
+  min-height: calc(100svh - 80px);
+  padding-block: 0 60px;
+}
+.hilang h1 {
+  margin: 0;
+}
+.hilang p {
+  max-width: 44ch;
+  margin: 20px 0 28px;
+  font-size: var(--t-2);
+  line-height: 1.5;
+}
+.hilang > img {
+  justify-self: center;
+  width: min(100%, 360px);
+  height: auto;
+}
+.hilang .tombol + .tombol {
+  margin-left: 8px;
+}
+@media (max-width: 760px) {
+  .tentang section,
+  .hilang {
+    grid-template-columns: 1fr;
+  }
+  .hilang {
+    align-content: center;
+  }
+  .hilang > img {
+    grid-row: 1;
+    width: 180px;
+  }
+}

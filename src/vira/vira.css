@@ -1,0 +1,386 @@
+/* Panel Vira. Tokennya di design/tokens.css. */
+.v-tombol {
+  position: fixed;
+  z-index: 4;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  padding: 0 18px 0 8px;
+  border: 3px solid var(--ink);
+  border-radius: var(--r-kartu);
+  background: var(--kuning);
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform var(--d-mikro) var(--ease),
+    box-shadow var(--d-mikro) var(--ease);
+}
+/* Kepalanya sedikit keluar dari tombol, seperti sedang mengintip. */
+.v-tombol img {
+  align-self: end;
+  width: 58px;
+  height: auto;
+}
+.v-tombol:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--bayang);
+}
+.v-tombol:active {
+  transform: none;
+  box-shadow: none;
+}
+body:has(.v-panel[open]) .v-tombol {
+  visibility: hidden;
+}
+
+.v-panel {
+  position: fixed;
+  z-index: 5;
+  inset: auto 18px 18px auto;
+  display: none;
+  flex-direction: column;
+  width: min(430px, 100vw - 36px);
+  height: min(680px, 100dvh - 110px);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: var(--border);
+  border-radius: var(--r-kartu);
+  background: var(--surface);
+  box-shadow: var(--bayang-keras);
+  color: var(--text);
+}
+.v-panel[open] {
+  display: flex;
+  animation: v-masuk var(--d-kecil) var(--ease);
+}
+.v-panel::backdrop {
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+@keyframes v-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.v-panel > header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 0 12px;
+  border-bottom: 3px solid var(--ink);
+  background: var(--kuning);
+  color: var(--ink);
+}
+.v-panel > header img {
+  align-self: end;
+}
+.v-panel > header div {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0 10px;
+}
+.v-panel h2 {
+  font-size: 1.5rem;
+}
+.v-panel > header p {
+  overflow: hidden;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.v-panel > header button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-kecil);
+  background: none;
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.v-panel > header button:hover {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.v-isi {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.v-daftar {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 18px 16px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--titik), var(--bg);
+}
+.v-daftar:focus-visible {
+  outline-offset: -4px;
+}
+.v-kata {
+  align-self: start;
+  max-width: 92%;
+  padding: 12px 15px;
+  border: 2px solid var(--outline);
+  border-radius: var(--r-kartu);
+  background: var(--surface);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.v-kata.siswa {
+  align-self: end;
+  max-width: 84%;
+  border-color: var(--ink);
+  background: var(--aksen);
+  color: var(--di-aksen);
+  white-space: pre-wrap;
+}
+.v-kata:has(.v-tabel) {
+  max-width: 100%;
+}
+.v-kata.bantuan {
+  max-width: 100%;
+  border-width: 3px;
+}
+.v-kata > * + * {
+  margin-top: 10px;
+}
+.v-kata :is(ul, ol) {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.3em;
+}
+.v-kata ul {
+  list-style: disc;
+}
+.v-kata ol {
+  list-style: decimal;
+}
+.v-kata code {
+  font-family: inherit;
+  font-weight: 700;
+}
+.v-kata .tautan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.v-rumus {
+  display: block;
+  padding: 4px 0;
+  overflow: auto hidden;
+}
+.v-tabel {
+  overflow-x: auto;
+}
+.v-tabel table {
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.v-tabel :is(th, td) {
+  padding: 6px 8px;
+  overflow-wrap: normal;
+  border: 2px solid var(--outline);
+  text-align: left;
+}
+.v-sebab {
+  color: var(--text-redup);
+  font-size: 0.9375rem;
+}
+.v-asal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: -8px;
+  color: var(--text-redup);
+}
+.v-asal small {
+  font-size: 0.875rem;
+}
+.v-asal button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v-asal button:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.v-lapor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 2px dashed color-mix(in srgb, var(--outline) 34%, transparent);
+}
+.v-lapor p {
+  width: 100%;
+}
+.v-saran {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.v-saran .chip {
+  padding-block: 8px;
+  background: var(--surface);
+  line-height: 1.35;
+  text-align: left;
+}
+.v-saran .chip:hover {
+  background: var(--kuning);
+  color: var(--ink);
+}
+
+/* Cincin yang berputar mengelilingi kepala Vira selama menunggu. */
+.v-tunggu {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-redup);
+  font-weight: 600;
+}
+.v-tunggu span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+}
+.v-tunggu span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid color-mix(in srgb, var(--aksen) 26%, transparent);
+  border-top-color: var(--aksen);
+  border-radius: 50%;
+  animation: putar 0.9s linear infinite;
+}
+.v-tunggu img {
+  width: 38px;
+  height: auto;
+}
+
+.v-tulis {
+  display: flex;
+  flex: none;
+  align-items: end;
+  gap: 8px;
+  padding: 12px 12px 8px;
+  border-top: var(--border);
+  background: var(--surface);
+}
+.v-tulis textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  max-height: 132px;
+  padding: 11px 14px;
+  border: 2px solid var(--outline);
+  border-radius: var(--r-kecil);
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  line-height: 1.45;
+  resize: none;
+  field-sizing: content;
+}
+.v-tulis textarea::placeholder {
+  color: var(--text-redup);
+  opacity: 1;
+}
+.v-tulis button {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: var(--r-kecil);
+  background: var(--aksen);
+  color: var(--di-aksen);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.v-tulis button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.v-kaki {
+  display: flex;
+  flex: none;
+  align-items: start;
+  gap: 12px;
+  padding: 0 12px 12px;
+  background: var(--surface);
+  color: var(--text-redup);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.v-kaki label {
+  display: grid;
+  flex: none;
+  font-weight: 700;
+}
+.v-kaki select {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 2px solid var(--outline);
+  border-radius: var(--r-kecil);
+  background: var(--bg);
+  color: var(--text);
+  font: 700 1rem var(--font-ui);
+  cursor: pointer;
+}
+.v-kaki a {
+  color: var(--aksen);
+}
+
+@media (max-width: 900px) {
+  .v-tombol {
+    height: 60px;
+    padding: 0 6px;
+  }
+  .v-tombol span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .v-panel {
+    inset: auto 0 0;
+    width: 100%;
+    height: min(92dvh, 760px);
+    border-width: 3px 0 0;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-panel[open] {
+    animation: none;
+  }
+  .v-tunggu span::before {
+    animation-duration: 3s;
+  }
+}

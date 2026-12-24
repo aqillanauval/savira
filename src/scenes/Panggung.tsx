@@ -428,7 +428,7 @@ function Penyelaman({ dalam, arah, still, gelap, label, gelembung, sapa, onSiap 
       const el = gelembung.current
       if (el) {
         el.classList.toggle('siap', adegan.masuk === 1 && !cepat)
-        el.style.transform = tegak ? `translate(${x + tinggi * 0.42}px, ${y - tinggi * 0.2}px) translateY(-50%)` : `translate(${x + tinggi * 0.34}px, ${y - tinggi * 0.6}px) translate(-100%, -100%)`
+        el.style.transform = tegak ? `translate(${x + tinggi * 0.42}px, ${y + tinggi * 0.14}px) translateY(-50%)` : `translate(${x + tinggi * 0.34}px, ${y - tinggi * 0.6}px) translate(-100%, -100%)`
       }
     }
 

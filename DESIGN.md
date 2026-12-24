@@ -205,6 +205,14 @@ Di layar sentuh, menyeret ke atas dan ke bawah tetap menggulir halaman.
 - **Petunjuk mengikuti alat terakhir:** gerakan tangan, klik, atau sentuhan.
 - Kelas CSS-nya berawalan `j-`.
 
+### 6.7 Panel Vira
+
+- **Kepala kuning, badan kertas.** Pertanyaan siswa di kanan berwarna biru, jawaban di kiri berwarna kertas. Letak dan bentuknya sama di modul, permainan, dan halaman depan.
+- **Dibaca dari awal.** Saat jawaban datang, pertanyaannya menempel di atas dan jawabannya tumbuh ke bawah, jadi siswa tidak perlu menggulir balik.
+- **Asal jawaban selalu tertulis:** "Dijawab AI" atau "Dari materi SAVIRA".
+- **Di laptop panelnya tidak menahan layar,** supaya model tetap bisa diputar sambil bertanya. Di HP panelnya memenuhi layar.
+- Kelas CSS-nya berawalan `v-`.
+
 ## 7. Maskot dan logo
 
 Keduanya model 3D yang dibuat dengan kode, tanpa berkas model yang perlu diunduh. Gambar asli tetap ada di `brand/source/` sebagai acuan bentuk.
@@ -225,7 +233,7 @@ Keduanya model 3D yang dibuat dengan kode, tanpa berkas model yang perlu diunduh
 | `labu` | Molekul di pembuka |
 | `pikir` | Kuis: menunggu siswa memilih, sambil melihat ke pilihannya |
 | `sorak` | Jawaban benar, lencana, penutup |
-| `laptop` | Tanya Vira saat menunggu, ikon situs |
+| `laptop` | Tanya Vira saat menunggu, tombol Vira di modul, ikon situs |
 
 - **Logo:** huruf Anton tebal berwarna biru. Huruf V berwarna kuning dan memakai antena Vira, karena V adalah huruf yang sama-sama dimiliki SAVIRA dan Vira.
 - **Potret:** gambar di `public/brand/` dirender dari model yang sama. Tampil sebelum 3D siap, di navigasi, dan di peramban tanpa WebGL. Setelah mengubah model, jalankan `npm run dev`, lalu `npm run potret`.

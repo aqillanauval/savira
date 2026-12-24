@@ -157,7 +157,9 @@ Ketentuan Gemini API (berlaku 23 Maret 2026) melarang pemakaian pada situs atau 
 | B. Rilis tanpa AI bebas | Vira menjawab dari kumpulan tanya jawab yang ditinjau guru. Gratis dan aman, tetapi tidak bisa menjawab pertanyaan bebas. |
 | C. Gemini hanya untuk demo tertutup | Penguji harus 18 tahun ke atas. Tidak bisa untuk rilis ke siswa. |
 
-Usulan: buat endpoint `ask-vira` dengan penyedia yang bisa diganti, bangun B dulu sebagai cadangan yang memang dibutuhkan saat AI gagal, lalu aktifkan A setelah syaratnya dipenuhi. Aturan dan system prompt Vira di Bagian 10 PDF tetap dipakai.
+**Keputusan pemilik, 24 Desember 2026: Gemini.** Vira sudah dibangun dengan Gemini, dan larangan umur di atas masih berlaku, termasuk untuk paket berbayar. Jadi sebelum dibuka untuk siswa di bawah 18 tahun, pilih salah satu: jalankan tanpa kunci (Vira mengutip materi), minta izin tertulis dari Google, atau ganti penyedia di `server/gemini.ts`. Pada paket gratis, Google juga boleh memakai pertanyaan siswa untuk mengembangkan produknya, dan peninjau manusia boleh membacanya.
+
+Usulan semula: buat endpoint `ask-vira` dengan penyedia yang bisa diganti, bangun B dulu sebagai cadangan yang memang dibutuhkan saat AI gagal, lalu aktifkan A setelah syaratnya dipenuhi. Aturan dan system prompt Vira di Bagian 10 PDF tetap dipakai.
 
 ### 7.2 Satu kelas memakai satu wifi
 
@@ -202,14 +204,16 @@ PDF belum menempatkan panduan awal di fase mana pun, dan landing lengkap dibangu
 |---|---|---|
 | 0. Fondasi | repo, analisis gambar, `DESIGN.md`, style tile; percobaan singkat hand tracking | style tile disetujui; gestur genggam terbukti atau masalahnya diketahui |
 | 1. Tiga modul pertama | satu format data untuk semua modul; pembelahan sel, induksi magnet, dan bentuk molekul, lengkap dengan enam langkah belajar, soal, dan uji akhir; kendali mouse, sentuh, dan keyboard | ketiganya bisa dipelajari sampai selesai di HP; modul ketiga selesai tanpa mengubah kode halaman modul |
-| **Uji 1** | **5 siswa, 1 guru per mata pelajaran** | **pasca-tes dibandingkan pra-tes; perbaiki sebelum lanjut** |
+| 1b. Vira dan halaman depan | tanya jawab dengan Gemini dan cadangannya, halaman depan tanpa contoh palsu, halaman privasi dan kredit | selesai dibangun 24 Desember 2026; delapan kasus wajib lulus dengan kunci sungguhan |
 | 2. Sembilan modul prioritas | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
 | 3. Akun dan skor | tamu, Kode Lanjut, penilaian server, lampu, leaderboard | skor tidak bisa dipalsukan; 36 tamu bisa masuk dari satu IP |
 | 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel, Nyalakan Kota, dan Rakit Molekul | kriteria Fase 3 di PDF |
 | 5. Panduan awal | onboarding 5 langkah (langkah Vira menyusul di Fase 6) | siswa baru sampai ke misi pertama tanpa bantuan |
-| 6. Vira | tanya jawab, penyedia AI, Ajari Vira | kasus uji Bagian 10 PDF lulus |
+| 6. Ajari Vira | siswa menjelaskan ulang ke Vira | Vira tidak membenarkan penjelasan yang keliru |
 | 7. Hub dan QA | plaza, lampu kampus, aksesibilitas, performa, uji 2 | anggaran performa terukur |
 | 8. Seluruh IPA SMA | 42 topik lainnya, bertahap per mata pelajaran | peta materi penuh |
+
+Uji 1 (5 siswa dan 1 guru per mata pelajaran) dilewati atas keputusan pemilik, 24 Desember 2026. Pemeriksaan materi oleh guru tetap syarat sebelum rilis.
 
 **Kalau waktu mepet** (misalnya untuk lomba), Fase 0, 1, 3, dan 4 sudah menjadi demo utuh: halaman depan, tiga modul, gestur, kuis, dan leaderboard.
 
@@ -228,9 +232,9 @@ Uji 5 siswa hanya untuk menemukan masalah, belum cukup untuk mengklaim SAVIRA te
 
 ## 10. Yang perlu kamu siapkan
 
-1. Pilihan penyedia AI (Bagian 7.1), sebelum Fase 7.
+1. Kunci Gemini di `.env` dan keputusan soal batas umurnya (Bagian 7.1), sebelum Vira dibuka untuk siswa.
 2. Berkas logo asli, PNG transparan atau vektor, untuk Fase 0.
-3. Satu guru peninjau untuk tiap mapel, paling lambat Uji 1 untuk Biologi. Tugas pertamanya memeriksa peta 54 topik: yang kurang, yang berlebih, dan kelasnya.
+3. Satu guru peninjau untuk tiap mapel, paling lambat sebelum rilis. Tugas pertamanya memeriksa peta 54 topik: yang kurang, yang berlebih, dan kelasnya.
 4. Persetujuan sekolah dan orang tua untuk uji dengan siswa.
 
 ## Sumber

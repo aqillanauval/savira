@@ -29,7 +29,7 @@ const PILIHAN = [
 
 /** Kata Vira di tiap kedalaman. Mengetuk balonnya memunculkan yang berikutnya. */
 const KATA = [
-  ['Hai, aku Vira! Seret magnetnya keluar masuk kumparan.', 'Makin cepat magnetnya kamu gerakkan, makin terang lampunya.', 'Gulir ke bawah, kita masuk ke bola lampunya.'],
+  ['Hai, aku Vira! Coba seret magnetnya.', 'Makin cepat kamu gerakkan, makin terang lampunya.', 'Gulir ke bawah, kita masuk ke bola lampunya.'],
   ['Seret selnya. Ada empat kromosom berjejer di tengah.', 'Merah dari ibu, biru dari ayah.'],
   ['Putar molekulnya. Bisa temukan dua pasang elektron bebas?', 'Bola merah itu oksigen, bola putih itu hidrogen.'],
 ]
@@ -98,7 +98,7 @@ function UbinPegang() {
   )
 }
 
-export function Selam({ gelap }: { gelap: boolean }) {
+export function Selam({ gelap, lanjut }: { gelap: boolean; /** Bagian yang terakhir dipelajari, kalau ada. */ lanjut: { judul: string; alamat: string } | null }) {
   const still = useReducedMotion() ?? false
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
@@ -133,15 +133,22 @@ export function Selam({ gelap }: { gelap: boolean }) {
 
   const [siap, setSiap] = useState(false)
   useEffect(() => {
-    // Teks tampil lebih dulu; adegan 3D baru dimuat setelahnya.
-    const id = setTimeout(() => setSiap(true), 250)
-    return () => clearTimeout(id)
+    // Teks dan potretnya tampil lebih dulu. Di HP, adegan 3D menunggu lebih lama supaya guliran pertama tidak tersendat.
+    let id = 0
+    const mulai = () => (id = window.setTimeout(() => setSiap(true), window.matchMedia('(pointer: coarse)').matches ? 1500 : 250))
+    if (document.readyState === 'complete') mulai()
+    else window.addEventListener('load', mulai, { once: true })
+    return () => {
+      window.removeEventListener('load', mulai)
+      clearTimeout(id)
+    }
   }, [])
 
   return (
     <section
       ref={ref}
       className="selam"
+      aria-label="Pembuka"
       onPointerMove={(e) => {
         if (still || e.pointerType !== 'mouse') return
         px.set(e.clientX / window.innerWidth - 0.5)
@@ -153,6 +160,11 @@ export function Selam({ gelap }: { gelap: boolean }) {
       <i id="molekul" className="jangkar" />
       <div className="selam-layar">
         <motion.div className="selam-isi" style={{ y: naik }}>
+          {/* Potret yang sama dengan modelnya, supaya layarnya tidak kosong selama model dimuat. */}
+          <motion.div className="selam-potret" style={{ opacity: heroTampak }} aria-hidden>
+            <img src="/brand/magnet.webp" alt="" width="660" height="645" fetchPriority="high" />
+            <img src="/brand/vira-tunjuk.webp" alt="" width="645" height="705" />
+          </motion.div>
           <Jaga>
             {siap ? (
               <Suspense fallback={<div className="sel" />}>
@@ -172,11 +184,11 @@ export function Selam({ gelap }: { gelap: boolean }) {
               </motion.span>
             </h1>
             <motion.div style={{ y: badan }}>
-              <p>Semua Biologi, Fisika, dan Kimia SMA, dari kelas X sampai XII. Pakai tangan, mouse, atau layar sentuh.</p>
+              <p>Biologi, Fisika, dan Kimia SMA yang bisa kamu putar, belah, dan coba sendiri. Pakai tangan, mouse, atau layar sentuh.</p>
               <div className="hero-aksi">
                 <Magnetik>
-                  <a className="tombol" href="#lab">
-                    Mulai belajar
+                  <a className="tombol" href={lanjut?.alamat ?? '#lab'}>
+                    {lanjut ? 'Lanjutkan belajar' : 'Mulai belajar'}
                   </a>
                 </Magnetik>
                 <a className="tombol kaca" href="#gestur">

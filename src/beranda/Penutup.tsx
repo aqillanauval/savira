@@ -13,16 +13,10 @@ export function Penutup() {
     <footer className="penutup">
       <motion.div className="penutup-teks" style={{ y: teks }}>
         <h2>Sekarang giliran tanganmu</h2>
-        <p>Belah sebuah sel, nyalakan satu kota, atau rakit molekul yang mengalahkan minyak. Bisa dengan gerakan tangan, mouse, atau sentuhan, dan tiap gerakan kamu latih dulu sebelum misinya dimulai.</p>
+        <p>Mulai dari satu lab. Pegang modelnya, tebak hasilnya, lalu lihat apakah tebakanmu tepat.</p>
         <div className="hero-aksi">
-          <a className="tombol" href="/jelajah-sel.html">
-            Masuk ke dalam sel
-          </a>
-          <a className="tombol" href="/nyalakan-kota.html">
-            Nyalakan kota
-          </a>
-          <a className="tombol" href="/rakit-molekul.html">
-            Rakit molekul
+          <a className="tombol" href="#lab">
+            Pilih lab
           </a>
           <a className="tombol kaca" href="#magnet">
             Kembali ke atas
@@ -32,7 +26,14 @@ export function Penutup() {
       <motion.div className="penutup-logo" style={{ y: logo }}>
         <Tiga isi="penutup" pose="sorak" />
       </motion.div>
-      <p className="penutup-kaki">SAVIRA masih dibangun. Materinya belum diperiksa guru, jadi jangan dipakai sebagai acuan ujian.</p>
+      <div className="penutup-kaki">
+        <p>SAVIRA masih dibangun. Materinya belum diperiksa guru, jadi jangan dipakai sebagai acuan ujian.</p>
+        <nav aria-label="Tentang SAVIRA">
+          <a href="/tentang.html#vira">Cara kerja Vira</a>
+          <a href="/tentang.html#privasi">Privasi</a>
+          <a href="/tentang.html#kredit">Kredit</a>
+        </nav>
+      </div>
     </footer>
   )
 }

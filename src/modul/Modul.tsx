@@ -1,16 +1,19 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowDown, faArrowRight, faBars, faCircle, faCircleCheck, faCircleXmark, faCube, faHand, faLightbulb, faMoon, faPenToSquare, faSun } from '@fortawesome/free-solid-svg-icons'
+import { faArrowDown, faArrowRight, faBars, faCircle, faCircleCheck, faCircleXmark, faCommentDots, faCube, faHand, faLightbulb, faMoon, faPenToSquare, faSun } from '@fortawesome/free-solid-svg-icons'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
-import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { Suspense, lazy, memo, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Tombol } from '../beranda/komponen.tsx'
 import { useGulirHalus, useTema } from '../beranda/gerak.tsx'
 import { Tiga } from '../beranda/Tiga.tsx'
+import { bukaVira, catatUji } from '../vira/obrolan.ts'
 import type { Atur, Bagian, Blok, Modul } from './jenis.ts'
 import type { Lab } from './lab.ts'
 import { TINGKAT, baca, catatJawaban, simpan, tingkat, type Catatan, type Kemajuan } from './kemajuan.ts'
 import { Model } from './Model.tsx'
 import { SoalKartu, Susun } from './Soal.tsx'
 import { KartuIstilah, Kaya, Rumus } from './teks.tsx'
+
+const ViraMelayang = lazy(() => import('../vira/ViraMelayang.tsx'))
 
 const lihatHash = (f: () => void) => {
   window.addEventListener('hashchange', f)
@@ -34,6 +37,8 @@ export function HalamanModul({ modul, lab }: { modul: Modul; lab: Lab }) {
   const [k, setK] = useState(() => baca(modul.id))
   const isi = useRef<HTMLElement>(null)
   const pertama = useRef(true)
+  /** Uji akhir sedang dikerjakan: Vira tidak bisa ditanya dulu. */
+  const [ujian, setUjian] = useState(false)
   useGulirHalus(false)
   // Kemajuan permainan ditulis oleh halamannya sendiri, jadi jangan ditimpa dengan salinan lama.
   useEffect(() => simpan(modul.id, { ...k, jelajah: baca(modul.id).jelajah }), [modul.id, k])
@@ -57,6 +62,7 @@ export function HalamanModul({ modul, lab }: { modul: Modul; lab: Lab }) {
 
   const onCatat = useCallback((id: string, ubah: (c: Catatan) => Catatan) => setK((l) => ({ ...l, bagian: { ...l.bagian, [id]: ubah(l.bagian[id] ?? {}) } })), [])
   const umum = { modul, lab, k, onCatat }
+  const b = modul.bagian[nomor]
 
   return (
     <MotionConfig reducedMotion="user">
@@ -88,8 +94,13 @@ export function HalamanModul({ modul, lab }: { modul: Modul; lab: Lab }) {
           </button>
         </nav>
         <main ref={isi} key={di} className="m-isi">
-          {nomor >= 0 ? <HalamanBagian {...umum} b={modul.bagian[nomor]} nomor={nomor} /> : di === 'uji' ? <Uji {...umum} onNilai={(uji) => setK((l) => ({ ...l, uji }))} /> : di === 'rangkuman' ? <Rangkuman {...umum} /> : <Sampul {...umum} />}
+          {b ? <HalamanBagian {...umum} b={b} nomor={nomor} /> : di === 'uji' ? <Uji {...umum} onNilai={(uji) => setK((l) => ({ ...l, uji }))} onAktif={setUjian} /> : di === 'rangkuman' ? <Rangkuman {...umum} /> : <Sampul {...umum} />}
         </main>
+        {!ujian && (
+          <Suspense>
+            <ViraMelayang modul={modul.id} judul={modul.judul} bagian={b} mulai={b ? [b.tanya, `Jelaskan ${b.judul}`, `Apa yang sering keliru tentang ${b.judul}?`] : modul.bagian.slice(0, 3).map((x) => x.tanya)} />
+          </Suspense>
+        )}
       </KartuIstilah>
     </MotionConfig>
   )
@@ -340,7 +351,7 @@ function KuisBagian({ b, onJawab }: { b: Bagian; onJawab: (id: string, tepat: bo
 
 // ---------------------------------------------------------------- Penjelasan
 /** Menggerakkan model saat isinya melintasi garis baca. */
-function Ikuti({ atur, onIkuti, kini, className = '', children }: { atur?: Atur; onIkuti: (a: Atur) => void; kini: Atur | null; className?: string; children: ReactNode }) {
+function Ikuti({ atur, onIkuti, kini, nama, className = '', children }: { atur?: Atur; onIkuti: (a: Atur) => void; kini: Atur | null; /** Yang ditanyakan ke Vira dari sini. */ nama?: string; className?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!atur) return
@@ -353,14 +364,24 @@ function Ikuti({ atur, onIkuti, kini, className = '', children }: { atur?: Atur;
   return (
     <div ref={ref} className={`${className} ${atur && kini === atur ? 'kini' : ''}`}>
       {children}
-      {atur && (
-        <button type="button" className="m-lihat" onClick={() => onIkuti(atur)}>
-          <FontAwesomeIcon icon={faCube} aria-hidden /> Lihat di model
-        </button>
+      {(atur || nama) && (
+        <p className="m-lanjut">
+          {atur && (
+            <button type="button" className="m-lihat" onClick={() => onIkuti(atur)}>
+              <FontAwesomeIcon icon={faCube} aria-hidden /> Lihat di model
+            </button>
+          )}
+          {nama && <TanyaVira nama={nama} />}
+        </p>
       )}
     </div>
   )
 }
+const TanyaVira = ({ nama }: { nama: string }) => (
+  <button type="button" className="m-lihat" onClick={() => bukaVira({ hotspot: nama })} aria-label={`Tanya Vira tentang ${nama}`}>
+    <FontAwesomeIcon icon={faCommentDots} aria-hidden /> Tanya Vira
+  </button>
+)
 
 type BlokProps = { x: Blok; kini: Atur | null; lab: Lab; onIkuti: (a: Atur) => void }
 /** Diingat, supaya bacaan tidak ikut digambar ulang di setiap bingkai gerak model. */
@@ -369,7 +390,7 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
   switch (x.jenis) {
     case 'teks':
       return (
-        <Ikuti {...ikut} atur={x.atur} className="m-blok">
+        <Ikuti {...ikut} atur={x.atur} nama={x.judul} className="m-blok">
           {x.judul && <h3>{x.judul}</h3>}
           {x.isi.map((p) => (
             <p key={p}>
@@ -384,7 +405,7 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
           <h3>{x.judul}</h3>
           {x.pengantar && <p>{x.pengantar}</p>}
           {x.butir.map((f) => (
-            <Ikuti key={f.nama} {...ikut} atur={f.atur} className="m-fase">
+            <Ikuti key={f.nama} {...ikut} atur={f.atur} nama={f.nama} className="m-fase">
               <h4>{f.nama}</h4>
               <p>
                 <Kaya isi={f.isi} />
@@ -404,7 +425,7 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
       )
     case 'daftar':
       return (
-        <Ikuti {...ikut} atur={x.atur} className="m-blok">
+        <Ikuti {...ikut} atur={x.atur} nama={x.judul} className="m-blok">
           <h3>{x.judul}</h3>
           {x.pengantar && <p>{x.pengantar}</p>}
           <dl>
@@ -444,11 +465,12 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
               </tbody>
             </table>
           </div>
+          <TanyaVira nama={x.judul} />
         </section>
       )
     case 'rumus':
       return (
-        <Ikuti {...ikut} atur={x.atur} className="m-blok">
+        <Ikuti {...ikut} atur={x.atur} nama={x.judul} className="m-blok">
           <h3>{x.judul}</h3>
           {x.pengantar && (
             <p>
@@ -477,7 +499,7 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
       )
     case 'contoh':
       return (
-        <Ikuti {...ikut} atur={x.atur} className="m-contoh">
+        <Ikuti {...ikut} atur={x.atur} nama={x.judul} className="m-contoh">
           <h3>
             <FontAwesomeIcon icon={faPenToSquare} aria-hidden /> {x.judul}
           </h3>
@@ -543,11 +565,24 @@ const BlokIsi = memo(function BlokIsi({ x, kini, lab, onIkuti }: BlokProps) {
 })
 
 // ---------------------------------------------------------------- Uji akhir
-function Uji({ modul, onCatat, onNilai }: Umum & { onNilai: (n: { benar: number; dari: number }) => void }) {
+function Uji({ modul, onCatat, onNilai, onAktif }: Umum & { onNilai: (n: { benar: number; dari: number }) => void; onAktif: (ya: boolean) => void }) {
   const [ke, setKe] = useState(0)
   const [hasil, setHasil] = useState<boolean[]>([])
   const dari = modul.uji.length
   const benar = hasil.filter(Boolean).length
+  const berjalan = ke < dari
+  useEffect(() => {
+    if (!berjalan) return
+    const selesai = () => catatUji(false)
+    catatUji(true)
+    onAktif(true)
+    window.addEventListener('pagehide', selesai)
+    return () => {
+      window.removeEventListener('pagehide', selesai)
+      selesai()
+      onAktif(false)
+    }
+  }, [berjalan, onAktif])
   if (ke === dari) {
     const ulang = modul.bagian.filter((b) => modul.uji.some((s, i) => s.bagian === b.id && !hasil[i]))
     return (
@@ -567,6 +602,24 @@ function Uji({ modul, onCatat, onNilai }: Umum & { onNilai: (n: { benar: number;
               </li>
             ))}
           </ul>
+          {benar < dari && (
+            <details className="m-bahas">
+              <summary>Bahas soal yang keliru dengan Vira</summary>
+              <ul>
+                {modul.uji.map(
+                  (s, i) =>
+                    !hasil[i] && (
+                      <li key={s.tanya}>
+                        <span>{s.tanya}</span>
+                        <button type="button" className="m-lihat" onClick={() => bukaVira({ pesan: `Di uji akhir aku keliru di soal ini: "${s.tanya}" Bantu aku memahami konsepnya.` })}>
+                          <FontAwesomeIcon icon={faCommentDots} aria-hidden /> Bahas soal ini
+                        </button>
+                      </li>
+                    ),
+                )}
+              </ul>
+            </details>
+          )}
           <div className="aksi">
             <a className="tombol utama" href="#rangkuman">
               Lihat rangkuman
@@ -589,6 +642,7 @@ function Uji({ modul, onCatat, onNilai }: Umum & { onNilai: (n: { benar: number;
   return (
     <section className="m-uji">
       <h1 tabIndex={-1}>Uji akhir</h1>
+      <p className="m-uji-ket">Satu kesempatan tiap soal. Vira belum bisa ditanya sampai kamu selesai, lalu kalian bisa membahasnya bersama.</p>
       <SoalKartu
         key={ke}
         s={s}

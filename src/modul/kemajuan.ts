@@ -47,7 +47,17 @@ export function simpan(modul: string, k: Kemajuan) {
 }
 
 /** Banyaknya lampu yang menyala penuh di sebuah modul. */
-export const nyala = (modul: string) => Object.values(baca(modul).bagian).filter((c) => tingkat(c) >= 2).length
+export const nyala = (k: Kemajuan) => Object.values(k.bagian).filter((c) => tingkat(c) >= 2).length
+
+type Diikuti = { id: string; judul: string; bagian: { id: string; judul: string }[]; k: Kemajuan }
+/** Tempat melanjutkan belajar: modul yang sudah dimulai dan paling dekat ke selesai. Null kalau belum ada yang dimulai atau semuanya sudah beres. */
+export function lanjutkan(modul: Diikuti[]): { judul: string; alamat: string } | null {
+  const belum = modul.filter((m) => Object.keys(m.k.bagian).length && (nyala(m.k) < m.bagian.length || !m.k.uji))
+  const m = belum.sort((a, b) => nyala(b.k) - nyala(a.k))[0]
+  if (!m) return null
+  const b = m.bagian.find((x) => tingkat(m.k.bagian[x.id]) < 2)
+  return { judul: b?.judul ?? `Uji akhir ${m.judul}`, alamat: `/${m.id}.html#${b?.id ?? 'uji'}` }
+}
 
 /** Mengacak dengan urutan yang selalu sama, dan tidak pernah kebetulan sudah benar. */
 export function acak<T>(asal: readonly T[], benih: number): T[] {

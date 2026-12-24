@@ -1,18 +1,29 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PETA } from '../materi/peta.ts'
-import { MODUL as bentukMolekul } from './bentuk-molekul/isi.ts'
-import { MODUL as induksiMagnet } from './induksi-magnet/isi.ts'
-import type { Modul, Soal } from './jenis.ts'
-import { MODUL as pembelahanSel } from './pembelahan-sel/isi.ts'
-
-const SEMUA: Modul[] = [pembelahanSel, induksiMagnet, bentukMolekul]
+import type { Soal } from './jenis.ts'
+import { DAFTAR } from './daftar.ts'
+import { SEMUA } from './semua.ts'
 
 /** Semua teks di dalam data, beserta jalurnya. */
 function* teks(x: unknown, jalur = ''): Generator<[string, string]> {
   if (typeof x === 'string') yield [jalur, x]
   else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) yield* teks(v, `${jalur}.${k}`)
 }
+
+test('ringkasan di halaman depan sama dengan modul aslinya', () => {
+  assert.deepEqual(
+    DAFTAR,
+    SEMUA.map(({ id, simbol, judul, subjek, bagian, jelajah: j }) => ({
+      id,
+      simbol,
+      judul,
+      subjek,
+      bagian: bagian.map((b) => ({ id: b.id, judul: b.judul })),
+      permainan: { judul: j!.judul, alamat: j!.alamat, gambar: j!.gambar, ruang: j!.ruang },
+    })),
+  )
+})
 
 for (const m of SEMUA) {
   const soal: Soal[] = [...m.bagian.flatMap((b) => b.soal), ...m.uji]

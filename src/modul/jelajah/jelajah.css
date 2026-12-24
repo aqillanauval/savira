@@ -174,13 +174,9 @@
   margin: 0;
   padding: 0;
 }
-.j-bar > :nth-last-child(2):not(p),
-.j-bar > p:nth-last-child(2) + .tema,
-.j-bar > .j-keluar:nth-last-child(2) + .tema {
-  margin-left: auto;
-}
-.j-bar > .j-keluar:nth-last-child(2) {
-  margin-left: 0;
+.j-bar > p,
+.j-bar > .j-keluar:not(:has(+ p)) {
+  margin-right: auto;
 }
 .j :is(button, a, summary).j-disorot {
   outline: 4px solid var(--aksen);

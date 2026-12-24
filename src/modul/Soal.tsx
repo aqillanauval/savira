@@ -1,9 +1,10 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowRight, faCheck, faLightbulb, faLock, faRotateLeft } from '@fortawesome/free-solid-svg-icons'
+import { faArrowRight, faCheck, faCommentDots, faLightbulb, faLock, faRotateLeft } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'motion/react'
 import { useId, useState } from 'react'
 import { Opsi, Tombol } from '../beranda/komponen.tsx'
 import { Tiga } from '../beranda/Tiga.tsx'
+import { bukaVira } from '../vira/obrolan.ts'
 import type { Soal, Susunan } from './jenis.ts'
 import { acak } from './kemajuan.ts'
 import { Kaya } from './teks.tsx'
@@ -99,6 +100,11 @@ export function SoalKartu({ s, judul, ke, dari, sekali = false, lanjut, onJawab,
                 >
                   <FontAwesomeIcon icon={faLightbulb} aria-hidden /> Petunjuk
                 </Tombol>
+                {bicara === 'hasil' && !sekali && (
+                  <Tombol jenis="kaca" onClick={() => bukaVira({ pesan: `Untuk soal "${s.tanya}" aku menjawab "${s.opsi[akhir!].teks}", tetapi belum tepat. Bantu aku menemukan bagian yang keliru.` })}>
+                    <FontAwesomeIcon icon={faCommentDots} aria-hidden /> Tanya Vira
+                  </Tombol>
+                )}
               </>
             )}
           </div>

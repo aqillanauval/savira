@@ -95,6 +95,8 @@ export type Permainan = {
   judul: string
   cerita: string
   mulai: string
+  /** Pertanyaan pembuka di panel Vira. */
+  tanya: string[]
   ruang: RuangMain[]
   ruang3d: () => Promise<{ buatRuang: (id: string, alat: Alat, untuk?: string) => Ruang }>
   /** Layar penutup. `ingat`: ruang yang gerakannya diulang di sana. */

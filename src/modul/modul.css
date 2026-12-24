@@ -820,6 +820,34 @@ main.m-isi {
   font-weight: 700;
   cursor: pointer;
 }
+.m-lanjut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.m-uji-ket {
+  max-width: 62ch;
+  margin-top: 14px;
+  color: var(--text-redup);
+}
+.m-bahas {
+  max-width: 62ch;
+  margin-bottom: 24px;
+}
+.m-bahas summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.m-bahas li {
+  padding: 12px 0 4px;
+  border-top: 2px dashed color-mix(in srgb, var(--outline) 34%, transparent);
+}
+.m-bahas li span {
+  display: block;
+}
 .m-lihat:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1009,9 +1037,6 @@ main.m-isi {
   background: var(--kuning);
   color: var(--ink);
   font-weight: 700;
-}
-.m-contoh .m-lihat {
-  display: block;
 }
 
 /* Alat kecil */
@@ -1651,34 +1676,6 @@ main.m-isi {
   gap: 4px 16px;
   margin-top: 12px;
 }
-.m-soal {
-  margin-top: 28px;
-}
-.m-soal .kuis-bar {
-  grid-template-columns: 1fr auto;
-}
-.m-tanya {
-  max-width: 40ch;
-  margin: 32px 0 26px;
-  font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
-  font-weight: 800;
-  line-height: 1.3;
-}
-.m-soal .opsi-kartu {
-  min-height: 84px;
-  font-size: 1.125rem;
-  line-height: 1.35;
-}
-.m-soal .kuis-kaki {
-  grid-template-columns: 170px 1fr;
-}
-.m-soal .kuis-vira {
-  height: 206px;
-}
-.m-kunci {
-  margin-top: 8px;
-  font-weight: 700;
-}
 .m-tamat {
   display: flex;
   flex-wrap: wrap;
@@ -1954,22 +1951,6 @@ main.m-isi {
   }
   .m-alat {
     padding: 14px 12px;
-  }
-  .m-soal .kuis-kaki {
-    grid-template-columns: 96px 1fr;
-  }
-  .m-soal .kuis-vira {
-    height: 126px;
-  }
-  .m-soal .kuis-progres {
-    grid-column: auto;
-    grid-row: auto;
-    min-width: 0;
-  }
-  .m-soal .opsi-kartu {
-    gap: 14px;
-    padding: 12px 14px;
-    font-size: 1rem;
   }
   .m-potong {
     font-size: 1rem;

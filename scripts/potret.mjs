@@ -1,5 +1,6 @@
 // Memotret model 3D menjadi gambar di public/brand: gambar cadangan, logo navigasi, dan ikon.
 // Jalankan setelah mengubah model: npm run dev, lalu di terminal lain: npm run potret
+// Hanya gambar pratinjau tautan (pembuka halaman depan): npm run potret -- pratinjau
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -75,15 +76,25 @@ try {
     tunggu.get(d.id)?.(d.result)
   }
   const kirim = (method, params) => new Promise((r) => (tunggu.set(++id, r), ws.send(JSON.stringify({ id, method, params }))))
-  await kirim('Emulation.setDeviceMetricsOverride', { width: 1300, height: 1400, deviceScaleFactor: 1.5, mobile: false })
-  await kirim('Page.navigate', { url: `${ASAL}/gaya.html` })
-  await tidur(2500)
-  const r = await kirim('Runtime.evaluate', { expression: `(${potret})()`, awaitPromise: true, returnByValue: true })
-  if (!r.result?.value) throw new Error(JSON.stringify(r.exceptionDetails ?? r))
-  for (const [nama, isi] of Object.entries(r.result.value)) {
+  const tulis = (nama, isi) => {
     writeFileSync(new URL(`../public/brand/${nama}`, import.meta.url), Buffer.from(isi, 'base64'))
     console.log(nama, Math.round((isi.length * 0.75) / 1024), 'KB')
   }
+  if (process.argv[2] !== 'pratinjau') {
+    await kirim('Emulation.setDeviceMetricsOverride', { width: 1300, height: 1400, deviceScaleFactor: 1.5, mobile: false })
+    await kirim('Page.navigate', { url: `${ASAL}/gaya.html` })
+    await tidur(2500)
+    const r = await kirim('Runtime.evaluate', { expression: `(${potret})()`, awaitPromise: true, returnByValue: true })
+    if (!r.result?.value) throw new Error(JSON.stringify(r.exceptionDetails ?? r))
+    for (const [nama, isi] of Object.entries(r.result.value)) tulis(nama, isi)
+  }
+  await kirim('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false })
+  await kirim('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] })
+  await kirim('Page.navigate', { url: ASAL })
+  await tidur(5000)
+  await kirim('Runtime.evaluate', { expression: `document.head.append(Object.assign(document.createElement('style'), { textContent: '.nav, .hero-aksi, .pemilih, .penggaris, .kata-vira, .hero-petunjuk, .sel-label { display: none !important } ::-webkit-scrollbar { display: none }' }))` })
+  await tidur(500)
+  tulis('pratinjau.jpg', (await kirim('Page.captureScreenshot', { format: 'jpeg', quality: 86 })).data)
 } finally {
   chrome.kill()
   await tidur(500)

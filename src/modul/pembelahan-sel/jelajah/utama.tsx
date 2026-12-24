@@ -15,6 +15,7 @@ const permainan: Permainan = {
   judul: 'Jelajah Sel',
   cerita: 'Kulitmu lecet. Untuk menutup lukanya, satu sel harus menjadi dua. Masuk ke dalamnya, kenali isinya, lalu bantu sel itu membelah.',
   mulai: 'Mulai menjelajah',
+  tanya: ['Kenapa DNA harus disalin dulu?', 'Apa itu kromatid saudara?', 'Apa yang terjadi saat metafase?'],
   ruang: RUANG,
   ruang3d: () => import('./ruang.ts'),
   tutup: {

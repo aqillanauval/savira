@@ -1,0 +1,49 @@
+import type { Modul } from './jenis.ts'
+
+/** Ringkasan modul yang sudah jadi, untuk halaman depan yang tidak perlu memuat seluruh materinya. Dicocokkan dengan modul aslinya di isi.test.ts. */
+export type Ringkas = Pick<Modul, 'id' | 'simbol' | 'judul' | 'subjek'> & { bagian: { id: string; judul: string }[]; permainan: Pick<NonNullable<Modul['jelajah']>, 'judul' | 'alamat' | 'gambar' | 'ruang'> }
+
+export const DAFTAR: Ringkas[] = [
+  {
+    id: 'pembelahan-sel',
+    simbol: 'Pm',
+    judul: 'Pembelahan sel',
+    subjek: 'biologi',
+    bagian: [
+      { id: 'kromosom', judul: 'Kromosom, kemasan DNA' },
+      { id: 'mitosis', judul: 'Mitosis, satu jadi dua' },
+      { id: 'meiosis', judul: 'Meiosis, kromatid atau homolog?' },
+      { id: 'variasi', judul: 'Pindah silang, asal keberagaman' },
+      { id: 'hasil', judul: 'Hasil akhir, dua atau empat sel' },
+    ],
+    permainan: { judul: 'Jelajah Sel', alamat: '/jelajah-sel.html', gambar: '/brand/jelajah-sel.webp', ruang: 4 },
+  },
+  {
+    id: 'induksi-magnet',
+    simbol: 'Im',
+    judul: 'Induksi magnet',
+    subjek: 'fisika',
+    bagian: [
+      { id: 'fluks', judul: 'Fluks magnet' },
+      { id: 'faraday', judul: 'Hukum Faraday' },
+      { id: 'lenz', judul: 'Hukum Lenz' },
+      { id: 'generator', judul: 'Generator' },
+      { id: 'trafo', judul: 'Transformator' },
+    ],
+    permainan: { judul: 'Nyalakan Kota', alamat: '/nyalakan-kota.html', gambar: '/brand/nyalakan-kota.webp', ruang: 5 },
+  },
+  {
+    id: 'bentuk-molekul',
+    simbol: 'Gm',
+    judul: 'Bentuk molekul',
+    subjek: 'kimia',
+    bagian: [
+      { id: 'domain', judul: 'Domain elektron' },
+      { id: 'bebas', judul: 'Pasangan bebas' },
+      { id: 'bentuk', judul: 'Bentuk molekul' },
+      { id: 'sudut', judul: 'Sudut ikatan' },
+      { id: 'polar', judul: 'Kepolaran' },
+    ],
+    permainan: { judul: 'Rakit Molekul', alamat: '/rakit-molekul.html', gambar: '/brand/rakit-molekul.webp', ruang: 5 },
+  },
+]

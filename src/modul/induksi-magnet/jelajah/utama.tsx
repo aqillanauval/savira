@@ -14,6 +14,7 @@ const permainan: Permainan = {
   judul: 'Nyalakan Kota',
   cerita: 'Badai memadamkan satu kota. Masuk ke medan magnet, hasilkan listrik dengan tanganmu sendiri, lalu antar sampai ke rumah terakhir.',
   mulai: 'Mulai menyalakan',
+  tanya: ['Kenapa lampunya mati saat magnetnya diam?', 'Apa itu fluks magnet?', 'Kenapa tegangan dinaikkan sebelum dikirim jauh?'],
   ruang: RUANG,
   ruang3d: () => import('./ruang.ts'),
   tutup: {

@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars, faMoon, faSun } from '@fortawesome/free-solid-svg-icons'
-import { MotionConfig, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { MotionConfig, inView, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Subjek } from '../materi/peta.ts'
 import { PETA, jumlah } from '../materi/peta.ts'
 import { Gestur } from './Gestur.tsx'
@@ -10,12 +10,20 @@ import { Selam } from './Selam.tsx'
 import { TabelMateri } from './TabelMateri.tsx'
 import { Lapis, useGulirHalus, useTema } from './gerak.tsx'
 import { Tiga } from './Tiga.tsx'
-import { nyala } from '../modul/kemajuan.ts'
-import { Kuis, PanelVira, Peringkat, PintuLab } from './komponen.tsx'
+import { DAFTAR } from '../modul/daftar.ts'
+import { baca, lanjutkan, nyala } from '../modul/kemajuan.ts'
+import { Kemajuanmu } from './Kemajuanmu.tsx'
+import { PintuLab } from './komponen.tsx'
+import { Permainan } from './Permainan.tsx'
+import { TanyaJawab } from './TanyaJawab.tsx'
+import { PanelVira } from './TanyaVira.tsx'
+
+const ContohKuis = lazy(() => import('./ContohKuis.tsx'))
 
 const BAGIAN = [
   ['lab', 'Lab'],
   ['gestur', 'Gestur'],
+  ['permainan', 'Permainan'],
   ['materi', 'Materi'],
   ['kuis', 'Kuis'],
   ['vira', 'Tanya Vira'],
@@ -71,18 +79,41 @@ function Navigasi({ gelap, onGelap }: { gelap: boolean; onGelap: () => void }) {
   )
 }
 
-const bacaLampu = () => ({ biologi: nyala('pembelahan-sel'), fisika: nyala('induksi-magnet'), kimia: nyala('bentuk-molekul') })
+const ISI_PINTU: Record<Subjek, [nama: string, rentang: string]> = {
+  biologi: ['Biologi', 'dari virus sampai evolusi'],
+  fisika: ['Fisika', 'dari vektor sampai relativitas'],
+  kimia: ['Kimia', 'dari atom sampai polimer'],
+}
+const JARAK = [10, -60, -130]
+const bacaModul = () => DAFTAR.map((m) => ({ ...m, k: baca(m.id) }))
+
+/** Soalnya dimuat saat siswa mendekat, karena membawa seluruh isi modul. */
+function KuisDekat() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [dekat, setDekat] = useState(false)
+  useEffect(() => inView(ref.current!, () => setDekat(true), { margin: '900px' }), [])
+  return (
+    <div ref={ref} className="kuis-tempat">
+      {dekat && (
+        <Suspense>
+          <ContohKuis />
+        </Suspense>
+      )}
+    </div>
+  )
+}
 
 export function Beranda() {
   const [gelap, balikTema] = useTema()
   const [mapel, setMapel] = useState<Subjek | null>(null)
-  const [lampu, setLampu] = useState(bacaLampu)
+  const [modul, setModul] = useState(bacaModul)
+  const lanjut = lanjutkan(modul)
   useGulirHalus()
   // Tombol kembali bisa menampilkan halaman yang tersimpan, jadi lampunya dibaca ulang.
   useEffect(() => {
-    const baca = () => setLampu(bacaLampu())
-    window.addEventListener('pageshow', baca)
-    return () => window.removeEventListener('pageshow', baca)
+    const lagi = () => setModul(bacaModul())
+    window.addEventListener('pageshow', lagi)
+    return () => window.removeEventListener('pageshow', lagi)
   }, [])
 
   return (
@@ -91,7 +122,7 @@ export function Beranda() {
         Lewati pembuka
       </a>
       <Navigasi gelap={gelap} onGelap={balikTema} />
-      <Selam gelap={gelap} />
+      <Selam gelap={gelap} lanjut={lanjut} />
       <div className="permukaan">
         <main className="lembar">
           <section id="lab" className="blok">
@@ -101,22 +132,23 @@ export function Beranda() {
             <h2>Tiga lab untuk seluruh IPA SMA</h2>
             <p className="pengantar">Setiap konsep yang kamu kuasai menyalakan satu lampu, sampai seluruh kampus terang.</p>
             <div className="pintu-baris">
-              <Lapis jarak={10}>
-                <PintuLab subjek="biologi" nama="Biologi" isi={`${jumlah('biologi')} topik, dari virus sampai evolusi`} modul="pembelahan sel" nyala={lampu.biologi} mulai="/pembelahan-sel.html" onLihat={() => setMapel('biologi')} />
-              </Lapis>
-              <Lapis jarak={-60}>
-                <PintuLab subjek="fisika" nama="Fisika" isi={`${jumlah('fisika')} topik, dari vektor sampai relativitas`} modul="induksi magnet" nyala={lampu.fisika} mulai="/induksi-magnet.html" onLihat={() => setMapel('fisika')} />
-              </Lapis>
-              <Lapis jarak={-130}>
-                <PintuLab subjek="kimia" nama="Kimia" isi={`${jumlah('kimia')} topik, dari atom sampai polimer`} modul="bentuk molekul" nyala={lampu.kimia} mulai="/bentuk-molekul.html" onLihat={() => setMapel('kimia')} />
-              </Lapis>
+              {modul.map((m, i) => {
+                const [nama, rentang] = ISI_PINTU[m.subjek]
+                return (
+                  <Lapis key={m.id} jarak={JARAK[i]}>
+                    <PintuLab subjek={m.subjek} nama={nama} isi={`${jumlah(m.subjek)} topik, ${rentang}`} modul={m.judul.toLowerCase()} nyala={nyala(m.k)} mulai={`/${m.id}.html`} onLihat={() => setMapel(m.subjek)} />
+                  </Lapis>
+                )
+              })}
             </div>
           </section>
 
           <Gestur />
 
+          <Permainan modul={modul} />
+
           <section id="materi" className="blok">
-            <Lapis jarak={170} putar={-12} className="hias hias-materi">
+            <Lapis jarak={50} putar={-12} className="hias hias-materi">
               <Tiga isi="magnet" />
             </Lapis>
             <h2>Tabel periodik materi</h2>
@@ -126,24 +158,26 @@ export function Beranda() {
 
           <section id="kuis" className="blok">
             <h2>Kuis yang menjelaskan alasannya</h2>
-            <p className="pengantar">Pilih jawaban, lalu kunci. Jawaban yang keliru pun mendapat penjelasan.</p>
+            <p className="pengantar">Tidak ada batas waktu. Jawaban yang keliru pun mendapat penjelasan, lalu kamu boleh mencoba lagi.</p>
             <Tegak>
-              <Kuis />
+              <KuisDekat />
             </Tegak>
           </section>
 
           <section id="vira" className="blok">
             <h2>Bingung? Tanya Vira</h2>
-            <p className="pengantar">Vira memancingmu berpikir dulu sebelum memberi jawaban.</p>
+            <p className="pengantar">Dari istilah sampai rumus. Vira menuntunmu selangkah demi selangkah.</p>
             <div className="dua">
               <Lapis jarak={-24}>
                 <PanelVira />
               </Lapis>
               <Lapis jarak={46}>
-                <Peringkat />
+                <Kemajuanmu modul={modul} lanjut={lanjut} />
               </Lapis>
             </div>
           </section>
+
+          <TanyaJawab />
         </main>
         <Penutup />
       </div>

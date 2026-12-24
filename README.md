@@ -1,8 +1,8 @@
 # SAVIRA
 
-Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel, Nyalakan Kota, dan Rakit Molekul juga bisa dikendalikan dengan gerakan tangan di depan kamera.
+Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel, Nyalakan Kota, dan Rakit Molekul juga bisa dikendalikan dengan gerakan tangan di depan kamera. Siswa yang bingung bisa bertanya ke Vira, tutor AI yang menjawab dengan bahan dari modul yang sedang dibuka.
 
-**Status:** Fase 1. Tiga modul pertama sudah bisa dipelajari: pembelahan sel, induksi magnet, dan bentuk molekul. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya.
+**Status:** Fase 1. Tiga modul pertama sudah bisa dipelajari: pembelahan sel, induksi magnet, dan bentuk molekul. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah dibuat, tetapi belum pernah dijalankan dengan Gemini sungguhan.
 
 ## Menjalankan
 
@@ -22,10 +22,29 @@ npm run dev
 | `http://localhost:5173/nyalakan-kota.html` | Permainan Nyalakan Kota, bagian dari modul induksi magnet |
 | `http://localhost:5173/bentuk-molekul.html` | Modul bentuk molekul |
 | `http://localhost:5173/rakit-molekul.html` | Permainan Rakit Molekul, bagian dari modul bentuk molekul |
-| `http://localhost:5173/gaya.html` | Warna, huruf, loader, dan lencana |
-| `http://localhost:5173/spike-gestur.html` | Percobaan cubit dan geser |
+| `http://localhost:5173/tentang.html` | Cara kerja Vira, privasi, dan kredit |
+| `http://localhost:5173/gaya.html` | Warna, huruf, loader, dan lencana (hanya untuk pengembangan, tidak ikut dibangun) |
+| `http://localhost:5173/spike-gestur.html` | Percobaan cubit dan geser (hanya untuk pengembangan) |
 
 Setelah mengubah model 3D, perbarui gambar diamnya selagi `npm run dev` berjalan: `npm run potret`.
+
+## Menyalakan AI Vira
+
+Tanpa kunci, Vira mengutip materi SAVIRA dan semua fitur lain tetap berjalan. Untuk menyalakan Gemini:
+
+1. Salin [.env.example](.env.example) menjadi `.env`, lalu isi `GEMINI_API_KEY`.
+2. Jalankan ulang `npm run dev`.
+3. Jalankan `npm run uji-vira`, lalu baca kedelapan jawabannya. Isinya kasus wajib dari Bagian 10 master prompt.
+
+Di Vercel, isi nama yang sama di Settings, Environment Variables. Kuncinya hanya dibaca server. **Baca dulu batas umur Gemini di [docs/konsep.md](docs/konsep.md) bagian 7.1 sebelum membukanya untuk siswa.**
+
+| Bagian | Berkas |
+| --- | --- |
+| Aturan bicara Vira dan jawaban tetapnya | [server/naskah.ts](server/naskah.ts) |
+| Penyaring data pribadi, bahaya, dan kunci jawaban | [server/saring.ts](server/saring.ts) |
+| Penyedia AI. Untuk menggantinya, cukup berkas ini | [server/gemini.ts](server/gemini.ts) |
+| Pencarian materi dan jawaban tanpa AI | [src/vira/materi.ts](src/vira/materi.ts), [src/vira/cadangan.ts](src/vira/cadangan.ts) |
+| Kepala keamanan situs | [vercel.json](vercel.json) |
 
 ## Memeriksa
 
@@ -39,8 +58,8 @@ npm run build
 
 1. Tulis isinya mengikuti [jenis.ts](src/modul/jenis.ts). Contoh lengkapnya [pembelahan-sel/isi.ts](src/modul/pembelahan-sel/isi.ts).
 2. Buat model 3D, kendali, dan alat kecilnya, lalu gabungkan di `utama.tsx` sebagai `Lab`.
-3. Tambah berkas HTML-nya di [vite.config.ts](vite.config.ts), simbolnya di `HALAMAN` ([TabelMateri.tsx](src/beranda/TabelMateri.tsx)), dan tautannya di kartu lab ([Beranda.tsx](src/beranda/Beranda.tsx)).
-4. Daftarkan isinya di [isi.test.ts](src/modul/isi.test.ts).
+3. Tambah berkas HTML-nya di [vite.config.ts](vite.config.ts), dan daftarkan di [semua.ts](src/modul/semua.ts) serta ringkasannya di [daftar.ts](src/modul/daftar.ts). Halaman depan, tabel materi, kemajuan, dan Vira membaca dari sana.
+4. Jalankan `npm test`. Isi modul diperiksa otomatis, dan ringkasannya harus sama dengan aslinya.
 
 ### Menambah permainan
 

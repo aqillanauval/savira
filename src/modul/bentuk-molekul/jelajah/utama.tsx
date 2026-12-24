@@ -14,6 +14,7 @@ const permainan: Permainan = {
   judul: 'Rakit Molekul',
   cerita: 'Sepiring sisa gorengan tidak mau bersih dengan air saja. Menyusutlah sampai seukuran molekul, rakit bentuknya dengan tanganmu, lalu kalahkan minyaknya.',
   mulai: 'Mulai merakit',
+  tanya: ['Kenapa elektron saling menolak?', 'Kenapa molekul air bengkok?', 'Kenapa sabun bisa mengangkat minyak?'],
   ruang: RUANG,
   ruang3d: () => import('./ruang.ts'),
   tutup: {

@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHandPointer, faSignal } from '@fortawesome/free-solid-svg-icons'
+import { faHandPointer, faVideo } from '@fortawesome/free-solid-svg-icons'
 import { useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
 import { useRef, useState } from 'react'
 import { Kromosom, RUAS } from './gambar.tsx'
@@ -88,12 +88,12 @@ export function Gestur() {
           </svg>
           <figcaption>
             <span>
-              <FontAwesomeIcon icon={faSignal} aria-hidden /> Pelacakan bagus
+              <FontAwesomeIcon icon={faVideo} aria-hidden /> Peragaan
             </span>
             <span>
               <FontAwesomeIcon icon={faHandPointer} aria-hidden /> {kini.selesai ? 'Terlepas di tempatnya' : STATUS[kini.langkah]}
             </span>
-            <small>Video tidak keluar dari perangkatmu</small>
+            <small>Gambar kamera tidak keluar dari perangkatmu</small>
           </figcaption>
         </figure>
       </div>

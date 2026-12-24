@@ -1,17 +1,20 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowDown, faArrowLeft, faArrowRight, faArrowUp, faCircle, faCircleCheck, faHand, faListCheck, faLocationArrow, faMoon, faRotate, faSun, faVideoSlash } from '@fortawesome/free-solid-svg-icons'
+import { faArrowDown, faArrowLeft, faArrowRight, faArrowUp, faCircle, faCircleCheck, faCommentDots, faHand, faListCheck, faLocationArrow, faMoon, faRotate, faSun, faVideoSlash } from '@fortawesome/free-solid-svg-icons'
 import { animate, motion, useReducedMotion } from 'motion/react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type RefObject, type WheelEvent } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type RefObject, type WheelEvent } from 'react'
 import { useTema } from '../../beranda/gerak.tsx'
 import { Tombol } from '../../beranda/komponen.tsx'
 import type { StatusKamera, Tangan } from '../../engine/pelacak.ts'
 import type { Isyarat } from '../../engine/tangan.ts'
+import { bukaVira } from '../../vira/obrolan.ts'
 import { baca, simpan } from '../kemajuan.ts'
 import { awalMain, cara, dinilai, faseKini, langkahKini, langkahMain, latihan, tahap, tindak as jalankan, tugas, type Kontrol, type MisiProps } from './aturan.ts'
 import type { Dunia } from './dunia.ts'
 import type { Permainan } from './ruang.ts'
 import { GambarTangan } from './GambarTangan.tsx'
 import { DaftarLatihan, KataLatihan, Petunjuk } from './Latihan.tsx'
+
+const ViraMelayang = lazy(() => import('../../vira/ViraMelayang.tsx'))
 
 const STATUS: Record<StatusKamera, string> = {
   izin: 'Izinkan kamera di jendela kecil yang muncul.',
@@ -222,7 +225,8 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
   useEffect(() => {
     if (layar !== 'main') return
     const turun = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return
+      // Huruf yang diketik di panel Vira adalah pertanyaan, bukan kendali permainan.
+      if (e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof Element && e.target.closest('dialog'))) return
       // Spasi dan Enter di atas tombol tetap menekan tombol itu.
       if ((e.code === 'Space' || e.code === 'Enter') && e.target instanceof Element && e.target.closest('button, a, summary')) return
       // Tombol yang ditahan mengirim keydown berulang. Hanya yang pertama yang dihitung.
@@ -286,6 +290,9 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
             <FontAwesomeIcon icon={faHand} aria-hidden /> <span>{kameraMenunggu ? 'Menyiapkan kamera' : 'Pakai tangan'}</span>
           </button>
         )}
+        <button type="button" className="tema j-tanya" onClick={() => bukaVira()} aria-label="Tanya Vira" title="Tanya Vira">
+          <FontAwesomeIcon icon={faCommentDots} aria-hidden />
+        </button>
         <button type="button" className="tema" onClick={balikTema} aria-label={gelap ? 'Pakai kertas terang' : 'Pakai kertas gelap'}>
           <FontAwesomeIcon icon={gelap ? faSun : faMoon} aria-hidden />
         </button>
@@ -375,6 +382,9 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
           {STATUS[status]}
         </p>
       )}
+      <Suspense>
+        <ViraMelayang permainan modul={P.modul} judul={layar === 'main' ? ruang.nama : P.judul} mulai={P.tanya} />
+      </Suspense>
       <div ref={kursor} className="j-kursor" hidden aria-hidden>
         <svg viewBox="0 0 54 54">
           <circle cx="27" cy="27" r="21" />
@@ -415,7 +425,9 @@ function useTangan(dunia: RefObject<Dunia | null>, onIsyarat: (i: Isyarat | null
       onIsyarat(t.ada ? t.isyarat : undefined)
       // Panah penunjuk arah dilewati, supaya tidak menahan tangan yang sedang menunjuk.
       const tombol = t.ada ? (document.elementFromPoint(p.x, p.y)?.closest('button:not(:disabled, .j-panah), a[href], summary') ?? null) : null
-      dunia.current?.tangan(t, p, !!tombol)
+      // Selama panel Vira terbuka, tangan hanya bisa menekan tombol, tidak memegang dunianya.
+      const panel = !!document.querySelector('dialog[open]')
+      dunia.current?.tangan(panel ? { ...t, ada: false } : t, p, !!tombol)
       if (tombol !== l.disorot) {
         l.disorot?.classList.remove('j-disorot')
         tombol?.classList.add('j-disorot')
@@ -423,7 +435,7 @@ function useTangan(dunia: RefObject<Dunia | null>, onIsyarat: (i: Isyarat | null
       }
       if (cubit && !l.cubit && tombol instanceof HTMLElement) tombol.click()
       l.cubit = cubit
-      dunia.current?.arahkan(t.ada && !tombol ? p : null)
+      dunia.current?.arahkan(t.ada && !tombol && !panel ? p : null)
     },
     [dunia, onIsyarat],
   )

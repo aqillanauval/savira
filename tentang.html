@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/ikon-32.png" />
+    <link rel="apple-touch-icon" href="/brand/ikon-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cara kerja Vira, apa yang disimpan SAVIRA, dan siapa saja yang karyanya dipakai." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SAVIRA" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Tentang SAVIRA: Vira, privasi, dan kredit" />
+    <meta property="og:description" content="Cara kerja Vira, apa yang disimpan SAVIRA, dan siapa saja yang karyanya dipakai." />
+    <meta property="og:image" content="%ASAL%/brand/pratinjau.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Tentang SAVIRA: Vira, privasi, dan kredit</title>
+    <script type="module" src="/src/halaman/halaman.ts"></script>
+  </head>
+  <body>
+    <header class="kepala">
+      <a href="/"><img src="/brand/logo.webp" alt="SAVIRA, ke halaman depan" width="107" height="58" /></a>
+      <nav aria-label="Di halaman ini">
+        <a href="#vira">Vira</a>
+        <a href="#privasi">Privasi</a>
+        <a href="#kredit">Kredit</a>
+      </nav>
+    </header>
+    <main class="tentang">
+      <h1>Yang perlu kamu tahu</h1>
+
+      <section id="vira">
+        <h2>Cara kerja Vira</h2>
+        <div>
+          <div class="penting">
+            <h3>Vira bisa keliru</h3>
+            <p>Vira program AI, bukan guru. Periksa jawabannya dengan buku atau gurumu, terutama angka dan rumus.</p>
+          </div>
+          <div>
+            <h3>Siapa yang menjawab</h3>
+            <p>Kalau AI-nya tersambung, pertanyaanmu dijawab Gemini, layanan AI milik Google. Vira memberinya bagian materi SAVIRA yang sesuai supaya jawabannya cocok dengan pelajaranmu. Kalau tidak tersambung, Vira mengutip materi SAVIRA langsung. Tulisan kecil di bawah tiap jawaban menunjukkan asalnya.</p>
+          </div>
+          <div>
+            <h3>Yang dikirim ke Google</h3>
+            <ul>
+              <li>Pertanyaanmu dan paling banyak 10 pesan sebelumnya</li>
+              <li>Modul dan bagian yang sedang kamu buka, serta kelas yang kamu pilih</li>
+            </ul>
+            <p>Kemajuan belajarmu dan gambar kamera tidak ikut dikirim. Alamat email, nomor HP, dan NIK dihapus otomatis bila dikenali, tetapi tetap jangan menulisnya. Tergantung paket layanannya, Google bisa menyimpan pertanyaan, meninjaunya, dan memakainya untuk memperbaiki produknya.</p>
+          </div>
+          <div>
+            <h3>Kalau umurmu di bawah 18 tahun</h3>
+            <p>Pakai Vira dengan sepengetahuan orang tua atau gurumu.</p>
+          </div>
+          <div>
+            <h3>Batasnya</h3>
+            <p>Kamu bisa bertanya 20 kali dalam 10 menit. Selama Uji akhir, Vira tidak bisa ditanya. Setelah selesai, kalian bisa membahas soal yang keliru bersama.</p>
+          </div>
+          <div>
+            <h3>Melaporkan jawaban</h3>
+            <p>Tekan Laporkan di bawah jawaban yang keliru, membingungkan, atau tidak pantas. Pertanyaan dan jawaban itu dikirim ke pengelola SAVIRA. Percakapan yang tidak dilaporkan tidak kami catat.</p>
+          </div>
+          <div>
+            <h3>Kalau kamu sedang merasa berat</h3>
+            <p>Ceritakan ke orang dewasa yang kamu percaya. Dalam keadaan darurat, hubungi 119 lalu tekan 8. Layanan ini milik Kementerian Kesehatan.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="privasi">
+        <h2>Privasi</h2>
+        <div>
+          <div>
+            <h3>Kamera</h3>
+            <p>Kamera hanya menyala setelah kamu menekan tombolnya. Gambarnya dibaca di perangkatmu untuk mengenali letak jari, lalu langsung dibuang. Tidak ada yang direkam atau dikirim. Berkas pengenal tangannya diunduh dari server Google saat kamera pertama kali dinyalakan.</p>
+          </div>
+          <div>
+            <h3>Yang tersimpan di perangkatmu</h3>
+            <ul>
+              <li>Kemajuan belajar, nilai uji akhir, dan ruang permainan yang selesai</li>
+              <li>Pilihan kelas serta kertas terang atau gelap</li>
+              <li>Percakapan dengan Vira, sampai tabnya ditutup</li>
+            </ul>
+            <button type="button" class="tombol kaca" id="hapus-data">Hapus semua dari perangkat ini</button>
+            <p id="hapus-kabar" role="status"></p>
+          </div>
+          <div>
+            <h3>Kuki</h3>
+            <p>Hanya dua, dan keduanya dibuat saat dibutuhkan. Satu berisi nomor acak untuk menghitung batas pertanyaan ke Vira, berlaku 180 hari. Satu lagi menandai bahwa Uji akhir sedang berjalan, berlaku paling lama 1 jam.</p>
+          </div>
+          <div>
+            <h3>Yang tercatat di server</h3>
+            <p>Untuk menjaga layanan, server mencatat waktu bertanya, bagian materinya, dan lama jawabannya, tanpa isi percakapan. Penyedia hosting juga mencatat alamat IP seperti pada situs lain. Tidak ada iklan dan tidak ada pelacak.</p>
+          </div>
+          <div>
+            <h3>Bertanya atau meminta sesuatu dihapus</h3>
+            <p>Tulis di <a href="https://github.com/aqillanauval/savira/issues" rel="noopener noreferrer">halaman masukan SAVIRA di GitHub</a>. Halaman itu terbuka untuk umum, jadi jangan menulis data pribadi di sana.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="kredit">
+        <h2>Kredit</h2>
+        <div>
+          <div>
+            <h3>Materi</h3>
+            <p>Sumber tiap modul tercantum di halaman Rangkumannya. Isinya belum diperiksa guru.</p>
+          </div>
+          <div>
+            <h3>Gambar dan model</h3>
+            <p>Vira, logo, dan semua model 3D dibuat khusus untuk SAVIRA.</p>
+          </div>
+          <div>
+            <h3>Huruf dan ikon</h3>
+            <ul>
+              <li>Anton dan Plus Jakarta Sans, lisensi SIL Open Font 1.1</li>
+              <li>Font Awesome Free, ikon berlisensi CC BY 4.0</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Perangkat lunak</h3>
+            <ul>
+              <li>React, three.js, React Three Fiber, Motion, Lenis, dan KaTeX, lisensi MIT</li>
+              <li>MediaPipe dari Google, lisensi Apache 2.0</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
