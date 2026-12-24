@@ -1452,7 +1452,9 @@ main.m-isi {
 .m-elektron,
 .m-taksir,
 .m-tarik,
-.m-campur {
+.m-campur,
+.m-difusi,
+.m-potensial {
   width: min(100%, 440px);
   margin-inline: auto;
 }
@@ -1958,4 +1960,48 @@ main.m-isi {
   .m-nilai {
     min-height: 0;
   }
+}
+
+/* Transpor membran */
+.m-difusi circle {
+  fill: var(--sky);
+  stroke: var(--outline);
+  stroke-width: 2;
+}
+.m-difusi rect {
+  fill: #ffab76;
+  stroke: var(--outline);
+  stroke-width: 3;
+}
+:is(.m-difusi, .m-potensial) path {
+  fill: none;
+  stroke: var(--aksen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+.m-potensial rect {
+  fill: color-mix(in srgb, #7cc25c 38%, var(--surface));
+  stroke: var(--outline);
+  stroke-width: 4;
+}
+.m-potensial text {
+  fill: var(--text);
+  font: 700 15px var(--font-ui);
+  text-anchor: middle;
+}
+.m-potensial .angka {
+  font-size: 20px;
+  font-weight: 800;
+}
+.m-sel {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.m-sel legend {
+  padding: 0;
+  font-weight: 800;
 }

@@ -46,4 +46,18 @@ export const DAFTAR: Ringkas[] = [
     ],
     permainan: { judul: 'Rakit Molekul', alamat: '/rakit-molekul.html', gambar: '/brand/rakit-molekul.webp', ruang: 5 },
   },
+  {
+    id: 'transpor-membran',
+    simbol: 'Tm',
+    judul: 'Transpor membran',
+    subjek: 'biologi',
+    bagian: [
+      { id: 'membran', judul: 'Membran sel' },
+      { id: 'difusi', judul: 'Difusi' },
+      { id: 'osmosis', judul: 'Osmosis' },
+      { id: 'aktif', judul: 'Transpor aktif' },
+      { id: 'vesikel', judul: 'Endositosis dan eksositosis' },
+    ],
+    permainan: { judul: 'Misi Oralit', alamat: '/misi-oralit.html', gambar: '/brand/misi-oralit.webp', ruang: 5 },
+  },
 ]

@@ -21,16 +21,16 @@ export const ATOM: Record<Unsur, [warna: string, huruf: string, jari: number]> =
   Xe: ['#45bcc8', TINTA, 0.9],
 }
 
-/** Lambang unsur yang selalu menghadap kamera, menempel di permukaan bolanya. Kilapnya ikut digambar di sini. */
+/** Tulisan yang selalu menghadap kamera, menempel di permukaan bolanya. Kilapnya ikut digambar di sini. */
 const bahanHuruf = new Map<string, THREE.ShaderMaterial>()
-function hurufAtom(u: Unsur | '−') {
+function hurufBola(u: string, warna: string) {
   const ada = bahanHuruf.get(u)
   if (ada) return ada
   const c = document.createElement('canvas')
   c.width = c.height = 256
   const x = c.getContext('2d')!
-  x.fillStyle = u === '−' ? '#ffffff' : ATOM[u][1]
-  x.font = `800 ${u.length > 1 ? 128 : 156}px "Plus Jakarta Sans Variable", system-ui, sans-serif`
+  x.fillStyle = warna
+  x.font = `800 ${[156, 128, 104][Math.min(u.length, 3) - 1]}px "Plus Jakarta Sans Variable", system-ui, sans-serif`
   x.textAlign = 'center'
   x.textBaseline = 'middle'
   x.fillText(u, 128, 138)
@@ -70,14 +70,16 @@ function hurufAtom(u: Unsur | '−') {
   return bahan
 }
 const bidang = new THREE.PlaneGeometry(1, 1)
-/** Lambang unsur atau tanda muatan untuk bola berjari-jari `r` yang pusatnya di `y`. */
-export function lambang(u: Unsur | '−', r: number, y = 0) {
-  const m = new THREE.Mesh(bidang, hurufAtom(u))
+/** Tulisan pendek untuk bola berjari-jari `r` yang pusatnya di `y`, misalnya `Na⁺`. */
+export function tulisan(teks: string, warna: string, r: number, y = 0) {
+  const m = new THREE.Mesh(bidang, hurufBola(teks, warna))
   m.scale.setScalar(r)
   m.position.y = y
   m.renderOrder = 1
   return m
 }
+/** Lambang unsur atau tanda muatan. */
+export const lambang = (u: Unsur | '−', r: number, y = 0) => tulisan(u, u === '−' ? '#ffffff' : ATOM[u][1], r, y)
 export function atom(u: Unsur, r = ATOM[u][2]) {
   const g = new THREE.Group()
   g.add(gambar([[bola(r), ATOM[u][0]]]), lambang(u, r))

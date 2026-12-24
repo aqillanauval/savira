@@ -46,5 +46,5 @@ export default defineConfig({
   plugins: [react(), api()],
   // Hasil build diuji dengan kepala keamanan yang sama seperti di Vercel.
   preview: { headers: Object.fromEntries(vercel.headers[0].headers.map((h) => [h.key, h.value])) },
-  build: { rolldownOptions: { input: ['index.html', 'pembelahan-sel.html', 'jelajah-sel.html', 'induksi-magnet.html', 'nyalakan-kota.html', 'bentuk-molekul.html', 'rakit-molekul.html', 'tentang.html', '404.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'pembelahan-sel.html', 'jelajah-sel.html', 'induksi-magnet.html', 'nyalakan-kota.html', 'bentuk-molekul.html', 'rakit-molekul.html', 'transpor-membran.html', 'misi-oralit.html', 'tentang.html', '404.html'] } },
 })
