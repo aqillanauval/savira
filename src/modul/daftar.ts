@@ -91,4 +91,20 @@ export const DAFTAR: Ringkas[] = [
     ],
     permainan: { judul: 'Jejak Energi', alamat: '/jejak-energi.html', gambar: '/brand/jejak-energi.webp', ruang: 6 },
   },
+  {
+    id: 'termodinamika',
+    simbol: 'Td',
+    judul: 'Termodinamika',
+    subjek: 'fisika',
+    bagian: [
+      { id: 'gas', judul: 'Gas ideal' },
+      { id: 'kinetik', judul: 'Teori kinetik gas' },
+      { id: 'usaha', judul: 'Usaha dan energi dalam' },
+      { id: 'pertama', judul: 'Hukum pertama' },
+      { id: 'proses', judul: 'Empat proses gas' },
+      { id: 'mesin', judul: 'Mesin kalor' },
+      { id: 'entropi', judul: 'Hukum kedua dan entropi' },
+    ],
+    permainan: { judul: 'Kereta Es Krim', alamat: '/kereta-es-krim.html', gambar: '/brand/kereta-es-krim.webp', ruang: 6 },
+  },
 ]

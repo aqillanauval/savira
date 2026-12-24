@@ -27,6 +27,8 @@ const STATUS: Record<StatusKamera, string> = {
   gagal: 'Pelacak tangan gagal dimuat. Periksa internetmu, lalu coba lagi.',
 }
 const tanpaTangan = (): Kontrol => (window.matchMedia('(pointer: coarse)').matches ? 'sentuh' : 'mouse')
+/** Angka dan satuannya tidak boleh terpisah baris, misalnya 100 J. */
+const rapat = (teks: string) => teks.replace(/(\d) (?=\S{1,3}\b)/g, '$1\u00a0')
 const tunggu = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 /** Satu permainan jelajah. `permainan` harus objek yang tetap, bukan yang dibuat ulang tiap kali digambar. */
@@ -302,7 +304,7 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
         <>
           <p ref={pita} className="j-tugas" role="status">
             <motion.span key={teksTugas} initial={{ opacity: 0, y: still ? 0 : -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-              {teksTugas}
+              {rapat(teksTugas)}
             </motion.span>
             <i ref={garis} />
           </p>
@@ -324,12 +326,12 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
                   {main.pesan && (
                     <p className={main.pesan.nada}>
                       {main.pesan.judul && <strong>{main.pesan.judul}</strong>}
-                      {main.pesan.teks}
+                      {rapat(main.pesan.teks)}
                     </p>
                   )}
                   {t === 'selesai' ? (
                     <>
-                      <p>{ruang.tutup}</p>
+                      <p>{rapat(ruang.tutup)}</p>
                       <Tombol onClick={lanjut} data-lanjut>
                         {ruang.lanjut} <FontAwesomeIcon icon={faArrowRight} aria-hidden />
                       </Tombol>

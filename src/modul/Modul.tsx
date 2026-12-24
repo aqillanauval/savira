@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowDown, faArrowRight, faBars, faCircle, faCircleCheck, faCircleXmark, faCommentDots, faCube, faHand, faLightbulb, faMoon, faPenToSquare, faSun } from '@fortawesome/free-solid-svg-icons'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
-import { Suspense, lazy, memo, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { Suspense, lazy, memo, useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { Tombol } from '../beranda/komponen.tsx'
 import { useGulirHalus, useTema } from '../beranda/gerak.tsx'
 import { Tiga } from '../beranda/Tiga.tsx'
@@ -119,7 +119,9 @@ function Sampul({ modul, lab, k }: Umum) {
     <>
       <header className={`m-sampul ${modul.subjek}`}>
         <div className="m-sampul-teks">
-          <h1 tabIndex={-1}>{modul.judul}</h1>
+          <h1 tabIndex={-1} style={{ '--huruf': Math.max(...modul.judul.split(' ').map((k) => k.length)) } as CSSProperties}>
+            {modul.judul}
+          </h1>
           <p>{modul.ajakan}</p>
           <div className="m-aksi">
             <a className="tombol utama" href={`#${lanjut?.id ?? 'uji'}`}>

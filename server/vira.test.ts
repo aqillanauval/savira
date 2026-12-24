@@ -234,6 +234,14 @@ test('pertanyaan yang wajar menemukan bagian materi yang tepat', () => {
     ['fotosintesis reaksi terang itu gimana', 'metabolisme', /terang|cahaya|fotosistem/i],
     ['siklus calvin ngapain aja', 'metabolisme', /calvin/i],
     ['kenapa daun warnanya hijau', 'metabolisme', /klorofil|cahaya|warna|keliru/i],
+    ['bedanya kalor sama suhu', 'termodinamika', /kalor|suhu/i],
+    ['hukum pertama termodinamika itu gimana', 'termodinamika', /pertama|energi/i],
+    ['bedanya isotermal dan adiabatik', 'termodinamika', /isotermal|adiabatik|proses/i],
+    ['kenapa mesin carnot tidak bisa 100 persen', 'termodinamika', /carnot|efisiensi|mesin|kalor/i],
+    ['hukum boyle itu gimana', 'termodinamika', /boyle/i],
+    ['entropi itu apa sih', 'termodinamika', /entropi/i],
+    ['kenapa tekanan ban naik kalau panas', 'termodinamika', /ban/i],
+    ['cara kerja kulkas', 'termodinamika', /kulkas|pendingin|kalor/i],
   ]
   for (const [tanya, modul, judul] of COBA) {
     const [c] = cari(tanya)

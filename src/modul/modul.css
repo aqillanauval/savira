@@ -97,8 +97,12 @@ main.m-isi {
   border-bottom: var(--border);
   background: var(--titik), var(--latar, var(--latar-sel));
 }
+.m-sampul-teks {
+  container-type: inline-size;
+}
 .m-sampul h1 {
-  font-size: clamp(3.5rem, 9.4vw, 7.6rem);
+  /* --huruf: panjang kata terpanjang. Judul seperti Termodinamika mengecil supaya tidak masuk ke modelnya. */
+  font-size: min(clamp(3.5rem, 9.4vw, 7.6rem), 100cqi / (var(--huruf) * 0.5));
   line-height: 1.02;
 }
 .m-sampul-teks p {
@@ -531,6 +535,9 @@ main.m-isi {
 }
 .m-pilihan {
   display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  overflow: hidden;
   border: 2px solid var(--outline);
   border-radius: var(--r-kartu);
 }
@@ -543,9 +550,8 @@ main.m-isi {
   font-weight: 700;
   line-height: 1.2;
   cursor: pointer;
-}
-.m-pilihan button + button {
-  border-left: 2px solid var(--outline);
+  /* Bayangan mengisi celah, jadi garis pemisahnya tetap utuh saat tombolnya turun baris. */
+  box-shadow: 0 0 0 2px var(--outline);
 }
 .m-pilihan button[aria-pressed='true'] {
   background: var(--text);
@@ -558,16 +564,6 @@ main.m-isi {
 .m-antre .m-pilihan:has(> :nth-child(5)) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(46%, 130px), 1fr));
-  gap: 2px;
-  overflow: hidden;
-  background: var(--outline);
-}
-.m-antre .m-pilihan:has(> :nth-child(5)) button {
-  border: 0;
-  background: var(--surface);
-}
-.m-antre .m-pilihan:has(> :nth-child(5)) button[aria-pressed='true'] {
-  background: var(--text);
 }
 .m-rapat {
   white-space: nowrap;
@@ -2339,4 +2335,160 @@ main.m-isi {
 }
 .m-faktor rect.kini {
   fill: var(--kuning);
+}
+
+/* ---------- Termodinamika ---------- */
+.m-luas-pv .luas {
+  fill: color-mix(in srgb, var(--kuning) 60%, var(--surface));
+  stroke: none;
+}
+.m-neraca {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+}
+.m-neraca > div {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5em) 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.m-neraca dt {
+  font-size: 0.9rem;
+}
+.m-neraca dd {
+  display: grid;
+  grid-template-columns: 1fr 5em;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 800;
+}
+.m-neraca dd span {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.m-neraca i {
+  height: 18px;
+  border: 2px solid var(--outline);
+  border-radius: 6px;
+  background: var(--kuning);
+  transform: scaleX(max(0.012, var(--isi)));
+  transform-origin: left;
+  transition: transform var(--d-kecil) var(--ease);
+}
+.m-neraca i.kurang {
+  background: repeating-linear-gradient(135deg, var(--surface) 0 6px, #7cc4fb 6px 12px);
+}
+.m-alir path {
+  stroke: var(--outline);
+  stroke-width: 2.5;
+}
+.m-alir .guna {
+  fill: var(--kuning);
+}
+.m-alir .buang {
+  fill: #9fd0f8;
+}
+.m-alir text.kini {
+  fill: #1f1c1d;
+  text-decoration: none;
+}
+.m-koin ul,
+.m-koin ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.m-koin ul {
+  grid-template-columns: repeat(10, minmax(0, 46px));
+  justify-content: center;
+  gap: 6px;
+}
+.m-koin li {
+  text-align: center;
+}
+.m-koin ul li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2.5px solid var(--outline);
+  border-radius: 50%;
+  background: #cfd6e6;
+  color: #1f1c1d;
+  font-weight: 800;
+  animation: m-koin-jatuh 260ms var(--ease) both;
+}
+.m-koin ul li.angka {
+  background: var(--kuning);
+}
+@keyframes m-koin-jatuh {
+  from {
+    transform: translateY(-14px) rotateX(180deg);
+  }
+}
+.m-koin-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+.m-koin ol {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 4px;
+}
+.m-koin ol li {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.m-koin ol i {
+  height: 90px;
+  border-radius: 6px 6px 0 0;
+  background: color-mix(in srgb, var(--aksen) 45%, var(--surface));
+  transform: scaleY(max(0.02, var(--isi)));
+  transform-origin: bottom;
+  transition: transform var(--d-kecil) var(--ease);
+}
+.m-koin ol i.kini {
+  background: var(--aksen);
+}
+.m-kalor {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.m-kalor > span {
+  display: grid;
+  place-items: center;
+  padding: 14px 6px;
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+  background: color-mix(in srgb, #ff8a5c calc(var(--panas) * 115%), #8fcbfb);
+  color: #1f1c1d;
+  font-weight: 700;
+}
+.m-kalor b {
+  font-size: 1.5em;
+}
+.m-kalor i {
+  height: 34px;
+  background: #ff7b2e;
+  clip-path: polygon(0 32%, 78% 32%, 78% 0, 100% 50%, 78% 100%, 78% 68%, 0 68%);
+}
+.m-kalor.balik i {
+  rotate: 180deg;
+}
+.m-kalor.diam i {
+  opacity: 0.18;
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-koin ul li {
+    animation: none;
+  }
 }

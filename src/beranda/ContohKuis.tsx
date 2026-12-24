@@ -10,6 +10,7 @@ const CONTOH = [
   ['transpor-membran', 'osmosis'],
   ['sintesis-protein', 'translasi'],
   ['metabolisme', 'enzim'],
+  ['termodinamika', 'mesin'],
 ].map(([modul, bagian]) => {
   const m = SEMUA.find((x) => x.id === modul)!
   const b = m.bagian.find((x) => x.id === bagian)!

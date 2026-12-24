@@ -405,6 +405,54 @@ Keenam ruang dimainkan otomatis. Dengan sentuhan di lebar HP dan dengan gerakan 
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Modul ketujuh: termodinamika, 24 Desember 2026
+
+Tujuh bagian (gas ideal, teori kinetik gas, usaha dan energi dalam, hukum pertama, empat proses gas, mesin kalor, hukum kedua dan entropi), 28 soal di dalam bagian, dan 14 soal uji akhir. Format datanya tidak berubah.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Urutan | Gas dan partikelnya dulu, baru usaha, hukum pertama, proses, mesin, dan entropi | Suhu dan tekanan harus terbayang sebagai gerak partikel sebelum dipakai di rumus |
+| Tanda usaha | W adalah usaha oleh gas, jadi ΔU = Q − W | Kebiasaan buku fisika SMA. Buku kimia memakai tanda sebaliknya, dan modul menjelaskan bedanya |
+| Hitungan | Tekanan, laju partikel, keempat proses, efisiensi, dan perubahan entropi dihitung oleh kode ([hitung.ts](src/modul/termodinamika/hitung.ts)) | Angka di alat, model, grafik, dan permainan selalu sama |
+| Energi | Digambar sebagai balok 100 J yang bisa dihitung | Hukum pertama terasa seperti buku tabungan, bukan hafalan tanda |
+| Entropi | Banyaknya susunan partikel, dicoba lewat sepuluh koin | Kata tidak teratur sering membuat siswa mengira entropi hanya soal kamar berantakan |
+| Salah paham yang dituju | Celsius boleh dibandingkan langsung, isotermal berarti tidak ada kalor, efisiensi rendah berarti energinya hilang, kulkas membuat dingin | Dibahas lewat tebakan, model, dan soal |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari OpenStax College Physics 2e, University Physics Volume 2, dan beberapa artikel Wikipedia. Daftarnya ada di halaman rangkuman modul. **Semuanya belum diperiksa guru.** Yang paling perlu diperiksa:
+
+- Tanda W, dan cara menyandingkannya dengan buku kimia yang dipakai siswa
+- Uap bukan gas ideal, dan lokomotif uap memakai siklus terbuka. Di permainan, ketelnya diuji dulu dengan udara kering supaya hukum gas berlaku
+- Angka empat proses memakai gas monoatomik, dan suhu korek api piston dihitung tanpa kalor yang bocor
+- Mesin bensin di model memampatkan 4 : 1 supaya geraknya terlihat. Mesin sungguhan sekitar 10 : 1
+- Sebutan Wambraw untuk angin fohn di Papua, dan sebaran korek api piston di Nusantara
+- Karbon dioksida di model teori kinetik tetap digambar sebagai gas pada suhu yang sangat rendah, padahal aslinya sudah membeku
+- Kalimat Clausius dan Kelvin-Planck, pengereman mobil hibrida, dan pembanding volume 22,4 liter belum diberi sumber
+
+## Permainan Kereta Es Krim, 24 Desember 2026
+
+Enam ruang: bengkel lokomotif, korek api piston, ketel uap, silinder, roda penggerak, lalu gerbong es. Siswa menghidupkan lokomotif uap tua dari sebutir bara untuk mengantar es krim ke desa di puncak gunung.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Gerakan dan materi | Kepal menghantam piston dan memutar roda, telapak naik turun mengatur api, cubit memindahkan balok energi, dua jari membuka katup | Tangan meniru kerja alatnya |
+| Hantaman | Piston harus didorong cepat. Kalau pelan, kalornya sempat keluar dan kawulnya tidak menyala | Siswa merasakan sendiri beda adiabatik dan isotermal |
+| Memilih suhu | Efisiensi langsung berubah saat tempat panas dan dinginnya dipasang | Batas Carnot terlihat sebagai akibat pilihannya |
+| Gambar saat soal terbuka | Model kembali ke keadaan netral sampai siswa menjawab | Api, bak air, atau selimut di model membocorkan nama prosesnya |
+| Rentang suhu ketel | 560 sampai 640 K dianggap tepat, lalu jarumnya ditarik ke 600 K | Dengan tangan, rentang yang lebih sempit mudah terlewati |
+| Rel bergerigi | Meniru jalur Ambarawa dan Bedono | Contohnya dekat dengan siswa Indonesia |
+
+Tiga perbaikan juga berlaku untuk modul dan permainan lain. Judul modul yang katanya panjang mengecil supaya tidak masuk ke model di sampulnya. Pilihan yang tidak muat sebaris kini turun baris, sebelumnya melebar keluar kartu di HP. Angka dan satuannya di kartu misi tidak lagi terpisah baris.
+
+### Pengukuran modul ketujuh
+
+Server pengembangan, laptop pengembang, sekali ukur. Median 16,7 ms dan p95 16,8 ms di ruang 1 sampai 5 pada 1280 x 800. Di lebar HP dengan CPU diperlambat 4 kali, ruang 2, 4, dan 6 mendapat angka yang sama.
+
+Keenam ruang dimainkan otomatis sampai selesai dengan mouse, dengan sentuhan di lebar HP, dan dengan gerakan tangan tiruan. Ruang 2 sampai 6 juga selesai dengan keyboard. Latihannya ikut dicoba, kecuali latihan tangan di ruang 1. Ruang 2 diulang dengan gerak dikurangi. Pemeriksaan axe tidak menemukan pelanggaran di delapan layar modul dan tiga layar permainan, di tema terang dan gelap. Di hasil build, halaman depan, modul, dan permainannya terbuka, dan ruang 6 dimainkan sekali lagi sampai layar akhir serta catatan kemajuannya.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
 ## Vira dan halaman depan, 24 Desember 2026
 
 | Topik | Keputusan | Alasan |
