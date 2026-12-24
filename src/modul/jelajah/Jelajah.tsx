@@ -8,7 +8,7 @@ import type { StatusKamera, Tangan } from '../../engine/pelacak.ts'
 import type { Isyarat } from '../../engine/tangan.ts'
 import { bukaVira } from '../../vira/obrolan.ts'
 import { baca, simpan } from '../kemajuan.ts'
-import { awalMain, cara, dinilai, faseKini, langkahKini, langkahMain, latihan, tahap, tindak as jalankan, tugas, type Kontrol, type MisiProps } from './aturan.ts'
+import { awalKecil, awalMain, cara, dinilai, faseKini, langkahKini, langkahMain, latihan, tahap, tindak as jalankan, tugas, type Kontrol, type MisiProps } from './aturan.ts'
 import type { Dunia } from './dunia.ts'
 import type { Permainan } from './ruang.ts'
 import { GambarTangan } from './GambarTangan.tsx'
@@ -281,7 +281,7 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
               Ruang {nomor + 1} dari {RUANG.length}
             </b>
             <span>
-              {ruang.nama}, {fase[0].toLowerCase() + fase.slice(1)}
+              {ruang.nama}, {awalKecil(fase)}
             </span>
           </p>
         )}
@@ -536,7 +536,7 @@ function Misi({ ruang: r, main, onBantu, Tambahan }: MisiProps & Pick<Permainan,
               const nama = l.fase === r.fase || r.langkah.filter((x) => x.fase === l.fase).length > 1 ? l.teks : l.fase
               const hitung = kini && l.kali > 1 ? ` (${sudah} dari ${l.kali})` : ''
               // Soalnya sudah tertulis di spanduk dan kotak Vira.
-              return butir(l.id, (kini && nama !== l.teks && !l.nilai ? `${nama}: ${l.teks[0].toLowerCase()}${l.teks.slice(1)}` : nama) + hitung, ke > i, kini && !l.nilai, 'Kerjakan langkah ini')
+              return butir(l.id, (kini && nama !== l.teks && !l.nilai ? `${nama}: ${awalKecil(l.teks)}` : nama) + hitung, ke > i, kini && !l.nilai, 'Kerjakan langkah ini')
             })}
           </ul>
           {r.langkah.every((l) => !l.nilai) && <small>Sulit melakukannya? Pilih langkahnya, nanti dibantu.</small>}

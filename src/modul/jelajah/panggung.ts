@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import type { Adegan, Label } from '../../../scenes/label.ts'
-import type { Atur } from '../../jenis.ts'
-import type { Alat, Kerja, Ruang } from '../../jelajah/ruang.ts'
+import type { Adegan, Label } from '../../scenes/label.ts'
+import type { Atur } from '../jenis.ts'
+import type { Alat, Kerja, Ruang } from './ruang.ts'
 
 const { clamp, damp } = THREE.MathUtils
 export type Kotak = [number, number, number, number]
@@ -21,6 +21,8 @@ export function buatPanggung(alat: Alat, KOTAK: Record<number, Kotak>, awal: num
       KOTAK[kini].forEach((x, i) => (kotak[i] = alat.still ? x : damp(kotak[i], x, 4.5, nyata)))
     },
     pindah: () => kini !== tuju || Math.abs(kotak[2] - KOTAK[tuju][2]) > 1.2,
+    /** Kameranya benar-benar sedang bergeser. Selama menunggu peragaan selesai, labelnya tetap perlu. */
+    bergeser: () => Math.abs(kotak[2] - KOTAK[kini][2]) > 1.2,
     /** Panggung di `x` masih atau sudah terlihat. */
     tampak: (x: number) => Math.abs(kotak[2] - x) < 12,
   }

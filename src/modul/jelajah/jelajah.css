@@ -571,6 +571,14 @@
 .j-jawab button {
   flex: 1 1 64px;
 }
+/* Empat jawaban: dua baris yang sama lebar, bukan tiga dan satu yang membentang. */
+.j-jawab:has(> :nth-child(4)) button {
+  flex-basis: calc(50% - 4px);
+}
+.j-jawab:has(> :nth-child(4)) .j-gerakan {
+  width: 100%;
+  height: 56px;
+}
 
 /* Kamera dan kursor tangan */
 .j-kamera {

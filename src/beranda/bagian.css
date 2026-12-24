@@ -700,10 +700,10 @@ button.unsur:active {
   font-weight: 700;
 }
 
-/* Permainan: satu gambar besar di kiri, dua di kanan. */
+/* Permainan: satu gambar besar di kiri, dua di kanan, sisanya berpasangan di bawahnya. */
 .dunia {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: clamp(18px, 2.4vw, 32px);
   margin-top: 40px;
 }
@@ -722,7 +722,7 @@ button.unsur:active {
     box-shadow var(--d-mikro) var(--ease);
 }
 .dunia-kartu:first-child {
-  grid-row: span 3;
+  grid-row: span 2;
 }
 .dunia-kartu:not(:first-child) {
   grid-template: none / 0.85fr 1fr;

@@ -8,6 +8,7 @@ const CONTOH = [
   ['induksi-magnet', 'faraday'],
   ['bentuk-molekul', 'polar'],
   ['transpor-membran', 'osmosis'],
+  ['sintesis-protein', 'translasi'],
 ].map(([modul, bagian]) => {
   const m = SEMUA.find((x) => x.id === modul)!
   const b = m.bagian.find((x) => x.id === bagian)!

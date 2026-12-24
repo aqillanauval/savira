@@ -70,6 +70,8 @@ export type Langkah = {
   /** Tindakan lain yang dijelaskan tanpa mengubah kemajuan. */
   lain?: Record<string, Pesan>
 }
+/** Huruf awal dikecilkan untuk di tengah kalimat. Singkatan seperti DNA dan RNA dibiarkan. */
+export const awalKecil = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s[0].toLowerCase() + s.slice(1))
 export type Pilihan = { soal: string; jawab: string; alasan: string; pilihan: { teks: string; keliru?: string }[] }
 /** Ruang yang dikerjakan dari depan, langkah demi langkah. */
 export type RuangIsi = Umum & {
@@ -94,6 +96,20 @@ export type Main = {
   keliru: boolean
   pesan: Pesan | null
 }
+/** Satu soal di langkah yang dijawab dengan gerakan atau dengan benda yang dipilih. */
+export type Soal = { tugas: string; aksi: string; judul: string; benar: string; keliru: string }
+/** Langkah menjawab dari daftar soal. `aksi`: semua jawaban yang dikenal di langkah itu. */
+export const jawabSoal = (soal: readonly Soal[], aksi: readonly string[]) => ({
+  kali: soal.length,
+  jenis: 'jawab' as const,
+  tugas: (n: number) => soal[n].tugas,
+  nilai(jawab: string, sudah: number) {
+    if (!aksi.includes(jawab)) return null
+    const x = soal[sudah]
+    return jawab === x.aksi ? { benar: true, judul: x.judul, teks: x.benar } : { benar: false, teks: x.keliru }
+  },
+})
+
 export const awalMain = (): Main => ({ temuan: [], langkah: 0, tepat: 0, keliru: false, pesan: null })
 
 const banyak = (r: RuangIsi) => r.langkah.reduce((n, l) => n + l.kali, 0)
@@ -136,7 +152,7 @@ export function tindak(r: RuangMain, m: Main, aksi: string): Main {
     if (!x) return m
     if (t === 'cari') return { ...m, temuan: m.temuan.includes(aksi) ? m.temuan : [...m.temuan, aksi], pesan: { nada: 'temuan', judul: x.nama, teks: x.isi } }
     const s = r.tanya[m.langkah]
-    return aksi === s.jawab ? benar(m, { nada: 'benar', judul: `Benar, ${x.nama.toLowerCase()}`, teks: s.alasan }) : belum(m, `Itu ${x.nama.toLowerCase()}. ${x.isi.split('. ')[0].replace(/\.$/, '')}.`)
+    return aksi === s.jawab ? benar(m, { nada: 'benar', judul: `Benar, ${awalKecil(x.nama)}`, teks: s.alasan }) : belum(m, `Itu ${awalKecil(x.nama)}. ${x.isi.split('. ')[0].replace(/\.$/, '')}.`)
   }
   if (t === 'pilih') {
     const p = r.akhir.pilihan.find((x) => x.teks === aksi)

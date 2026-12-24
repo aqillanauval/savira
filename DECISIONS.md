@@ -314,6 +314,53 @@ Kelima ruang diselesaikan otomatis dengan mouse dan dengan gerakan tangan tiruan
 
 **Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
 
+## Modul kelima: sintesis protein, 24 Desember 2026
+
+Enam bagian (gen dan pesannya, transkripsi, pematangan mRNA, kode genetik, translasi, mutasi), 24 soal di dalam bagian, dan 12 soal uji akhir. Format datanya tidak berubah.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Benang merah | Insulin, dari gennya sampai proteinnya bekerja | Satu gen diikuti dari awal sampai akhir, dan siswa mengenal penyakitnya |
+| Urutan basa | Asli, dari gen insulin (NM_000207) dan beta-globin (NM_000518) manusia. Pesannya dipendekkan di tengah | Kodon yang dibaca siswa sungguh menghasilkan asam amino itu |
+| Hitungan kodon dan mutasi | Diterjemahkan oleh kode ([hitung.ts](src/modul/sintesis-protein/hitung.ts)), bukan ditulis tangan | Semua kemungkinan di Bengkel mutasi benar, termasuk yang tidak kami bayangkan |
+| Tonjolan basa | Dua untuk A, T, dan U, tiga untuk G dan C | Sama dengan jumlah ikatan hidrogennya, jadi pasangan yang keliru terlihat tidak pas |
+| Alat kecil | Tujuh, dari menyalin cetakan sampai menulis nama dengan asam amino | Tiap aturan dikerjakan sendiri sebelum soal |
+| Salah paham yang dituju | Gen berubah menjadi protein, tiap sel punya gen berbeda, semua mutasi merugikan | Dibahas lewat tebakan, model, dan soal |
+
+### Asal materi
+
+Isi disusun dengan kalimat sendiri dari OpenStax Biology 2e, NCBI, UniProt, MedlinePlus, dan beberapa artikel Wikipedia. Daftarnya ada di halaman rangkuman modul. **Semuanya belum diperiksa guru.** Yang paling perlu diperiksa:
+
+- Penomoran kodon beta-globin menghitung metionin pertama sebagai nomor 1, jadi mutasi sel sabit ada di kodon ke-7. Banyak buku menulisnya sebagai asam amino ke-6
+- Penjelasan sel sabit, talasemia, dan insulin sebaiknya juga dibaca tenaga kesehatan
+- Laju ribosom di Hitung pabrikmu memakai angka E. coli, 20 asam amino tiap detik
+- Istilah Indonesia seperti tudung, ekor poli-A, penyambungan alternatif, dan geser bingkai
+- Ukuran mesin dan jaraknya di model dipilih supaya mudah dibaca, tidak menurut skala
+
+## Permainan Pabrik Insulin, 24 Desember 2026
+
+Enam ruang: inti sel beta, meja salin, meja sunting, ribosom, jalur pengiriman, lalu klinik gen. Siswa baru makan nasi, gula darahnya naik, dan simpanan insulinnya menipis.
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Gerakan dan materi | Dua jari membuka DNA dan menjadi gunting, cubit mengantar basa dan tRNA, kepal menarik mesin penyalin dan melipat rantai, telapak mendorong mRNA keluar dan melepas insulin | Tangan meniru kerja mesinnya |
+| Keping yang keliru | Kembali ke rak dengan alasannya. Di klinik, asam amino yang salah terbentuk dulu sebentar | Siswa melihat akibatnya, bukan hanya tahu bahwa itu belum tepat |
+| Cincin penanda | Menandai tempat yang kosong, bukan keping yang benar | Jawabannya tidak bocor |
+| Rak | Kepingnya juga berupa tombol dan huruf di papan ketik | Semua langkah bisa dikerjakan tanpa menyeret |
+| Klinik gen | Rantai barunya tertutup tanda tanya sampai dijawab | Panjang rantainya membocorkan jawaban |
+| Tanda tanya di inti sel | Penandanya di permukaan nukleolus, dan kamera mulai lebih rendah | Sebelumnya tidak ada tanda tanya yang terlihat dari tempat mulai |
+| Empat jawaban | Dua baris yang sama lebar, di semua permainan | Jawaban keempat membentang selebar kotak, dan gambar tangannya membesar |
+| Kode bersama | Kamera dan panggung ruang kerja pindah ke [panggung.ts](src/modul/jelajah/panggung.ts) | Dipakai Misi Oralit dan Pabrik Insulin |
+| Kartu permainan di halaman depan | Satu besar, dua di sampingnya, sisanya berpasangan di bawah | Lima kartu, dan modul berikutnya tinggal menambah baris |
+
+### Pengukuran modul kelima
+
+Server pengembangan, laptop pengembang, sekali ukur. Median 16,7 ms dan p95 16,8 ms di keenam ruang pada 1366 x 768. Di lebar HP dengan CPU diperlambat 4 kali, ruang 1, 2, dan 6 mendapat median yang sama, dan ruang lainnya belum diukur.
+
+Keenam ruang diselesaikan otomatis dengan sentuhan di lebar HP, termasuk latihannya, dan dengan gerakan tangan tiruan; latihan tangan di ruang 1 belum dicoba di permainan ini. Ruang 1 juga diselesaikan dengan mouse, dan ruang 2 sampai 6 dengan keyboard. Ruang 6 juga dengan gerak dikurangi. Keenam bagian modul, ketujuh alatnya, dan uji akhirnya dicoba otomatis. Pemeriksaan axe tidak menemukan pelanggaran di tiga bagian modul dan tiga layar permainan, di tema terang dan gelap.
+
+**Belum diuji:** tangan sungguhan di depan kamera, HP sungguhan, pembaca layar, Safari dan Firefox, dan siswa sungguhan.
+
 ## Vira dan halaman depan, 24 Desember 2026
 
 | Topik | Keputusan | Alasan |

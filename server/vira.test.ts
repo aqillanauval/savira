@@ -222,6 +222,11 @@ test('pertanyaan yang wajar menemukan bagian materi yang tepat', () => {
     ['pompa natrium kalium butuh atp ya', 'transpor-membran', /pompa|aktif|atp/i],
     ['kenapa oralit pakai gula dan garam', 'transpor-membran', /oralit|gula|glukosa|kotranspor|air/i],
     ['fagositosis itu apa', 'transpor-membran', /fagositosis|endositosis|vesikel|membran/i],
+    ['apa itu kodon', 'sintesis-protein', /kodon|kode|huruf/i],
+    ['bedanya transkripsi dan translasi', 'sintesis-protein', /transkripsi|translasi|gen/i],
+    ['kenapa intron harus dibuang', 'sintesis-protein', /intron|ekson|rna/i],
+    ['tugas trna di ribosom', 'sintesis-protein', /trna|ribosom|rna/i],
+    ['mutasi geser bingkai itu gimana', 'sintesis-protein', /mutasi|bingkai/i],
   ]
   for (const [tanya, modul, judul] of COBA) {
     const [c] = cari(tanya)

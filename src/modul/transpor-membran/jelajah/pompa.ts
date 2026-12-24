@@ -10,7 +10,7 @@ import { buatSeret, lunak, pegas } from '../../jelajah/seret.ts'
 import { SLOT_K, SLOT_NA, acak, adeganAktif } from '../adegan.ts'
 import { NATRIUM, air, buatAtp, buatKanal, buatMembran, buatPembawa, buatPompa, glukosa, kalium, natrium, oksigen } from '../benda.ts'
 import { KERJA, ruangIsi } from './aturan.ts'
-import { buatAyunan, buatLatihan, buatPanggung, geserLabel, taruhAdegan, type Kotak } from './panggung.ts'
+import { buatAyunan, buatLatihan, buatPanggung, geserLabel, taruhAdegan, type Kotak } from '../../jelajah/panggung.ts'
 
 const { clamp, damp, lerp } = THREE.MathUtils
 /** Cukup lebar untuk layar yang memanjang. */

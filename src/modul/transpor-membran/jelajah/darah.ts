@@ -10,7 +10,7 @@ import { lunak } from '../../jelajah/seret.ts'
 import { adeganOsmosis } from '../adegan.ts'
 import { NASIB, NORMAL, kadar, nasib, volume } from '../hitung.ts'
 import { LARUTAN, ruangIsi } from './aturan.ts'
-import { buatLatihan, buatPanggung, taruhAdegan, type Kotak } from './panggung.ts'
+import { buatLatihan, buatPanggung, taruhAdegan, type Kotak } from '../../jelajah/panggung.ts'
 
 const { clamp, damp, lerp } = THREE.MathUtils
 const BIRU_AIR = '#58b6f5'

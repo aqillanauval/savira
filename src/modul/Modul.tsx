@@ -328,7 +328,7 @@ const Akhir = memo(function Akhir({ modul, nomor, c, onCatat }: AkhirProps) {
       <KuisBagian b={b} onJawab={(id, tepat) => onCatat(b.id, (l) => catatJawaban(l, id, tepat, Date.now()))} />
       <a className="m-berikut" href={berikut ? `#${berikut.id}` : '#uji'}>
         <span>{berikut ? `Bagian ${nomor + 2}. ${berikut.judul}` : 'Uji akhir'}</span>
-        <strong>{berikut?.tanya ?? `${modul.uji.length} soal dari kelima bagian. Siap?`}</strong>
+        <strong>{berikut?.tanya ?? `${modul.uji.length} soal dari semua bagian. Siap?`}</strong>
         <FontAwesomeIcon icon={faArrowRight} aria-hidden />
       </a>
     </section>

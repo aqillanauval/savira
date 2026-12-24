@@ -1,8 +1,8 @@
 # SAVIRA
 
-Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, dan Misi Oralit juga bisa dikendalikan dengan gerakan tangan di depan kamera. Siswa yang bingung bisa bertanya ke Vira, tutor AI yang menjawab dengan bahan dari modul yang sedang dibuka.
+Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, Misi Oralit, dan Pabrik Insulin juga bisa dikendalikan dengan gerakan tangan di depan kamera. Siswa yang bingung bisa bertanya ke Vira, tutor AI yang menjawab dengan bahan dari modul yang sedang dibuka.
 
-**Status:** Fase 2. Empat modul sudah bisa dipelajari: pembelahan sel, induksi magnet, bentuk molekul, dan transpor membran. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah dibuat, tetapi belum pernah dijalankan dengan Gemini sungguhan.
+**Status:** Fase 2. Lima modul sudah bisa dipelajari: pembelahan sel, induksi magnet, bentuk molekul, transpor membran, dan sintesis protein. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah dibuat, tetapi belum pernah dijalankan dengan Gemini sungguhan.
 
 ## Menjalankan
 
@@ -24,6 +24,8 @@ npm run dev
 | `http://localhost:5173/rakit-molekul.html` | Permainan Rakit Molekul, bagian dari modul bentuk molekul |
 | `http://localhost:5173/transpor-membran.html` | Modul transpor membran |
 | `http://localhost:5173/misi-oralit.html` | Permainan Misi Oralit, bagian dari modul transpor membran |
+| `http://localhost:5173/sintesis-protein.html` | Modul sintesis protein |
+| `http://localhost:5173/pabrik-insulin.html` | Permainan Pabrik Insulin, bagian dari modul sintesis protein |
 | `http://localhost:5173/tentang.html` | Cara kerja Vira, privasi, dan kredit |
 | `http://localhost:5173/gaya.html` | Warna, huruf, loader, dan lencana (hanya untuk pengembangan, tidak ikut dibangun) |
 | `http://localhost:5173/spike-gestur.html` | Percobaan cubit dan geser (hanya untuk pengembangan) |

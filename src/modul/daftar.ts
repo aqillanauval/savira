@@ -60,4 +60,19 @@ export const DAFTAR: Ringkas[] = [
     ],
     permainan: { judul: 'Misi Oralit', alamat: '/misi-oralit.html', gambar: '/brand/misi-oralit.webp', ruang: 5 },
   },
+  {
+    id: 'sintesis-protein',
+    simbol: 'Sp',
+    judul: 'Sintesis protein',
+    subjek: 'biologi',
+    bagian: [
+      { id: 'gen', judul: 'Gen dan pesannya' },
+      { id: 'transkripsi', judul: 'Transkripsi' },
+      { id: 'matang', judul: 'Pematangan mRNA' },
+      { id: 'kode', judul: 'Kode genetik' },
+      { id: 'translasi', judul: 'Translasi' },
+      { id: 'mutasi', judul: 'Mutasi' },
+    ],
+    permainan: { judul: 'Pabrik Insulin', alamat: '/pabrik-insulin.html', gambar: '/brand/pabrik-insulin.webp', ruang: 6 },
+  },
 ]

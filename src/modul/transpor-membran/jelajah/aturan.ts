@@ -1,18 +1,5 @@
 /** Isi Misi Oralit. Hanya data dan fungsi murni, jadi bisa diuji tanpa kamera dan WebGL. Aturan mainnya di modul/jelajah/aturan.ts. */
-import type { RuangIsi, RuangMain } from '../../jelajah/aturan.ts'
-
-type Soal = { tugas: string; aksi: string; judul: string; benar: string; keliru: string }
-/** Langkah menjawab dari daftar soal. `aksi`: semua jawaban yang dikenal di langkah itu. */
-const jawabSoal = (soal: readonly Soal[], aksi: readonly string[]) => ({
-  kali: soal.length,
-  jenis: 'jawab' as const,
-  tugas: (n: number) => soal[n].tugas,
-  nilai(jawab: string, sudah: number) {
-    if (!aksi.includes(jawab)) return null
-    const x = soal[sudah]
-    return jawab === x.aksi ? { benar: true, judul: x.judul, teks: x.benar } : { benar: false, teks: x.keliru }
-  },
-})
+import { jawabSoal, type RuangIsi, type RuangMain, type Soal } from '../../jelajah/aturan.ts'
 
 /** `rute`: tempat lewatnya di gerbang. Kiri untuk kanal, kanan untuk protein pembawa. */
 export const JALUR = [

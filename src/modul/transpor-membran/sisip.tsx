@@ -1,7 +1,8 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCheck, faCircleCheck, faRotateLeft } from '@fortawesome/free-solid-svg-icons'
+import { faCheck, faCircleCheck } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'
 import { Tombol } from '../../beranda/komponen.tsx'
+import { Antre } from '../Antre.tsx'
 import type { Atur } from '../jenis.ts'
 import { Hitungan, Pilihan, tulis } from '../kendali.tsx'
 import type { SisipProps } from '../lab.ts'
@@ -12,71 +13,11 @@ const jalur = (f: (u: number) => readonly [number, number], n = 60) =>
     .map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`)
     .join('')
 
-// ---------------------------------------------------------------- Memilah satu per satu
-type Kasus<J extends string> = { nama: string; jawab: J; sebab: string; atur?: Atur }
-/** Kasus datang satu per satu. Jawaban yang belum tepat boleh dicoba lagi, dan sebabnya baru tampil setelah tepat. */
-function Antre<J extends string>({ kasus, pilihan, label, onAtur }: { kasus: readonly Kasus<J>[]; pilihan: readonly (readonly [J, string])[]; label: string } & SisipProps) {
-  const [ke, setKe] = useState(0)
-  const [jawab, setJawab] = useState<J | ''>('')
-  const [sekali, setSekali] = useState(0)
-  const [meleset, setMeleset] = useState(false)
-  const x = kasus[ke]
-  if (!x)
-    return (
-      <div>
-        <p className="m-cerita" aria-live="polite">
-          <strong>
-            <FontAwesomeIcon icon={faCircleCheck} aria-hidden /> Semua {kasus.length} selesai, {sekali} tepat sekali coba
-          </strong>
-          {kasus.map((k) => `${k.nama.replace(/\.$/, '')}: ${pilihan.find(([id]) => id === k.jawab)![1].toLowerCase()}`).join('. ')}.
-        </p>
-        <Tombol jenis="kedua" onClick={() => (setKe(0), setSekali(0), setJawab(''), setMeleset(false))}>
-          <FontAwesomeIcon icon={faRotateLeft} aria-hidden /> Ulangi
-        </Tombol>
-      </div>
-    )
-  const tepat = jawab === x.jawab
-  return (
-    <div className="m-antre">
-      <p className="m-ket">
-        {ke + 1} dari {kasus.length}
-      </p>
-      <p>
-        <strong>{x.nama}</strong>
-      </p>
-      <Pilihan
-        label={label}
-        nilai={jawab}
-        isi={pilihan as readonly (readonly [J | '', string])[]}
-        onUbah={(j) => {
-          if (tepat) return
-          setJawab(j)
-          if (j !== x.jawab) return setMeleset(true)
-          if (!meleset) setSekali(sekali + 1)
-          if (x.atur) onAtur(x.atur)
-        }}
-      />
-      <p className="m-cerita" aria-live="polite">
-        {jawab ? (
-          <>
-            <strong>{tepat ? 'Tepat' : 'Belum tepat'}</strong>
-            {tepat ? x.sebab : 'Coba lagi. Pikirkan sifat zatnya dan arah geraknya.'}
-          </>
-        ) : (
-          'Pilih jawabanmu.'
-        )}
-      </p>
-      <Tombol onClick={() => (setKe(ke + 1), setJawab(''), setMeleset(false))} disabled={!tepat}>
-        {ke + 1 === kasus.length ? 'Lihat hasilnya' : 'Berikutnya'}
-      </Tombol>
-    </div>
-  )
-}
-
 const lepas = (uji: string): Atur => ({ t: 1, uji, lepas: Date.now() % 1e6 })
 const Pilah = ({ onAtur }: SisipProps) => (
   <Antre
     label="Jalannya"
+    bantuan="Coba lagi. Pikirkan sifat zatnya dan arah geraknya."
     pilihan={[['langsung', 'Langsung lewat'], ['protein', 'Butuh protein']]}
     kasus={[
       { nama: 'Oksigen, kecil dan nonpolar', jawab: 'langsung', sebab: 'Oksigen cocok dengan ekor lemak, jadi menyelinap begitu saja.', get atur() { return lepas('O2') } },
@@ -93,6 +34,7 @@ const Pilah = ({ onAtur }: SisipProps) => (
 const Jalur = ({ onAtur }: SisipProps) => (
   <Antre
     label="Jalurnya"
+    bantuan="Coba lagi. Pikirkan sifat zatnya dan arah geraknya."
     pilihan={[['difusi', 'Difusi sederhana'], ['fasilitas', 'Difusi terfasilitasi'], ['osmosis', 'Osmosis'], ['aktif', 'Transpor aktif'], ['endo', 'Endositosis'], ['ekso', 'Eksositosis']]}
     kasus={[
       { nama: 'Akar menyerap mineral dari tanah yang kadar mineralnya lebih sedikit daripada di dalam akar', jawab: 'aktif', sebab: 'Mineralnya bergerak dari encer ke pekat, jadi butuh energi.' },

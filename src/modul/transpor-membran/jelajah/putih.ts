@@ -7,7 +7,7 @@ import { buatSeret, lunak } from '../../jelajah/seret.ts'
 import { adeganVesikel } from '../adegan.ts'
 import { bakteri } from '../benda.ts'
 import { ARAH, ruangIsi } from './aturan.ts'
-import { buatLatihan, buatPanggung, geserLabel, taruhAdegan, type Kotak } from './panggung.ts'
+import { buatLatihan, buatPanggung, geserLabel, taruhAdegan, type Kotak } from '../../jelajah/panggung.ts'
 
 const { clamp, damp, lerp } = THREE.MathUtils
 

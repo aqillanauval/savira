@@ -9,7 +9,7 @@ import { buatSeret, lunak } from '../../jelajah/seret.ts'
 import { air, buatKanal, buatMembran, buatPembawa, glukosa, karbonDioksida, natrium, oksigen } from '../benda.ts'
 import { acak } from '../adegan.ts'
 import { JALUR, ruangIsi } from './aturan.ts'
-import { buatLatihan, bungkus } from './panggung.ts'
+import { buatLatihan, bungkus } from '../../jelajah/panggung.ts'
 
 const { clamp, damp, lerp } = THREE.MathUtils
 /** Letak protein kanal dan protein pembawanya. */

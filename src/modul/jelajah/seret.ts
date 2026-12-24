@@ -8,8 +8,8 @@ export const lunak = (u: number) => THREE.MathUtils.smoothstep(u, 0, 1)
 export const pegas = (u: number) => 1 + 2.3 * (u - 1) ** 3 + 1.3 * (u - 1) ** 2
 
 export type Tempat = { id: number; di: THREE.Vector3 }
-/** Keping yang diseret ke tempat kosong, atau cukup diketuk. `tempat`: yang masih kosong sekarang. */
-export function buatSeret(alat: Alat, benda: { m: THREE.Object3D; rumah: THREE.Vector3 }[], r: number, tempat: () => Tempat[], pasang: (keping: number, tempat: number) => void) {
+/** Keping yang diseret ke tempat kosong, atau cukup diketuk. `tempat`: yang masih kosong sekarang untuk keping itu. */
+export function buatSeret(alat: Alat, benda: { m: THREE.Object3D; rumah: THREE.Vector3 }[], r: number, tempat: (keping: number) => Tempat[], pasang: (keping: number, tempat: number) => void) {
   const isi = benda.map((b) => ({ ...b, kirim: null as Tempat | null, habis: false, besar: 1 }))
   type Keping = (typeof isi)[number]
   let pegang: Keping | null = null
@@ -19,9 +19,9 @@ export function buatSeret(alat: Alat, benda: { m: THREE.Object3D; rumah: THREE.V
     return Math.hypot(q.x - p.x, q.y - p.y)
   }
   const dekat = <T>(calon: T[], di: (t: T) => THREE.Vector3, p: Titik) => calon.map((t) => ({ t, d: jauh(di(t), p) })).sort((a, b) => a.d - b.d)[0]
-  const kosong = () => tempat().filter((t) => !isi.some((x) => x.kirim?.id === t.id))
+  const kosong = (k: Keping) => tempat(isi.indexOf(k)).filter((t) => !isi.some((x) => x.kirim?.id === t.id))
   const siap = () => isi.filter((x) => !x.habis && !x.kirim)
-  const tujuan = () => (pegang ? dekat(kosong(), (t) => t.di, alat.keLayar(pegang.m.position)) : undefined)
+  const tujuan = () => (pegang ? dekat(kosong(pegang), (t) => t.di, alat.keLayar(pegang.m.position)) : undefined)
   const ulang = () => {
     pegang = null
     for (const x of isi) {
@@ -53,20 +53,27 @@ export function buatSeret(alat: Alat, benda: { m: THREE.Object3D; rumah: THREE.V
       pegang = null
     },
     /** Mengirim satu keping tanpa menyeretnya. */
-    bantu() {
-      const [x, t] = [siap()[0], kosong()[0]]
-      if (x && t) x.kirim = t
+    bantu(k = isi.indexOf(siap()[0])) {
+      const x = isi[k]
+      const t = x && !x.habis && kosong(x)[0]
+      if (t) x.kirim = t
+    },
+    /** Dipanggil dari `pasang` untuk keping yang tidak cocok atau yang persediaannya tidak habis. `baru`: muncul lagi di rumahnya. */
+    kembali(k: number, baru = false) {
+      Object.assign(isi[k], { habis: false, besar: baru ? 0.1 : 1 })
+      isi[k].m.visible = true
+      if (baru) isi[k].m.position.copy(isi[k].rumah)
     },
     bidik() {
       const t = tujuan()
       if (t) return { di: t.t.di, r: r * 1.25, kena: t.d < 110 }
       const x = siap()[0]
-      return x && kosong().length ? { di: x.m.position, r: r * 1.5, kena: false } : null
+      return x && kosong(x).length ? { di: x.m.position, r: r * 1.5, kena: false } : null
     },
     detak(nyata: number, waktu: number) {
       isi.forEach((x, i) => {
         if (x.habis) return
-        const kirim = x.kirim && (tempat().find((t) => t.id === x.kirim!.id) ?? x.kirim).di
+        const kirim = x.kirim && (tempat(i).find((t) => t.id === x.kirim!.id) ?? x.kirim).di
         const ke = x === pegang ? tuju : (kirim ?? x.rumah)
         const cepat = x === pegang ? 26 : kirim ? 9 : 8
         const p = x.m.position
