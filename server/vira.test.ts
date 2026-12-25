@@ -4,6 +4,7 @@ import { SEMUA } from '../src/modul/semua.ts'
 import { cari } from '../src/vira/materi.ts'
 import { bacaSse } from '../src/vira/sse.ts'
 import { pembatas } from './batas.ts'
+import { MODEL_CADANGAN } from './gemini.ts'
 import { SISTEM } from './naskah.ts'
 import { hapusPribadi, mintaBerbahaya, tampakTertekan } from './saring.ts'
 import { catatUji, laporVira, tanyaVira, type Alat } from './vira.ts'
@@ -20,14 +21,15 @@ const aliran = (potong: string[], akhir = 'completed') =>
       .join('') + 'event: done\ndata: [DONE]\n\n',
   )
 
-function siapkan(jawab: () => Response = () => aliran(['Kromatid ', 'saudara berpisah.'])) {
+function siapkan(jawab: (model: string, sinyal: AbortSignal) => Response | Promise<Response> = () => aliran(['Kromatid ', 'saudara berpisah.'])) {
   const kirim: { alamat: string; kepala: Headers; isi: { input: string; system_instruction: string; store: boolean; model: string; safety_settings: unknown[] } }[] = []
   const log: Record<string, unknown>[] = []
   const alat: Alat = {
     env: { GEMINI_API_KEY: 'kunci-rahasia', GEMINI_MODEL: 'model-uji' },
     ambil: (async (alamat: string, o: RequestInit) => {
-      kirim.push({ alamat, kepala: new Headers(o.headers), isi: JSON.parse(String(o.body)) })
-      return jawab()
+      const isi = JSON.parse(String(o.body))
+      kirim.push({ alamat, kepala: new Headers(o.headers), isi })
+      return jawab(isi.model, o.signal!)
     }) as typeof fetch,
     kini: () => 1e12,
     catat: (x) => log.push(x),
@@ -150,6 +152,33 @@ test('jawaban yang diblokir Gemini menjadi penolakan ramah, galat lain menjadi g
   assert.equal((await hasil(await tanyaVira(minta({ pesan: 'hai' }), sibuk.alat))).gagal, 'sibuk')
   const kosong = siapkan(() => aliran([]))
   assert.equal((await hasil(await tanyaVira(minta({ pesan: 'hai' }), kosong.alat))).gagal, 'gagal')
+})
+
+test('saat model utama penuh atau diam, pertanyaannya diulang sekali ke model cadangan', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const cadangan = (kirim: { isi: { model: string } }[]) => kirim.map((k) => k.isi.model)
+  const penuh = siapkan((m) => (m === 'model-uji' ? Response.json({ error: { code: 'service_unavailable' } }, { status: 503 }) : aliran(['Dari cadangan.'])))
+  assert.equal((await hasil(await tanyaVira(minta({ pesan: 'hai' }), penuh.alat))).teks, 'Dari cadangan.')
+  assert.deepEqual(cadangan(penuh.kirim), ['model-uji', MODEL_CADANGAN])
+
+  const diam = (sinyal: AbortSignal) =>
+    new Promise<Response>((_, tolak) => {
+      sinyal.addEventListener('abort', () => tolak(sinyal.reason))
+      queueMicrotask(() => t.mock.timers.tick(8000))
+    })
+  const lama = siapkan((m, s) => (m === 'model-uji' ? diam(s) : aliran(['Dari cadangan.'])))
+  assert.equal((await hasil(await tanyaVira(minta({ pesan: 'hai' }), lama.alat))).teks, 'Dari cadangan.')
+  const mati = siapkan((_, s) => diam(s))
+  assert.equal((await hasil(await tanyaVira(minta({ pesan: 'hai' }), mati.alat))).gagal, 'sibuk')
+  assert.equal(mati.kirim.length, 2)
+})
+test('jawaban yang diblokir atau sudah mulai tertulis tidak diulang ke model cadangan', async () => {
+  const blokir = siapkan(() => Response.json({ error: { code: 'safety' } }, { status: 400 }))
+  await (await tanyaVira(minta({ pesan: 'hai' }), blokir.alat)).text()
+  assert.equal(blokir.kirim.length, 1)
+  const putus = siapkan(() => new Response('event: step.delta\ndata: {"event_type":"step.delta","delta":{"type":"text","text":"Jadi"}}\n\nevent: error\ndata: {"error":{"code":"service_unavailable","status":503}}\n\n'))
+  assert.equal((await hasil(await tanyaVira(minta({ pesan: 'hai' }), putus.alat))).gagal, 'sibuk')
+  assert.equal(putus.kirim.length, 1)
 })
 
 // ---------------------------------------------------------------- Pintu masuk

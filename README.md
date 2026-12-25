@@ -4,7 +4,7 @@ Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3
 
 Tanpa akun, siswa bisa mencoba satu modul beserta permainannya selama tiga jam, sekali saja. Dengan akun, semua modul terbuka, kemajuannya ikut ke perangkat lain, dan poinnya masuk papan peringkat. Akunnya cukup nama pengguna dan kata sandi, tanpa email.
 
-**Status:** Fase 2. Dua belas modul sudah bisa dipelajari: pembelahan sel, induksi magnet, bentuk molekul, transpor membran, sintesis protein, metabolisme, termodinamika, medan listrik, gelombang elektromagnetik, relativitas, elektrokimia, dan kimia organik. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah dibuat, tetapi belum pernah dijalankan dengan Gemini sungguhan. Akun dan papan peringkat sudah dibuat, tetapi belum pernah dijalankan di Vercel.
+**Status:** Fase 2. Dua belas modul sudah bisa dipelajari: pembelahan sel, induksi magnet, bentuk molekul, transpor membran, sintesis protein, metabolisme, termodinamika, medan listrik, gelombang elektromagnetik, relativitas, elektrokimia, dan kimia organik. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah menjawab dengan Gemini sungguhan, tetapi kedelapan uji wajibnya belum semuanya terjawab. Situsnya tayang di https://savira-sooty.vercel.app dengan basis data Neon.
 
 ## Menjalankan
 
@@ -78,7 +78,7 @@ Tanpa kunci, Vira mengutip materi SAVIRA dan semua fitur lain tetap berjalan. Un
 2. Jalankan ulang `npm run dev`.
 3. Jalankan `npm run uji-vira`, lalu baca kedelapan jawabannya. Isinya kasus wajib dari Bagian 10 master prompt.
 
-Di Vercel, isi nama yang sama di Settings, Environment Variables. Kuncinya hanya dibaca server. **Baca dulu batas umur Gemini di [docs/konsep.md](docs/konsep.md) bagian 7.1 sebelum membukanya untuk siswa.**
+Di Vercel, isi nama yang sama di Settings, Environment Variables. Kuncinya hanya dibaca server. Kalau model utamanya penuh atau diam 8 detik, pertanyaannya diulang sekali ke model cadangan di [server/gemini.ts](server/gemini.ts). **Baca dulu batas umur Gemini di [docs/konsep.md](docs/konsep.md) bagian 7.1 sebelum membukanya untuk siswa.**
 
 | Bagian | Berkas |
 | --- | --- |

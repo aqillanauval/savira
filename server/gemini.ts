@@ -5,6 +5,10 @@ import { bacaSse } from '../src/vira/sse.ts'
 const ALAMAT = 'https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse'
 /** Dipakai kalau GEMINI_MODEL tidak diisi, jadi kunci saja sudah cukup. */
 export const MODEL_BAWAAN = 'gemini-3.8-flash'
+/** Model stabil yang lebih ringan, dipakai hanya saat model utama tidak menjawab. */
+export const MODEL_CADANGAN = 'gemini-3.5-flash-lite'
+/** Sampai huruf pertama. Lebih lama dari ini, siswa mengira Vira macet. */
+const SABAR = 8000
 const TERBLOKIR = ['safety', 'jailbreak', 'prohibited_content', 'blocklist']
 
 export class AiGagal extends Error {
@@ -20,7 +24,30 @@ export type Keluaran = { teks: string } | { token: number; terpotong: boolean }
 
 const dariKode = (kode: unknown, status: number) => new AiGagal(TERBLOKIR.includes(String(kode)) ? 'terblokir' : status === 429 || status === 503 ? 'sibuk' : 'gagal', `Gemini ${status} ${String(kode ?? '')}`)
 
-export async function* tanyaAi({ kunci, model, sistem, masukan, sinyal, ambil = fetch }: Permintaan): AsyncGenerator<Keluaran> {
+/** Kalau model utama gagal atau diam sebelum menulis apa pun, pertanyaannya diulang sekali ke model cadangan. */
+export async function* tanyaAi(p: Permintaan): AsyncGenerator<Keluaran> {
+  for (const [ke, model] of [p.model, MODEL_CADANGAN].entries()) {
+    const lambat = new AbortController()
+    const jam = setTimeout(() => lambat.abort(new AiGagal('sibuk', `${model} belum menjawab`)), SABAR)
+    let mulai = false
+    try {
+      for await (const k of tanyaSekali({ ...p, model, sinyal: AbortSignal.any([p.sinyal, lambat.signal]) })) {
+        if ('teks' in k) {
+          mulai = true
+          clearTimeout(jam)
+        }
+        yield k
+      }
+      return
+    } catch (e) {
+      if (ke || mulai || p.sinyal.aborted || (e instanceof AiGagal && e.kode === 'terblokir')) throw e
+    } finally {
+      clearTimeout(jam)
+    }
+  }
+}
+
+async function* tanyaSekali({ kunci, model, sistem, masukan, sinyal, ambil = fetch }: Permintaan): AsyncGenerator<Keluaran> {
   const res = await ambil(ALAMAT, {
     method: 'POST',
     signal: sinyal,

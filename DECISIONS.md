@@ -723,6 +723,18 @@ Keenam ruang diselesaikan dengan sentuhan di lebar HP, mouse, dan gerakan tangan
 
 **Belum diuji:** Vercel dan Neon sungguhan, HP dan kamera sungguhan, pembaca layar, Safari, Firefox, dan banyak siswa sekaligus.
 
+## Tayang di Vercel, 25 Desember 2026
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Tempat | Vercel paket Hobby dan Neon paket Free, keduanya di Singapore | Gratis untuk memulai. Setiap push ke `main` langsung tayang |
+| Gemini penuh | Kalau `gemini-3.8-flash` gagal atau diam 8 detik, pertanyaannya diulang sekali ke `gemini-3.5-flash-lite` | Di hari pertama, 8 dari 10 pertanyaan uji gagal karena servernya penuh atau tidak menjawab, dan dua yang berhasil butuh 23 dan 43 detik |
+| Kalau cadangannya juga gagal | Vira mengutip materi, paling lama setelah 16 detik | Sebelumnya siswa bisa menunggu 45 detik |
+
+**Yang sudah diuji di situs yang tayang:** semua jenis halaman terbuka, kepala keamanannya terpasang, coba satu modul tanpa akun tercatat di Neon, modul kedua ditolak, dan papan peringkat menolak yang belum masuk.
+
+**Belum diuji di sana:** daftar, masuk, dan poin.
+
 ## Lighthouse
 
 ### Halaman depan sekarang
