@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  width: min(880px, calc(100% - 32px));
+  width: min(960px, calc(100% - 32px));
   height: 64px;
   padding: 0 8px 0 14px;
   border: var(--border);
@@ -76,6 +76,7 @@
   color: var(--ink);
 }
 .tema {
+  flex: none;
   width: 44px;
   height: 44px;
   border: 0;
@@ -887,7 +888,7 @@
   }
 }
 /* Di bawah lebar ini keenam tautan tidak muat sebaris. */
-@media (max-width: 767px) {
+@media (max-width: 960px) {
   .menu {
     display: block;
     margin-left: -12px;
@@ -907,5 +908,24 @@
     background: var(--surface);
     color: var(--text);
     font-size: 1.125rem;
+  }
+  .nav-tautan:popover-open a {
+    white-space: normal;
+  }
+}
+@media (max-width: 480px) {
+  .nav {
+    gap: 4px;
+  }
+  .menu {
+    margin-left: 0;
+  }
+  .g-tanda svg {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .nav .merek img {
+    height: 42px;
   }
 }

@@ -1823,7 +1823,10 @@ main.m-isi {
   font-weight: 600;
 }
 
-@media (min-width: 641px) {
+@media (min-width: 961px) {
+  .m-nav .nav-tautan .m-nav-sampul {
+    display: none;
+  }
   .m-nav .m-nav-nama {
     position: absolute;
     overflow: hidden;
@@ -1906,10 +1909,36 @@ main.m-isi {
     scroll-margin-top: 45svh;
   }
 }
+/* Kata terpanjang di judul pertanyaan tetap muat di HP paling kecil. */
+@media (max-width: 360px) {
+  .m-pancing h1 {
+    font-size: 2rem;
+  }
+}
+@media (max-width: 480px) {
+  /* Rumus pendek tetap utuh; yang lebih panjang dari layarnya boleh turun baris. */
+  .m-simbol {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .m-nav {
+    gap: 4px;
+  }
+  .m-nav .merek {
+    margin-right: auto;
+  }
+  /* Judulnya pindah ke baris pertama menu. */
+  .m-nav-judul {
+    display: none;
+  }
+}
 @media (max-width: 640px) {
   .m-isi :is(th, td) {
     padding-inline: 6px;
   }
+}
+@media (max-width: 960px) {
   .m-nav .nav-tautan a {
     justify-content: flex-start;
   }

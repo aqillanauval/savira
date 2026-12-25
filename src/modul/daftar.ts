@@ -1,7 +1,7 @@
 import type { Modul } from './jenis.ts'
 
 /** Ringkasan modul yang sudah jadi, untuk halaman depan yang tidak perlu memuat seluruh materinya. Dicocokkan dengan modul aslinya di isi.test.ts. */
-export type Ringkas = Pick<Modul, 'id' | 'simbol' | 'judul' | 'subjek'> & { bagian: { id: string; judul: string }[]; permainan: Pick<NonNullable<Modul['jelajah']>, 'judul' | 'alamat' | 'gambar' | 'ruang'> }
+export type Ringkas = Pick<Modul, 'id' | 'simbol' | 'judul' | 'subjek'> & { bagian: { id: string; judul: string }[]; /** Poin terbanyak yang bisa didapat dari modul ini. */ poin: number; permainan: Pick<NonNullable<Modul['jelajah']>, 'judul' | 'alamat' | 'gambar' | 'ruang'> }
 
 export const DAFTAR: Ringkas[] = [
   {
@@ -16,6 +16,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'variasi', judul: 'Pindah silang, asal keberagaman' },
       { id: 'hasil', judul: 'Hasil akhir, dua atau empat sel' },
     ],
+    poin: 390,
     permainan: { judul: 'Jelajah Sel', alamat: '/jelajah-sel.html', gambar: '/brand/jelajah-sel.webp', ruang: 4 },
   },
   {
@@ -30,6 +31,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'generator', judul: 'Generator' },
       { id: 'trafo', judul: 'Transformator' },
     ],
+    poin: 450,
     permainan: { judul: 'Nyalakan Kota', alamat: '/nyalakan-kota.html', gambar: '/brand/nyalakan-kota.webp', ruang: 5 },
   },
   {
@@ -44,6 +46,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'sudut', judul: 'Sudut ikatan' },
       { id: 'polar', judul: 'Kepolaran' },
     ],
+    poin: 450,
     permainan: { judul: 'Rakit Molekul', alamat: '/rakit-molekul.html', gambar: '/brand/rakit-molekul.webp', ruang: 5 },
   },
   {
@@ -58,6 +61,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'aktif', judul: 'Transpor aktif' },
       { id: 'vesikel', judul: 'Endositosis dan eksositosis' },
     ],
+    poin: 450,
     permainan: { judul: 'Misi Oralit', alamat: '/misi-oralit.html', gambar: '/brand/misi-oralit.webp', ruang: 5 },
   },
   {
@@ -73,6 +77,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'translasi', judul: 'Translasi' },
       { id: 'mutasi', judul: 'Mutasi' },
     ],
+    poin: 540,
     permainan: { judul: 'Pabrik Insulin', alamat: '/pabrik-insulin.html', gambar: '/brand/pabrik-insulin.webp', ruang: 6 },
   },
   {
@@ -89,6 +94,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'terang', judul: 'Reaksi terang' },
       { id: 'calvin', judul: 'Siklus Calvin' },
     ],
+    poin: 610,
     permainan: { judul: 'Jejak Energi', alamat: '/jejak-energi.html', gambar: '/brand/jejak-energi.webp', ruang: 6 },
   },
   {
@@ -105,6 +111,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'mesin', judul: 'Mesin kalor' },
       { id: 'entropi', judul: 'Hukum kedua dan entropi' },
     ],
+    poin: 610,
     permainan: { judul: 'Kereta Es Krim', alamat: '/kereta-es-krim.html', gambar: '/brand/kereta-es-krim.webp', ruang: 6 },
   },
   {
@@ -121,6 +128,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'kapasitor', judul: 'Kapasitor' },
       { id: 'petir', judul: 'Petir dan pelindungnya' },
     ],
+    poin: 610,
     permainan: { judul: 'Penjinak Petir', alamat: '/penjinak-petir.html', gambar: '/brand/penjinak-petir.webp', ruang: 6 },
   },
   {
@@ -137,6 +145,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'sinyal', judul: 'Mengirim pesan dan mengindra jauh' },
       { id: 'aman', judul: 'Manfaat, bahaya, dan cara aman' },
     ],
+    poin: 610,
     permainan: { judul: 'Kapal Tujuh Gelombang', alamat: '/kapal-tujuh-gelombang.html', gambar: '/brand/kapal-tujuh-gelombang.webp', ruang: 6 },
   },
   {
@@ -153,6 +162,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'kecepatan', judul: 'Setengah tambah setengah' },
       { id: 'energi', judul: 'Massa adalah energi' },
     ],
+    poin: 610,
     permainan: { judul: 'Kota Cahaya Lambat', alamat: '/kota-cahaya-lambat.html', gambar: '/brand/kota-cahaya-lambat.webp', ruang: 6 },
   },
   {
@@ -169,6 +179,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'faraday', judul: 'Menghitung endapan' },
       { id: 'korosi', judul: 'Korosi dan cara melawannya' },
     ],
+    poin: 610,
     permainan: { judul: 'Robot Penjaga Penyu', alamat: '/robot-penjaga-penyu.html', gambar: '/brand/robot-penjaga-penyu.webp', ruang: 6 },
   },
   {
@@ -185,6 +196,7 @@ export const DAFTAR: Ringkas[] = [
       { id: 'reaksi', judul: 'Reaksi senyawa organik' },
       { id: 'benzena', judul: 'Benzena dan turunannya' },
     ],
+    poin: 610,
     permainan: { judul: 'Peracik Aroma', alamat: '/peracik-aroma.html', gambar: '/brand/peracik-aroma.webp', ruang: 6 },
   },
 ]

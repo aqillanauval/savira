@@ -24,6 +24,8 @@
   --sky: #7cc9f7;
   --benar: #3ccb8f;
   --keliru: #ffb3a8;
+  /* Tulisan dan garis untuk isian yang perlu diperbaiki. */
+  --merah: #b3261e;
 
   /* Latar tiap kedalaman di pembuka, dan titik cetaknya. Dibaca juga oleh Panggung.tsx. */
   --latar-sel: #c6e6d0;
@@ -68,6 +70,7 @@
   --bayang: #6f6860;
   --aksen: #7cc9f7;
   --di-aksen: #1f1c1d;
+  --merah: #ff9d92;
 
   --latar-sel: #1c3227;
   --latar-molekul: #182c3a;

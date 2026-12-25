@@ -30,3 +30,6 @@ referensi/
 .env
 .env.*
 !.env.example
+
+# Basis data lokal untuk pengembangan
+.data/

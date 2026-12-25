@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faPlay } from '@fortawesome/free-solid-svg-icons'
+import { faLock, faPlay } from '@fortawesome/free-solid-svg-icons'
+import { terkunci, type Sesi } from '../akun/sesi.ts'
 import type { Diikuti } from './Kemajuanmu.tsx'
 
 const CERITA: Record<string, string> = {
@@ -17,21 +18,30 @@ const CERITA: Record<string, string> = {
   metabolisme: 'Besok kamu lomba lari. Masuk ke daun padi, tangkap cahaya matahari, lalu ikuti energinya sampai ke otot kakimu.',
 }
 
-export const Permainan = ({ modul }: { modul: Diikuti[] }) => (
+export const Permainan = ({ modul, sesi }: { modul: Diikuti[]; sesi: Sesi }) => (
   <section id="permainan" className="blok">
     <h2>Dua belas dunia untuk dijelajahi</h2>
     <p className="pengantar">Tiap ruang dibuka dengan latihan singkat, jadi kamu tahu gerakannya sebelum misinya dimulai.</p>
+    {!sesi.akun && (
+      <p className="dunia-akun">
+        Tanpa akun kamu bisa mencoba satu modul beserta permainannya, sekali saja.{' '}
+        <a className="tautan" href="/daftar.html">
+          Buat akun untuk membuka semuanya
+        </a>
+      </p>
+    )}
     <div className="dunia">
       {modul.map((m) => {
         const beres = m.k.jelajah?.ruang.length ?? 0
+        const kunci = terkunci(sesi, m.id)
         return (
-          <a key={m.id} className={`dunia-kartu ${m.subjek}`} href={m.permainan.alamat}>
+          <a key={m.id} className={`dunia-kartu ${m.subjek} ${kunci ? 'kunci' : ''}`} href={m.permainan.alamat}>
             <img src={m.permainan.gambar} alt="" loading="lazy" />
             <span className="dunia-teks">
               <b>{m.permainan.judul}</b>
               <span>{CERITA[m.id]}</span>
               <span className="dunia-main">
-                <FontAwesomeIcon icon={faPlay} aria-hidden /> {beres ? `Lanjutkan, ${beres} dari ${m.permainan.ruang} ruang selesai` : `Mainkan, ${m.permainan.ruang} ruang`}
+                <FontAwesomeIcon icon={kunci ? faLock : faPlay} aria-hidden /> {kunci ? 'Terbuka setelah kamu punya akun' : beres ? `Lanjutkan, ${beres} dari ${m.permainan.ruang} ruang selesai` : `Mainkan, ${m.permainan.ruang} ruang`}
               </span>
             </span>
           </a>

@@ -165,6 +165,8 @@ Usulan semula: buat endpoint `ask-vira` dengan penyedia yang bisa diganti, bangu
 
 Siswa di wifi sekolah biasanya terlihat sebagai satu alamat IP.
 
+**Sudah dibangun 25 Desember 2026 tanpa login tamu:** akun dengan nama pengguna dan kata sandi di Postgres biasa. Batas pendaftaran 80 per jam per alamat IP dan batas masuk 300 per 15 menit per alamat IP, jadi satu kelas bisa masuk bersamaan. Papan peringkat diperbarui tiap 30 detik. Butir tentang Supabase di bawah adalah usulan semula.
+
 - Login tamu Supabase dibatasi 30 per jam per IP secara bawaan [2]. Di kelas berisi 36 siswa, enam siswa terakhir gagal masuk. Naikkan batas itu dan pasang pelindung bot.
 - Batas 20 pesan Vira per 10 menit harus dihitung **per pengguna**. Batas per IP dibuat jauh lebih longgar.
 - Paket gratis Supabase memuat 200 koneksi real-time serentak dan menjeda proyek setelah satu minggu tanpa aktivitas [5]. Leaderboard cukup diperbarui berkala tiap 30 detik. Saat libur sekolah proyek bisa terjeda, jadi pakai paket berbayar sebelum rilis resmi.
@@ -206,7 +208,7 @@ PDF belum menempatkan panduan awal di fase mana pun, dan landing lengkap dibangu
 | 1. Tiga modul pertama | satu format data untuk semua modul; pembelahan sel, induksi magnet, dan bentuk molekul, lengkap dengan enam langkah belajar, soal, dan uji akhir; kendali mouse, sentuh, dan keyboard | ketiganya bisa dipelajari sampai selesai di HP; modul ketiga selesai tanpa mengubah kode halaman modul |
 | 1b. Vira dan halaman depan | tanya jawab dengan Gemini dan cadangannya, halaman depan tanpa contoh palsu, halaman privasi dan kredit | selesai dibangun 24 Desember 2026; delapan kasus wajib lulus dengan kunci sungguhan |
 | 2. Sembilan modul prioritas (transpor membran, sintesis protein, metabolisme, termodinamika, medan listrik, dan gelombang elektromagnetik selesai dibangun 24 Desember 2026, relativitas, elektrokimia, dan kimia organik 25 Desember 2026) | daftar di Bagian 1.1, ditambah bentuk Simulasi dan Cerita visual pertama | tiap modul diperiksa guru sebelum dibuka |
-| 3. Akun dan skor | tamu, Kode Lanjut, penilaian server, lampu, leaderboard | skor tidak bisa dipalsukan; 36 tamu bisa masuk dari satu IP |
+| 3. Akun dan skor (selesai dibangun 25 Desember 2026) | akun, coba satu modul tanpa akun, kode pemulihan, penilaian server, dasbor, papan peringkat | jawaban dinilai server; satu kelas bisa masuk dari satu IP; berjalan di Vercel dengan basis data sungguhan |
 | 4. Hand tracking | kalibrasi dan kursor tangan di semua modul; panel kamera dan kursornya sudah dipakai di permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, Misi Oralit, Pabrik Insulin, Jejak Energi, Kereta Es Krim, Penjinak Petir, Kapal Tujuh Gelombang, Kota Cahaya Lambat, Robot Penjaga Penyu, dan Peracik Aroma | kriteria Fase 3 di PDF |
 | 5. Panduan awal | onboarding 5 langkah (langkah Vira menyusul di Fase 6) | siswa baru sampai ke misi pertama tanpa bantuan |
 | 6. Ajari Vira | siswa menjelaskan ulang ke Vira | Vira tidak membenarkan penjelasan yang keliru |

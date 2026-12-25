@@ -1,8 +1,10 @@
 import type { Bagian, Modul } from '../src/modul/jenis.ts'
 import { SEMUA } from '../src/modul/semua.ts'
 import { bahan, titikDi } from '../src/vira/materi.ts'
-import { MENIT10, SEHARI, pembatas } from './batas.ts'
-import { AiGagal, tanyaAi } from './gemini.ts'
+import { MENIT10, SEHARI, pembatas, pembatasDb, type Pembatas } from './batas.ts'
+import { ambilDb } from './db.ts'
+import { AiGagal, MODEL_BAWAAN, tanyaAi } from './gemini.ts'
+import { alamatIp, baca, json, kue, pasangKue } from './http.ts'
 import { BANTUAN, BERBAHAYA, SAAT_KUIS, SISTEM, TIDAK_BISA } from './naskah.ts'
 import { hapusPribadi, mintaBerbahaya, penjaga, tampakTertekan } from './saring.ts'
 
@@ -16,32 +18,40 @@ export type Alat = {
   kini: () => number
   /** Hanya metadata. Isi percakapan tidak pernah masuk ke sini, kecuali laporan yang dikirim siswa sendiri. */
   catat: (x: Record<string, unknown>) => void
-  batas: ReturnType<typeof pembatas>
+  batas: Pembatas
+  /** Menyimpan laporan siswa. Benar kalau tersimpan. */
+  simpan?: (l: Laporan) => Promise<boolean>
 }
-const BAWAAN: Alat = { env: process.env, ambil: (...a) => fetch(...a), kini: Date.now, catat: (x) => console.log(JSON.stringify(x)), batas: pembatas() }
+type Laporan = { waktu: string; sebab: string; modul: string | null; tanya: string; jawab: string }
+
+/** Hitungannya di basis data. Kalau basis datanya belum dipasang atau sedang mati, dihitung di memori server ini. */
+function batasBersama(): Pembatas {
+  const cadangan = pembatas()
+  return {
+    async minta(daftar, kini) {
+      try {
+        const db = await ambilDb()
+        if (db) return await pembatasDb(db).minta(daftar, kini)
+      } catch {
+        // Dihitung di memori.
+      }
+      return cadangan.minta(daftar, kini)
+    },
+  }
+}
+async function simpanLaporan(l: Laporan) {
+  try {
+    const db = await ambilDb()
+    if (!db) return false
+    await db.query('insert into savira.laporan (waktu, sebab, modul, tanya, jawab) values ($1, $2, $3, $4, $5)', [l.waktu, l.sebab, l.modul, l.tanya, l.jawab])
+    return true
+  } catch {
+    return false
+  }
+}
+const BAWAAN: Alat = { env: process.env, ambil: (...a) => fetch(...a), kini: Date.now, catat: (x) => console.log(JSON.stringify(x)), batas: batasBersama(), simpan: simpanLaporan }
 
 // ---------------------------------------------------------------- Permintaan
-const json = (status: number, isi: unknown, kepala: Record<string, string> = {}) => Response.json(isi, { status, headers: { 'cache-control': 'no-store', ...kepala } })
-const kue = (req: Request, nama: string) => req.headers.get('cookie')?.match(new RegExp(`(?:^|; )${nama}=([^;]*)`))?.[1]
-const pasangKue = (req: Request, nama: string, isi: string, detik: number) => `${nama}=${isi}; Path=/api; HttpOnly; SameSite=Lax; Max-Age=${detik}${tuan(req).startsWith('localhost') ? '' : '; Secure'}`
-const tuan = (req: Request) => req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? new URL(req.url).host
-
-/** Menolak yang bukan dari situs ini, lalu membaca JSON-nya. */
-async function baca(req: Request, maks: number): Promise<{ isi: Record<string, unknown> } | { tolak: Response }> {
-  if (req.method !== 'POST') return { tolak: json(405, { alasan: 'cara' }, { allow: 'POST' }) }
-  const asal = req.headers.get('origin')
-  if (!asal || !URL.canParse(asal) || new URL(asal).host !== tuan(req)) return { tolak: json(403, { alasan: 'asal' }) }
-  const teks = await req.text()
-  if (teks.length > maks) return { tolak: json(413, { alasan: 'panjang' }) }
-  try {
-    const isi = JSON.parse(teks)
-    if (isi && typeof isi === 'object' && !Array.isArray(isi)) return { isi }
-  } catch {
-    // Dijawab di bawah.
-  }
-  return { tolak: json(400, { alasan: 'bentuk' }) }
-}
-
 type Pesan = { dari: 'siswa' | 'vira'; teks: string }
 type Masukan = { pesan: string; riwayat: Pesan[]; modul: Modul | null; bagian: Bagian | null; hotspot: string | null; kelas: string | null }
 
@@ -92,8 +102,9 @@ ${JSON.stringify(pesan.teks)}`,
 // ---------------------------------------------------------------- Bertanya
 /** GET /api/vira memberi tahu apakah AI-nya menyala. POST menjawab dengan aliran acara: `teks` menyambung, `ganti` mengganti seluruh jawaban, `gagal`, dan `selesai`. */
 export async function tanyaVira(req: Request, alat: Alat = BAWAAN): Promise<Response> {
-  const { GEMINI_API_KEY: kunci, GEMINI_MODEL: model } = alat.env
-  if (req.method === 'GET') return json(200, { ai: !!(kunci && model) })
+  const kunci = alat.env.GEMINI_API_KEY
+  const model = alat.env.GEMINI_MODEL || MODEL_BAWAAN
+  if (req.method === 'GET') return json(200, { ai: !!kunci })
   const b = await baca(req, 60_000)
   if ('tolak' in b) return b.tolak
   const m = periksa(b.isi)
@@ -113,11 +124,11 @@ export async function tanyaVira(req: Request, alat: Alat = BAWAAN): Promise<Resp
   if (tampakTertekan(m.pesan)) return tetap(BANTUAN, 'bantuan')
   if (mintaBerbahaya(m.pesan)) return tetap(BERBAHAYA, 'bahaya')
 
-  if (!kunci || !model) return json(503, { alasan: 'tanpa-ai' })
+  if (!kunci) return json(503, { alasan: 'tanpa-ai' })
 
   // Satu kelas sering memakai satu Wi-Fi, jadi batas per alamat jauh lebih longgar daripada batas per siswa.
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'lokal'
-  const tunggu = alat.batas.minta(
+  const ip = alamatIp(req)
+  const tunggu = await alat.batas.minta(
     [
       ...(id ? [[`id:${id}`, [{ banyak: 20, ms: MENIT10 }, { banyak: 100, ms: SEHARI }]] as [string, { banyak: number; ms: number }[]]] : []),
       [`ip:${ip}`, [{ banyak: 400, ms: MENIT10 }, { banyak: 3000, ms: SEHARI }]],
@@ -204,15 +215,15 @@ export async function catatUji(req: Request): Promise<Response> {
 }
 
 const SEBAB = ['keliru', 'membingungkan', 'tidak-pantas']
-/** POST /api/lapor. Satu-satunya tempat isi percakapan dicatat, atas pilihan siswa.
- *  shortcut: laporannya hanya masuk log server, yang cepat terhapus di paket gratis; simpan ke basis data di fase akun. */
+/** POST /api/lapor. Satu-satunya tempat isi percakapan dicatat, atas pilihan siswa. */
 export async function laporVira(req: Request, alat: Alat = BAWAAN): Promise<Response> {
   const b = await baca(req, 20_000)
   if ('tolak' in b) return b.tolak
   const { tanya, jawab, sebab, modul } = b.isi
   if (typeof tanya !== 'string' || typeof jawab !== 'string' || !jawab || !SEBAB.includes(sebab as string)) return json(400, { alasan: 'bentuk' })
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'lokal'
-  if (alat.batas.minta([[`lapor:${ip}`, [{ banyak: 60, ms: MENIT10 }]]], alat.kini())) return json(429, { alasan: 'batas' })
-  alat.catat({ jenis: 'laporan', waktu: new Date(alat.kini()).toISOString(), sebab, modul: SEMUA.find((m) => m.id === modul)?.id ?? null, tanya: hapusPribadi(tanya.slice(0, MAKS_PESAN)).teks, jawab: jawab.slice(0, 6000) })
+  if (await alat.batas.minta([[`lapor:${alamatIp(req)}`, [{ banyak: 60, ms: MENIT10 }]]], alat.kini())) return json(429, { alasan: 'batas' })
+  const l: Laporan = { waktu: new Date(alat.kini()).toISOString(), sebab: sebab as string, modul: SEMUA.find((m) => m.id === modul)?.id ?? null, tanya: hapusPribadi(tanya.slice(0, MAKS_PESAN)).teks, jawab: jawab.slice(0, 6000) }
+  // Tanpa basis data, laporannya masuk catatan server supaya tidak hilang.
+  if (!(await alat.simpan?.(l))) alat.catat({ jenis: 'laporan', ...l })
   return new Response(null, { status: 204 })
 }

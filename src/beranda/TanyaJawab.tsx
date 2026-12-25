@@ -5,7 +5,7 @@ import { PETA } from '../materi/peta.ts'
 const ISI: [tanya: string, jawab: ReactNode][] = [
   ['Apakah kameraku direkam?', 'Tidak. Gambar kamera hanya dibaca di perangkatmu untuk mengenali letak jari, lalu langsung dibuang. Kamera baru menyala setelah kamu menekan tombolnya.'],
   ['Harus pakai kamera?', 'Tidak. Semua percobaan dan permainan juga bisa dikerjakan dengan mouse, keyboard, atau layar sentuh.'],
-  ['Perlu membuat akun?', 'Tidak. Kemajuanmu tersimpan di perangkat ini. Papan peringkat antarsiswa baru dibuat setelah ada akun.'],
+  ['Perlu membuat akun?', 'Untuk membuka semua modul, ya. Tanpa akun kamu bisa mencoba satu modul beserta permainannya selama 3 jam, sekali saja. Mendaftar tidak memerlukan email, cukup nama samaran dan kata sandi.'],
   [
     'Siapa yang menjawab sebagai Vira?',
     <>

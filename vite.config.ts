@@ -1,13 +1,26 @@
 import react from '@vitejs/plugin-react'
+import { mkdirSync, readdirSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import type { ReadableStream } from 'node:stream/web'
 import { defineConfig, loadEnv, type Connect, type Plugin } from 'vite'
+import { akun } from './server/akun.ts'
+import { belajar, peringkat } from './server/belajar.ts'
+import { pakaiDb } from './server/db.ts'
 import { catatUji, laporVira, tanyaVira } from './server/vira.ts'
 import vercel from './vercel.json' with { type: 'json' }
 
-const RUTE: Record<string, (req: Request) => Promise<Response>> = { '/api/vira': tanyaVira, '/api/uji': catatUji, '/api/lapor': laporVira }
+const RUTE: Record<string, (req: Request) => Promise<Response>> = { '/api/vira': tanyaVira, '/api/uji': catatUji, '/api/lapor': laporVira, '/api/akun': akun, '/api/belajar': belajar, '/api/peringkat': peringkat }
+
+/** Tanpa DATABASE_URL, akun di komputer ini disimpan oleh Postgres kecil di folder .data. Tidak pernah ikut ke Vercel. */
+const dbLokal = (nama: string) =>
+  pakaiDb(async () => {
+    const { PGlite } = await import('@electric-sql/pglite')
+    mkdirSync('.data', { recursive: true })
+    const d = new PGlite(process.env.SAVIRA_DATA ?? `.data/${nama}`)
+    return { query: async <T>(sql: string, nilai?: unknown[]) => (nilai ? await d.query<T>(sql, nilai) : { rows: (await d.exec(sql)).at(-1)!.rows as T[] }) }
+  })
 
 /** Menjalankan fungsi di folder api/ saat `npm run dev` dan `npm run preview`, seperti yang dilakukan Vercel. */
 function api(): Plugin {
@@ -24,7 +37,8 @@ function api(): Plugin {
         ...(req.method === 'POST' && { body: Readable.toWeb(req) as ReadableStream, duplex: 'half' as const }),
       }),
     )
-    res.writeHead(r.status, Object.fromEntries(r.headers))
+    // Kuki tidak boleh digabung menjadi satu baris.
+    res.writeHead(r.status, { ...Object.fromEntries(r.headers), ...(r.headers.getSetCookie().length && { 'set-cookie': r.headers.getSetCookie() }) })
     if (r.body) await pipeline(Readable.fromWeb(r.body as ReadableStream), res).catch(() => {})
     else res.end()
   }
@@ -34,9 +48,9 @@ function api(): Plugin {
     // Pratinjau tautan butuh alamat lengkap. Vercel memberi alamatnya saat membangun situs.
     transformIndexHtml: (html) => html.replaceAll('%ASAL%', process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ''),
     // Kunci hanya masuk ke proses server ini. Vite tidak pernah menaruhnya di kode peramban.
-    config: (_, { mode }) => void Object.assign(process.env, loadEnv(mode, process.cwd(), ['GEMINI_', 'VIRA_'])),
-    configureServer: pasang,
-    configurePreviewServer: pasang,
+    config: (_, { mode }) => void Object.assign(process.env, loadEnv(mode, process.cwd(), ['GEMINI_', 'VIRA_', 'DATABASE_'])),
+    configureServer: (s) => (dbLokal('dev'), pasang(s)),
+    configurePreviewServer: (s) => (dbLokal('pratinjau'), pasang(s)),
   }
 }
 
@@ -46,5 +60,6 @@ export default defineConfig({
   plugins: [react(), api()],
   // Hasil build diuji dengan kepala keamanan yang sama seperti di Vercel.
   preview: { headers: Object.fromEntries(vercel.headers[0].headers.map((h) => [h.key, h.value])) },
-  build: { rolldownOptions: { input: ['index.html', 'pembelahan-sel.html', 'jelajah-sel.html', 'induksi-magnet.html', 'nyalakan-kota.html', 'bentuk-molekul.html', 'rakit-molekul.html', 'transpor-membran.html', 'misi-oralit.html', 'sintesis-protein.html', 'pabrik-insulin.html', 'metabolisme.html', 'jejak-energi.html', 'termodinamika.html', 'kereta-es-krim.html', 'medan-listrik.html', 'penjinak-petir.html', 'gelombang-elektromagnetik.html', 'kapal-tujuh-gelombang.html', 'relativitas.html', 'kota-cahaya-lambat.html', 'elektrokimia.html', 'robot-penjaga-penyu.html', 'kimia-organik.html', 'peracik-aroma.html', 'tentang.html', '404.html'] } },
+  // Semua halaman di folder utama ikut dibangun, kecuali dua halaman contoh untuk pengembang. Halaman baru jadi tidak bisa terlewat.
+  build: { rolldownOptions: { input: readdirSync(import.meta.dirname).filter((f) => f.endsWith('.html') && !['gaya.html', 'spike-gestur.html'].includes(f)) } },
 })

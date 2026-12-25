@@ -8,6 +8,8 @@ const BIRU = '#1967d6'
 const LANGIT = '#5cb3f6'
 const KACA = '#8fdcfb'
 const HIJAU = '#43f6be'
+/** Warna yang diganti saat Vira menjadi salah satu temannya. */
+export const WARNA_VIRA = { PUTIH, NAVY, BIRU, LANGIT, KACA }
 
 // Helm: bola yang sedikit persegi.
 const HELM = { x: 1.18, y: 0.95, z: 1.02, p: 0.9 }
@@ -243,6 +245,7 @@ const POSE = {
   sorak: [-0.08, 0, 0.05, /**/ 1.7, -0.6, 0.8, 0, /**/ 1.7, -0.6, 0.8, 0, /**/ 0, 0, 0.12, 0, /**/ 0, 0, 0, 0, /**/ 0, 1, 0, 1, /**/ 0, 1, 0, 1, /**/ 1, 0, 0],
   kagum: [-0.04, 0, -0.06, /**/ 1.05, 0.55, 0.4, 1.35, /**/ 1.05, 0.55, 0.4, 1.35, /**/ 0, 0, 0.05, 0, /**/ 0, 0, 0, 0, /**/ 1, 0, 0, 1.2, /**/ 1, 0, 0, 1.2, /**/ 0, 1, 0],
   laptop: [0.08, 0, 0.04, /**/ 0.3, 0.5, -0.35, 0.85, /**/ 0.3, 0.5, -0.35, 0.85, /**/ 1, 0, 0, 0, /**/ 0, 0, 1, 0, /**/ 0, 0, 1, 1, /**/ 0, 0, 1, 1, /**/ 1, 0, 0],
+  tutup: [0.1, -0.75, 0.1, /**/ 0.35, 0.6, -0.3, 0.9, /**/ 0.35, 0.6, -0.3, 0.9, /**/ 0, 0, 0, 0, /**/ 0, 0, 0, 0, /**/ 0, 0, 1, 1, /**/ 0, 0, 1, 1, /**/ 0, 1, 0],
   labu: [0.02, -0.1, 0.08, /**/ 0.4, 0.1, -0.2, 0.3, /**/ 1.45, -0.7, 0.95, 0, /**/ 0, 0.03, 0, 0, /**/ 0, 0, 0, 1, /**/ 1, 0, 0, 1, /**/ 1, 0, 0, 1, /**/ 1, 0, 0],
 }
 export type NamaPose = keyof typeof POSE
@@ -354,6 +357,8 @@ export function buatVira(awal: NamaPose = 'tunjuk') {
 
   return {
     grup,
+    /** Tempat hiasan kepala dipasang. */
+    kepala: isiKepala,
     get pose() {
       return kini
     },

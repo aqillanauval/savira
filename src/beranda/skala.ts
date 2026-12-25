@@ -20,5 +20,6 @@ export function pangkatPada(dalam: number) {
 export function bacaUkuran(pangkat: number) {
   const [dasar, nama] = SATUAN.find(([p]) => pangkat >= p - 1e-9) ?? SATUAN[SATUAN.length - 1]
   const nilai = Number((10 ** (pangkat - dasar)).toPrecision(pangkat - dasar >= 1 ? 2 : 1))
-  return `${nilai.toLocaleString('id-ID')} ${nama}`
+  // Angkanya tidak pernah sampai ribuan. Pemformat bawaan perlu puluhan milidetik saat pertama dipakai, tepat ketika halaman dibuka.
+  return `${String(nilai).replace('.', ',')} ${nama}`
 }

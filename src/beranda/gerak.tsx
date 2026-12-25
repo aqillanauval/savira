@@ -1,7 +1,8 @@
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { cancelFrame, frame, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { startTransition, useEffect, useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 
 /** Gulir roda dan touchpad dihaluskan; layar sentuh tetap memakai gulir bawaan.
  *  Lenis sendiri mematikan peredamnya saat pengguna meminta gerak dikurangi.
@@ -17,6 +18,29 @@ export function useGulirHalus(jangkar = true) {
       lenis.destroy()
     }
   }, [jangkar])
+}
+
+/** Bagian di bawah layar pertama dipasang satu per satu di sela waktu luang, jadi di HP halaman ini langsung bisa disentuh.
+ *  Tautan # yang ditekan sebelum selesai memasang semuanya dulu, supaya tujuannya ada. Saat dimuat ulang atau kembali ke sini,
+ *  semuanya dipasang sekaligus, karena peramban mengembalikan letak guliran hanya kalau halamannya sudah setinggi itu. */
+export function useBertahap(banyak: number) {
+  const [n, setN] = useState(() => {
+    const [masuk] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+    return location.hash || (masuk && masuk.type !== 'navigate') ? banyak : 0
+  })
+  useEffect(() => {
+    if (n >= banyak) return
+    const id = setTimeout(() => startTransition(() => setN(n + 1)), n ? 40 : 300)
+    return () => clearTimeout(id)
+  }, [n, banyak])
+  useEffect(() => {
+    const segera = (e: MouseEvent) => {
+      if (e.target instanceof Element && e.target.closest('a[href^="#"]')) flushSync(() => setN(banyak))
+    }
+    document.addEventListener('click', segera, true)
+    return () => document.removeEventListener('click', segera, true)
+  }, [banyak])
+  return n
 }
 
 /** Kertas terang atau gelap. Pilihannya ikut terbawa ke halaman lain. */

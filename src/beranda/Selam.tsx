@@ -3,7 +3,11 @@ import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode 
 import { Magnetik } from './komponen.tsx'
 import { TANDA, bacaUkuran, pangkatPada } from './skala.ts'
 
-const Panggung = lazy(() => import('../scenes/Panggung.tsx'))
+const Panggung = lazy(async () => {
+  const m = await import('../scenes/Panggung.tsx')
+  await m.siapkanMagnet()
+  return m
+})
 
 /** Tanpa WebGL halaman tetap terbaca, hanya tanpa model 3D. */
 class Jaga extends Component<{ children: ReactNode }, { gagal: boolean }> {

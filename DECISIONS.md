@@ -695,9 +695,41 @@ Keenam ruang diselesaikan dengan sentuhan di lebar HP, mouse, dan gerakan tangan
 
 **Belum diuji:** Gemini sungguhan (`npm run uji-vira` butuh kunci), pemasangan di Vercel, tangan dan HP sungguhan, pembaca layar, Safari, dan Firefox.
 
+## Akun, gerbang modul, dan papan peringkat, 25 Desember 2026
+
+| Topik | Keputusan | Alasan |
+| --- | --- | --- |
+| Identitas | Nama pengguna dan kata sandi, tanpa email | Banyak siswa belum punya email sendiri, dan data yang tidak dikumpulkan tidak bisa bocor |
+| Lupa kata sandi | Kode pemulihan 16 huruf yang ditampilkan sekali | Tanpa email tidak ada tautan pemulihan. Siswa yang kehilangan kata sandi dan kodenya tidak bisa dibantu |
+| Basis data | Postgres biasa lewat `pg`, disarankan Neon dari menu Storage di Vercel | Tidak terikat satu penyedia. Di komputer pengembang memakai PGlite, jadi tidak perlu memasang apa pun |
+| Tanpa akun | Satu modul beserta permainannya, tiga jam sejak dibuka, lalu tertutup | Permintaan pemilik: hanya satu modul dan tidak bisa berulang. Tiga jam cukup untuk satu modul sampai selesai |
+| Poin | Server menilai sendiri jawaban soal. Soal 10, uji akhir 15, ruang permainan 20, dan 5 kalau memakai petunjuk atau baru benar belakangan. Sekali per soal | Peramban tidak pernah mengirim angka poin, jadi angkanya tidak bisa diketik sendiri |
+| Papan peringkat | Mingguan sebagai tampilan awal, 50 besar, disegarkan tiap 30 detik, bisa disaring per lab dan kelas | Pemain baru punya peluang tiap Senin |
+| Terlihat di papan | Bawaannya terlihat, dan bisa dimatikan di Profil | Diberitahukan saat mendaftar, sebelum nama dipilih |
+| Sesi | Kuki yang tidak bisa dibaca skrip, 30 hari, atau sampai peramban ditutup | Komputer sekolah dipakai bergantian |
+| Data lama | Laporan Vira dihapus setelah 180 hari, tanda coba tanpa akun setelah 400 hari | Sama dengan yang tertulis di halaman Privasi |
+| Laporan jawaban Vira | Pindah ke basis data | Menggantikan catatan server di keputusan 24 Desember |
+
+**Keamanan yang diperiksa:** kata sandi diacak dengan scrypt sesuai ukuran OWASP, token sesi dan kode pemulihan hanya disimpan sidiknya, semua kueri memakai parameter, permintaan dari situs lain ditolak, percobaan masuk dibatasi per nama dan per alamat IP, nama yang tidak terdaftar dijawab selama nama yang terdaftar, dan pesan galat tidak memuat isi server. `npm audit` tidak menemukan celah.
+
+**Batas yang diketahui:**
+
+- Tanda coba tanpa akun ada di kuki. Siswa yang menghapus kuki atau memakai peramban lain bisa mencoba lagi. Kode modulnya sendiri terbuka untuk umum, jadi gerbang ini ajakan, bukan pengaman.
+- Server tidak melihat permainannya, jadi ruang yang selesai dipercaya, dengan batas laju. Siswa yang paham peramban bisa mengaku menyelesaikan ruang.
+- Pendaftaran memberi tahu kalau sebuah nama sudah dipakai. Itu tidak bisa dihindari selama nama harus unik.
+- UU Pelindungan Data Pribadi mensyaratkan persetujuan orang tua untuk data anak. Situsnya mengingatkan, tetapi tidak memeriksa. Mintalah izin lewat sekolah sebelum dipakai satu kelas.
+
+**Yang sudah diuji:** 40 tes server, satu di antaranya lewat driver `pg` yang sama dengan di Vercel dengan tiga pendaftaran bersamaan; daftar, masuk, pulihkan, ganti nama, kelas, teman, kata sandi, kode baru, dan hapus akun di peramban; dua pemain sekaligus, dengan urutan papan yang berubah tanpa dimuat ulang; ke-24 halaman modul dan permainan dengan akun dan sebagai tamu; lebar 320 px, tema gelap, gerak dikurangi, dan tanpa WebGL.
+
+**Belum diuji:** Vercel dan Neon sungguhan, HP dan kamera sungguhan, pembaca layar, Safari, Firefox, dan banyak siswa sekaligus.
+
 ## Lighthouse
 
 ### Halaman depan sekarang
+
+Setelah bagiannya dipasang bertahap, build produksi, simulasi HP, diukur dua kali: performa 70 dan 67, aksesibilitas, praktik baik, dan SEO 100, FCP 0,9 dan 1,9 detik, LCP 3,2 detik, CLS 0, Total Blocking Time 1,0 dan 1,1 detik. Pengukuran ketiga, bersamaan dengan pekerjaan lain di laptop, mendapat 58. Halaman masuk: performa 70, tiga lainnya 100. Target 80 **belum tercapai**; sisanya dari pembuatan model 3D dan WebGL.
+
+### Halaman depan sebelum dipasang bertahap
 
 Setelah Vira dan susunan baru, build produksi, simulasi HP, diukur dua kali: performa 61 dan 61, aksesibilitas, praktik baik, dan SEO 100, LCP 3,1 detik, CLS 0, Total Blocking Time 3,1 sampai 4,1 detik. Sekitar 1,9 detik di antaranya adalah Chrome uji yang menutup tab kosong sebelumnya sambil menunggu proses grafisnya, bukan pekerjaan halaman. Target 80 **belum tercapai**. Halaman Tentang, yang tanpa 3D, mendapat 100.
 

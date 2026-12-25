@@ -213,6 +213,17 @@ Di layar sentuh, menyeret ke atas dan ke bawah tetap menggulir halaman.
 - **Di laptop panelnya tidak menahan layar,** supaya model tetap bisa diputar sambil bertanya. Di HP panelnya memenuhi layar.
 - Kelas CSS-nya berawalan `v-`.
 
+### 6.8 Akun, dasbor, dan gerbang
+
+- **Satu benda pengikat: Kartu Lab.** Kartu 3D yang tergantung di tali, dengan teman Vira di dalamnya. Muncul di halaman depan, daftar, masuk, dan profil. Isinya berubah saat siswa mengetik, dan kartunya bisa diseret, diputar, serta berayun mengikuti guliran.
+- **Delapan teman, delapan warna:** langit, daun, bara, lebah, anggur, salju, arang, dan delima. Warna temannya menjadi warna dinding di belakang kartu. Daftarnya di [rupa.ts](src/akun/rupa.ts).
+- **Vira ikut bereaksi:** menunjuk saat menunggu, menutup mata saat kata sandi diketik, terkejut saat kata sandinya ditampilkan, dan bersorak saat berhasil.
+- **Podium 3D hanya berisi pemain sungguhan.** Kalau baru ada satu pemain, podiumnya berisi satu.
+- **Poin baru dirayakan di tempatnya,** lewat kabar kecil di pojok. Tidak ada layar yang menghentikan belajar.
+- **Tanpa WebGL** kartunya tetap tampil datar, dan semua formulir tetap bisa dipakai.
+- **Kesalahan isian** muncul setelah siswa meninggalkan kolomnya, hilang begitu ia memperbaikinya, dan tombol kirim tidak pernah mati.
+- Kelas CSS-nya berawalan `a-` (formulir), `d-` (dasbor), `g-` (gerbang), dan `kk` (ajakan di halaman depan).
+
 ## 7. Maskot dan logo
 
 Keduanya model 3D yang dibuat dengan kode, tanpa berkas model yang perlu diunduh. Gambar asli tetap ada di `brand/source/` sebagai acuan bentuk.

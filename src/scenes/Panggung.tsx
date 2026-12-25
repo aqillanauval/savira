@@ -130,6 +130,17 @@ function buatSerpih() {
   return p
 }
 
+/** Menunggu peramban senggang, paling lama satu detik. Safari lama belum punya `requestIdleCallback`. */
+const senggang = () => new Promise<unknown>((r) => ('requestIdleCallback' in window ? requestIdleCallback(r, { timeout: 1000 }) : setTimeout(r, 120)))
+
+/** Magnetnya dibuat di giliran sendiri sebelum kanvas dinyalakan, supaya keduanya tidak menahan layar sekaligus. */
+let magnetSiap: ReturnType<typeof buatMagnet> | undefined
+export async function siapkanMagnet() {
+  await senggang()
+  magnetSiap = buatMagnet()
+  await senggang()
+}
+
 type Props = {
   dalam: MotionValue<number>
   arah: { x: MotionValue<number>; y: MotionValue<number> }
@@ -161,7 +172,9 @@ function Penyelaman({ dalam, arah, still, gelap, label, gelembung, sapa, onSiap 
       m.visible = i === 0
       return m
     })
-    return { kertas, lubang, serpih: buatSerpih(), magnet: buatMagnet(), bab: [] as (Benda | undefined)[], vira: null as Vira | null, masuk: 0 }
+    const magnet = magnetSiap ?? buatMagnet()
+    magnetSiap = undefined
+    return { kertas, lubang, serpih: buatSerpih(), magnet, bab: [] as (Benda | undefined)[], vira: null as Vira | null, masuk: 0 }
   }, [])
 
   // Model dibuat satu per satu dan shadernya disusun di latar belakang, supaya halaman tidak membeku.
@@ -189,7 +202,7 @@ function Penyelaman({ dalam, arah, still, gelap, label, gelembung, sapa, onSiap 
       if (!hidup) return
       onSiap()
       for (const buat of giliran) {
-        await new Promise((r) => setTimeout(r, 120))
+        await senggang()
         if (!hidup) return
         const g = buat()
         await gl.compileAsync(g, camera, scene)
@@ -197,6 +210,8 @@ function Penyelaman({ dalam, arah, still, gelap, label, gelembung, sapa, onSiap 
         scene.add(g)
         invalidate()
       }
+      // Di HP model bagian bawah dibuat saat didekati: guliran jari tetap mulus, dan pembuka cepat bisa disentuh.
+      if (window.matchMedia('(pointer: coarse)').matches) return
       const { siapkan } = await import('./studio.ts')
       if (hidup) await siapkan()
     }

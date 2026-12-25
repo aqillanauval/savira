@@ -10,7 +10,7 @@ document.documentElement.dataset.theme = (tema ? tema === 'gelap' : matchMedia('
 
 const tombol = document.querySelector<HTMLButtonElement>('#hapus-data')
 tombol?.addEventListener('click', () => {
-  if (!confirm('Hapus semua kemajuan belajar, pilihan, dan percakapan Vira di perangkat ini? Ini tidak bisa dibatalkan.')) return
+  if (!confirm('Hapus semua kemajuan belajar, pilihan, dan percakapan Vira di perangkat ini? Ini tidak bisa dibatalkan. Akunmu, kalau ada, tidak ikut terhapus.')) return
   const kabar = document.querySelector('#hapus-kabar')!
   try {
     for (const tempat of [localStorage, sessionStorage]) for (const k of Object.keys(tempat)) if (k.startsWith('savira:')) tempat.removeItem(k)

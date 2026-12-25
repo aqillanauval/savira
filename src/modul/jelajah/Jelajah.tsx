@@ -6,6 +6,9 @@ import { useTema } from '../../beranda/gerak.tsx'
 import { Tombol } from '../../beranda/komponen.tsx'
 import type { StatusKamera, Tangan } from '../../engine/pelacak.ts'
 import type { Isyarat } from '../../engine/tangan.ts'
+import { Gerbang } from '../../akun/Gerbang.tsx'
+import { nilai as kirimNilai } from '../../akun/sesi.ts'
+import { TombolAkun } from '../../akun/Tanda.tsx'
 import { bukaVira } from '../../vira/obrolan.ts'
 import { baca, simpan } from '../kemajuan.ts'
 import { awalKecil, awalMain, cara, dinilai, faseKini, langkahKini, langkahMain, latihan, tahap, tindak as jalankan, tugas, type Kontrol, type MisiProps } from './aturan.ts'
@@ -32,7 +35,13 @@ const rapat = (teks: string) => teks.replace(/(\d) (?=\S{1,3}\b)/g, '$1\u00a0')
 const tunggu = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 /** Satu permainan jelajah. `permainan` harus objek yang tetap, bukan yang dibuat ulang tiap kali digambar. */
-export function Jelajah({ permainan: P }: { permainan: Permainan }) {
+export const Jelajah = ({ permainan }: { permainan: Permainan }) => (
+  <Gerbang modul={permainan.modul} judul={permainan.judul}>
+    <IsiJelajah permainan={permainan} />
+  </Gerbang>
+)
+
+function IsiJelajah({ permainan: P }: { permainan: Permainan }) {
   const RUANG = P.ruang
   const still = useReducedMotion() ?? false
   const [gelap, balikTema] = useTema()
@@ -61,6 +70,7 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
   const garis = useRef<HTMLElement>(null)
   const panah = useRef<HTMLButtonElement>(null)
   const contoh = useRef<HTMLDivElement>(null)
+  const panelKamera = useRef<HTMLElement>(null)
   const kursor = useRef<HTMLDivElement>(null)
   const sibuk = useRef(false)
   /** Ruang yang gerakan tangannya sudah dilatih. */
@@ -83,6 +93,7 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
     dunia.current?.terapkan(m)
     if (m.langkah > lama.langkah && dinilai(r, lama)) setNilai((n) => ({ tepat: n.tepat + m.tepat - lama.tepat, dari: n.dari + 1 }))
     const selesai = tahap(r, m) === 'selesai' && m !== lama
+    if (selesai) kirimNilai({ aksi: 'ruang', modul: P.modul, ke: kini.current.nomor })
     if (selesai || m.temuan.length > lama.temuan.length) {
       const k = baca(P.modul)
       const j = k.jelajah ?? { ruang: [], temuan: [] }
@@ -188,16 +199,23 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
       const { innerWidth: w, innerHeight: h } = window
       const rendah = w > h && h <= 520
       const sempit = !rendah && (w <= 900 || w < h)
-      const atas = pita.current.getBoundingClientRect().bottom + 12
+      /** Panel di sisi atas layar tegak. Yang sedang tidak tampil tidak punya tinggi. */
+      const diAtas = (el: HTMLElement | null) => {
+        const r = el?.getBoundingClientRect()
+        return sempit && r?.height && r.top < h / 2 ? r : null
+      }
+      const [c, k] = [diAtas(contoh.current), diAtas(panelKamera.current)]
+      const atas = Math.max(pita.current.getBoundingClientRect().bottom + 12, c ? c.bottom + 8 : 0)
       const v = vira.current.getBoundingClientRect()
       const kerja = !('temuan' in ruang)
       vira.current.parentElement!.style.setProperty('--vira', `${h - v.top}px`)
-      dunia.current?.aturBebas(sempit ? { atas: atas + (pakaiTangan && ke !== null ? 150 : 0), kanan: 0, bawah: h - v.top + (kerja || pakaiTangan ? 8 : 66), kiri: 0 } : kerja ? { atas, kanan: rendah ? 150 : 260, bawah: rendah ? 4 : 24, kiri: v.right + 16 } : { atas: 0, kanan: 0, bawah: 0, kiri: 0 })
+      dunia.current?.aturBebas(sempit ? { atas, kanan: 0, bawah: h - v.top + (kerja || pakaiTangan ? 8 : 66), kiri: 0, kamera: k && { kiri: k.left - 8, bawah: k.bottom + 8 } } : kerja ? { atas, kanan: rendah ? 150 : 260, bawah: rendah ? 4 : 24, kiri: v.right + 16 } : { atas: 0, kanan: 0, bawah: 0, kiri: 0 })
     }
     hitung()
     const ro = new ResizeObserver(hitung)
     if (vira.current) ro.observe(vira.current)
     if (pita.current) ro.observe(pita.current)
+    if (panelKamera.current) ro.observe(panelKamera.current)
     window.addEventListener('resize', hitung)
     return () => {
       ro.disconnect()
@@ -298,6 +316,7 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
         <button type="button" className="tema" onClick={balikTema} aria-label={gelap ? 'Pakai kertas terang' : 'Pakai kertas gelap'}>
           <FontAwesomeIcon icon={gelap ? faSun : faMoon} aria-hidden />
         </button>
+        <TombolAkun />
       </header>
 
       {layar === 'main' && (
@@ -337,7 +356,7 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
                       </Tombol>
                     </>
                   ) : (
-                    <p className={main.pesan ? 'j-cara' : ''}>{cara(ruang, main, kontrol)}</p>
+                    <p data-cara className={main.pesan ? 'j-cara' : ''}>{cara(ruang, main, kontrol)}</p>
                   )}
                   {langkah?.jawab && (
                     <div className="j-jawab" role="group" aria-label={tugas(ruang, main)}>
@@ -369,13 +388,13 @@ export function Jelajah({ permainan: P }: { permainan: Permainan }) {
       )}
       {layar === 'akhir' && <Akhir permainan={P} nilai={nilai} temuan={catatan.temuan} onLagi={() => (setNilai({ tepat: 0, dari: 0 }), masuk(0))} />}
 
-      <figure className="j-kamera" hidden={!kameraHidup}>
+      <figure ref={panelKamera} className="j-kamera" hidden={!kameraHidup}>
         <canvas ref={tangan.kanvas} width="320" height="240" aria-hidden />
         <figcaption>
           <span role="status">{status && STATUS[status]}</span>
           <small>Video tidak keluar dari perangkatmu</small>
           <button type="button" className="tautan" onClick={matikanKamera}>
-            <FontAwesomeIcon icon={faVideoSlash} aria-hidden /> Matikan kamera
+            <FontAwesomeIcon icon={faVideoSlash} aria-hidden /> <span>Matikan kamera</span>
           </button>
         </figcaption>
       </figure>

@@ -11,7 +11,7 @@ import type { Alat, Ruang, Sasaran, Titik } from './ruang.ts'
 
 const { clamp, damp } = THREE.MathUtils
 /** Pinggir layar yang tertutup panel, dalam piksel. Adegannya dipusatkan di sisa ruangnya. */
-export type Bebas = { atas: number; kanan: number; bawah: number; kiri: number }
+export type Bebas = { atas: number; kanan: number; bawah: number; kiri: number; /** Sudut kanan atas yang tertutup panel kamera di HP. */ kamera?: { kiri: number; bawah: number } | null }
 type Opsi = {
   ruang: RuangMain[]
   buatRuang: (id: string, alat: Alat, untuk?: string) => Ruang
@@ -104,10 +104,18 @@ export function bukaDunia({ ruang: RUANG, buatRuang, kanvas, lapis, cincin, kurs
   }
 
   const tengah = { x: 0, y: 0, s: 0 }
+  const lega = (b: Bebas) => {
+    const w = Math.max(120, layar.w - b.kiri - b.kanan)
+    const h = Math.max(120, layar.h - b.atas - b.bawah)
+    return { w, h, x: b.kiri + w / 2, y: b.atas + h / 2 }
+  }
+  /** Meja kerja dilihat lurus dari depan, jadi panel kamera tidak boleh menutupinya: adegannya pindah ke bawah atau ke kiri panel, mana yang lebih lega. */
   const areaBebas = () => {
-    const w = Math.max(120, layar.w - bebas.kiri - bebas.kanan)
-    const h = Math.max(120, layar.h - bebas.atas - bebas.bawah)
-    return { w, h, x: bebas.kiri + w / 2, y: bebas.atas + h / 2 }
+    const k = bebas.kamera
+    if (!k || !ruang?.kerja) return lega(bebas)
+    const [kw, kh] = ruang.kerja.kotak
+    const [turun, menepi] = [lega({ ...bebas, atas: Math.max(bebas.atas, k.bawah) }), lega({ ...bebas, kanan: layar.w - k.kiri })]
+    return Math.min(turun.w / kw, turun.h / kh) >= Math.min(menepi.w / kw, menepi.h / kh) ? turun : menepi
   }
   function aturKamera(dt: number) {
     const a = areaBebas()

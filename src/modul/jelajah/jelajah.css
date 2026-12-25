@@ -888,6 +888,10 @@
     inset: 8px 8px auto;
     gap: 6px;
   }
+  /* Selagi bermain, tempatnya dipakai nama ruang. */
+  .j[data-layar='main'] :is(.g-aku, .g-tanda) {
+    display: none;
+  }
   .j-bar > * {
     min-height: 46px;
   }
@@ -1002,9 +1006,41 @@
     bottom: auto;
     width: 128px;
   }
+  /* Tombolnya tinggal ikon, supaya panelnya pendek dan adegannya tetap terlihat. */
   .j-kamera figcaption {
-    padding: 6px 8px 0;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: center;
+    padding: 0 0 0 8px;
     font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+  .j-kamera .tautan {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    padding: 0;
+  }
+  .j-kamera .tautan span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .j-jawab:has(> :nth-child(4)) button:has(.j-gerakan) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 56px;
+    padding: 4px 8px;
+    font-size: 0.875rem;
+    text-align: left;
+  }
+  .j-jawab:has(> :nth-child(4)) .j-gerakan {
+    flex: none;
+    width: 32px;
+    height: 44px;
   }
   .j-kamera small {
     display: none;
@@ -1067,6 +1103,13 @@
   }
 }
 
+/* HP pendek: gambar gerakan di tombolnya sudah menjelaskan caranya, jadi kalimatnya mengalah untuk adegan. */
+@media (max-width: 640px) and (max-height: 720px) {
+  .j-kata:has(.j-jawab .j-gerakan) > [data-cara] {
+    display: none;
+  }
+}
+
 /* HP yang direbahkan: semua panel di kiri, adegannya di kanan. */
 @media (orientation: landscape) and (max-height: 520px) {
   .j-bar {
@@ -1094,6 +1137,10 @@
     width: 48px;
     padding: 0;
   }
+  /* Judulnya disembunyikan di sini, jadi tombol di kanan perlu didorong. Tanpa ini tulisan tugasnya tertutup. */
+  .j-bar > .j-keluar {
+    margin-right: auto;
+  }
   .j-tugas {
     top: 8px;
     left: 64px;
@@ -1114,6 +1161,13 @@
     width: 108px;
     max-height: calc(100% - 16px);
     overflow: auto;
+  }
+  /* Tanpa kamera ada satu tombol lagi di kanan: Pakai tangan. */
+  [data-kamera='false'] .j-misi {
+    right: 172px;
+  }
+  [data-kamera='false'] .j-tugas {
+    max-width: calc(100% - 354px);
   }
   .j-misi summary {
     justify-content: center;

@@ -1,4 +1,4 @@
-/** Kemajuan belajar di peranti ini. Belum ada akun, jadi disimpan di localStorage. */
+/** Kemajuan belajar. Salinannya di localStorage supaya halaman langsung terbuka; untuk yang punya akun, server menyimpan gabungan semua perangkatnya. */
 export type Catatan = {
   tebak?: number
   /** Percobaannya selesai: tingkat Kenal. */
@@ -26,7 +26,26 @@ export function catatJawaban(c: Catatan, soal: string, tepat: boolean, kini: num
   return { ...c, benar, ...(benar.length >= 2 && { paham: kini }) }
 }
 
-const kunci = (modul: string) => `savira:${modul}`
+let pemilik = ''
+/** Tiap akun punya tempat sendiri, jadi kemajuan dua siswa di komputer yang sama tidak tercampur. Kosong berarti tamu. */
+export const milik = (nama: string) => void (pemilik = nama && `@${nama.toLowerCase()}:`)
+export const kunci = (modul: string) => `savira:${pemilik}${modul}`
+
+const satukan = (a: string[] = [], b: string[] = []) => [...new Set([...a, ...b])]
+const terkecil = (a?: number, b?: number) => (a && b ? Math.min(a, b) : (a ?? b))
+/** Gabungan dua catatan: yang sudah dicapai di salah satunya tidak pernah hilang. */
+export function gabung(a: Kemajuan, b: Kemajuan): Kemajuan {
+  const bagian: Kemajuan['bagian'] = {}
+  for (const id of satukan(Object.keys(a.bagian), Object.keys(b.bagian))) {
+    const x = a.bagian[id] ?? {}
+    const y = b.bagian[id] ?? {}
+    const c: Catatan = { tebak: x.tebak ?? y.tebak, coba: x.coba || y.coba, susun: x.susun || y.susun, benar: satukan(x.benar, y.benar), paham: terkecil(x.paham, y.paham), kuat: x.kuat || y.kuat }
+    bagian[id] = JSON.parse(JSON.stringify(c))
+  }
+  const uji = a.uji && b.uji ? (b.uji.benar > a.uji.benar ? b.uji : a.uji) : (a.uji ?? b.uji)
+  const jelajah = (a.jelajah || b.jelajah) && { ruang: satukan(a.jelajah?.ruang, b.jelajah?.ruang), temuan: satukan(a.jelajah?.temuan, b.jelajah?.temuan) }
+  return { bagian, ...(uji && { uji }), ...(jelajah && { jelajah }) }
+}
 
 export function baca(modul: string): Kemajuan {
   try {
@@ -38,7 +57,12 @@ export function baca(modul: string): Kemajuan {
   return { bagian: {} }
 }
 
-export function simpan(modul: string, k: Kemajuan) {
+let pendengar: ((modul: string) => void) | null = null
+/** Dipanggil tiap kali kemajuan berubah, untuk mengirimnya ke akun. */
+export const saatDisimpan = (f: typeof pendengar) => void (pendengar = f)
+/** `kabari` salah untuk salinan yang datang dari akunnya sendiri. */
+export function simpan(modul: string, k: Kemajuan, kabari = true) {
+  if (kabari) pendengar?.(modul)
   try {
     localStorage.setItem(kunci(modul), JSON.stringify(k))
   } catch {

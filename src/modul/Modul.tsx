@@ -5,6 +5,9 @@ import { Suspense, lazy, memo, useCallback, useEffect, useRef, useState, useSync
 import { Tombol } from '../beranda/komponen.tsx'
 import { useGulirHalus, useTema } from '../beranda/gerak.tsx'
 import { Tiga } from '../beranda/Tiga.tsx'
+import { Gerbang } from '../akun/Gerbang.tsx'
+import { nilai } from '../akun/sesi.ts'
+import { TombolAkun } from '../akun/Tanda.tsx'
 import { bukaVira, catatUji } from '../vira/obrolan.ts'
 import type { Atur, Bagian, Blok, Modul } from './jenis.ts'
 import type { Lab } from './lab.ts'
@@ -31,7 +34,14 @@ const LampuBagian = ({ c, sebut = false }: { c?: Catatan; sebut?: boolean }) => 
 
 type Umum = { modul: Modul; lab: Lab; k: Kemajuan; onCatat: (id: string, ubah: (c: Catatan) => Catatan) => void }
 
-export function HalamanModul({ modul, lab }: { modul: Modul; lab: Lab }) {
+type HalamanProps = { modul: Modul; lab: Lab }
+export const HalamanModul = (p: HalamanProps) => (
+  <Gerbang modul={p.modul.id} judul={p.modul.judul}>
+    <IsiModul {...p} />
+  </Gerbang>
+)
+
+function IsiModul({ modul, lab }: HalamanProps) {
   const di = useHash()
   const [gelap, balikTema] = useTema()
   const [k, setK] = useState(() => baca(modul.id))
@@ -75,6 +85,9 @@ export function HalamanModul({ modul, lab }: { modul: Modul; lab: Lab }) {
             {modul.judul}
           </a>
           <span id="menu" popover="auto" className="nav-tautan" onClick={(e) => e.currentTarget.matches(':popover-open') && e.currentTarget.hidePopover()}>
+            <a className="m-nav-sampul" href="#" aria-current={di === '' ? 'page' : undefined}>
+              {modul.judul}
+            </a>
             {modul.bagian.map((b, i) => (
               <a key={b.id} href={`#${b.id}`} aria-current={di === b.id ? 'page' : undefined}>
                 <b>{i + 1}</b>
@@ -92,6 +105,7 @@ export function HalamanModul({ modul, lab }: { modul: Modul; lab: Lab }) {
           <button type="button" className="tema menu" popoverTarget="menu" aria-label="Daftar bagian">
             <FontAwesomeIcon icon={faBars} aria-hidden />
           </button>
+          <TombolAkun />
         </nav>
         <main ref={isi} key={di} className="m-isi">
           {b ? <HalamanBagian {...umum} b={b} nomor={nomor} /> : di === 'uji' ? <Uji {...umum} onNilai={(uji) => setK((l) => ({ ...l, uji }))} onAktif={setUjian} /> : di === 'rangkuman' ? <Rangkuman {...umum} /> : <Sampul {...umum} />}
@@ -327,7 +341,7 @@ const Akhir = memo(function Akhir({ modul, nomor, c, onCatat }: AkhirProps) {
       <p className="m-akhir-ket">
         <LampuBagian c={c} sebut /> <span>Lampunya menyala penuh setelah kamu benar di 2 soal berbeda tanpa petunjuk.</span>
       </p>
-      <KuisBagian b={b} onJawab={(id, tepat) => onCatat(b.id, (l) => catatJawaban(l, id, tepat, Date.now()))} />
+      <KuisBagian modul={modul.id} b={b} onJawab={(id, tepat) => onCatat(b.id, (l) => catatJawaban(l, id, tepat, Date.now()))} />
       <a className="m-berikut" href={berikut ? `#${berikut.id}` : '#uji'}>
         <span>{berikut ? `Bagian ${nomor + 2}. ${berikut.judul}` : 'Uji akhir'}</span>
         <strong>{berikut?.tanya ?? `${modul.uji.length} soal dari semua bagian. Siap?`}</strong>
@@ -337,7 +351,7 @@ const Akhir = memo(function Akhir({ modul, nomor, c, onCatat }: AkhirProps) {
   )
 })
 
-function KuisBagian({ b, onJawab }: { b: Bagian; onJawab: (id: string, tepat: boolean) => void }) {
+function KuisBagian({ modul, b, onJawab }: { modul: string; b: Bagian; onJawab: (id: string, tepat: boolean) => void }) {
   const [ke, setKe] = useState(0)
   if (ke === b.soal.length)
     return (
@@ -348,7 +362,7 @@ function KuisBagian({ b, onJawab }: { b: Bagian; onJawab: (id: string, tepat: bo
         </button>
       </p>
     )
-  return <SoalKartu key={ke} s={b.soal[ke]} judul={b.judul} ke={ke + 1} dari={b.soal.length} lanjut={ke + 1 < b.soal.length ? 'Soal berikutnya' : 'Selesai'} onJawab={(benar, petunjuk) => onJawab(`b${ke}`, benar && !petunjuk)} onLanjut={() => setKe(ke + 1)} />
+  return <SoalKartu key={ke} s={b.soal[ke]} judul={b.judul} ke={ke + 1} dari={b.soal.length} lanjut={ke + 1 < b.soal.length ? 'Soal berikutnya' : 'Selesai'} onKunci={(pilih, petunjuk) => nilai({ aksi: 'jawab', modul, bagian: b.id, ke, pilih, petunjuk })} onJawab={(benar, petunjuk) => onJawab(`b${ke}`, benar && !petunjuk)} onLanjut={() => setKe(ke + 1)} />
 }
 
 // ---------------------------------------------------------------- Penjelasan
@@ -653,6 +667,7 @@ function Uji({ modul, onCatat, onNilai, onAktif }: Umum & { onNilai: (n: { benar
         dari={dari}
         sekali
         lanjut={ke + 1 < dari ? 'Soal berikutnya' : 'Lihat hasil'}
+        onKunci={(pilih, petunjuk) => nilai({ aksi: 'jawab', modul: modul.id, bagian: 'uji', ke, pilih, petunjuk })}
         onJawab={(tepat, petunjuk) => {
           const baru = [...hasil, tepat]
           setHasil(baru)

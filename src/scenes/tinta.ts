@@ -83,11 +83,15 @@ export function rakit(bagian: Bagian[]) {
   const c = new THREE.Color()
   const siap = bagian.map(([g, warna]) => {
     const n = g.attributes.position.count
-    if (!g.index) g.setIndex(Array.from({ length: n }, (_, i) => i))
+    if (!g.index) g.setIndex(new THREE.BufferAttribute(Uint32Array.from({ length: n }, (_, i) => i), 1))
     for (const nama of Object.keys(g.attributes)) if (nama !== 'position' && nama !== 'normal') g.deleteAttribute(nama)
     c.set(warna)
     const w = new Float32Array(n * 3)
-    for (let i = 0; i < n; i++) c.toArray(w, i * 3)
+    for (let i = 0; i < w.length; i += 3) {
+      w[i] = c.r
+      w[i + 1] = c.g
+      w[i + 2] = c.b
+    }
     return g.setAttribute('color', new THREE.BufferAttribute(w, 3))
   })
   const satu = mergeGeometries(siap)

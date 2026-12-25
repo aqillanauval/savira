@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { WARNA_RUPA } from '../akun/rupa.ts'
 
 const css = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8')
 const read = (block: string) =>
@@ -30,6 +31,8 @@ const text = [
   ['text-redup', 'surface'],
   ['di-aksen', 'aksen'],
   ['aksen', 'bg'],
+  ['merah', 'bg'],
+  ['merah', 'surface'],
   ['text', 'latar-sel'],
   ['text', 'latar-molekul'],
   ['text-redup', 'latar-sel'],
@@ -52,3 +55,11 @@ for (const [name, t] of Object.entries(themes)) {
     for (const bg of ['bg', 'surface', 'latar-sel', 'latar-molekul', 'latar-medan', 'latar-kota']) assert.ok(contrast(t.outline, t[bg]) >= 3, `outline di atas ${bg}`)
   })
 }
+
+test('tulisan di kartu tiap teman terbaca', () => {
+  for (const [r, w] of Object.entries(WARNA_RUPA)) {
+    assert.ok(contrast(light.ink, w.alas) >= 4.5, `${r}: tinta di atas alas`)
+    assert.ok(contrast('#ffffff', w.utama) >= 4.5, `${r}: putih di atas utama ${contrast('#ffffff', w.utama).toFixed(2)}`)
+    assert.ok(contrast(light.ink, w.muda) >= 4.5, `${r}: tinta di atas muda`)
+  }
+})

@@ -775,6 +775,21 @@ button.unsur:active {
 .dunia-main svg {
   margin-right: 4px;
 }
+.dunia-akun {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+:is(.dunia-akun, .g-punya) .tautan {
+  display: inline-flex;
+  align-items: center;
+}
+.dunia-kartu.kunci img {
+  filter: grayscale(0.85);
+}
 
 /* Vira dan kemajuan */
 .dua {
@@ -1104,10 +1119,24 @@ button.unsur:active {
 @media (max-width: 900px) {
   .pintu-baris,
   .dua,
-  .dunia,
   .tanya-jawab,
   .tiga {
     grid-template-columns: 1fr;
+  }
+  /* Dua belas kartu ditumpuk terlalu panjang untuk digulir, jadi digeser ke samping. Kartu berikutnya selalu mengintip. */
+  .dunia {
+    display: flex;
+    gap: 16px;
+    margin-inline: calc(-1 * clamp(16px, 4vw, 40px));
+    padding: 4px clamp(16px, 4vw, 40px) 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: clamp(16px, 4vw, 40px);
+    scroll-snap-type: x proximity;
+  }
+  .dunia-kartu {
+    flex: 0 0 min(82%, 400px);
+    scroll-snap-align: start;
   }
   .dunia-kartu:not(:first-child) {
     grid-template: minmax(0, 1fr) auto / none;
@@ -1203,5 +1232,87 @@ button.unsur:active {
   .m-soal .opsi-kartu em {
     flex: none;
     max-width: 84px;
+  }
+}
+
+/* Ajakan membuat Kartu Lab. Dindingnya selebar layar dan mengikuti warna teman yang dipilih. */
+.lembar .kk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 24px;
+  min-height: min(860px, 100svh);
+  margin-top: clamp(72px, 10vw, 128px);
+  margin-inline: calc(50% - 50vw);
+  padding: 0 max(clamp(16px, 4vw, 40px), (100vw - 1240px) / 2);
+  overflow: clip;
+  border-block: var(--border);
+  background: var(--alas);
+  color: var(--ink);
+}
+.kk-nama {
+  inset: 0;
+  display: grid;
+  align-content: space-evenly;
+  color: color-mix(in srgb, var(--alas) 91%, var(--ink));
+  font: 400 clamp(5rem, 15vw, 13rem) / 1 var(--font-judul);
+  text-transform: uppercase;
+  white-space: pre;
+}
+/* Hiasan, bukan tulisan untuk dibaca, jadi tidak ditaruh di halaman sebagai teks. */
+.kk-nama span::before {
+  content: attr(data-nama);
+}
+.kk-gantung {
+  align-self: stretch;
+  order: 2;
+  height: 100%;
+  min-height: 460px;
+  /* Ruang untuk ayunannya, supaya sudut kartu tidak terpotong tepi kanvas. */
+  margin-inline: -70px;
+}
+.kk-teks {
+  display: grid;
+  gap: 18px;
+  max-width: 560px;
+  padding-block: clamp(56px, 8vw, 96px);
+}
+.kk-teks > p {
+  max-width: 52ch;
+  font-size: var(--t-2);
+}
+.kk .a-rupa legend {
+  color: var(--ink);
+}
+.kk .a-rupa label {
+  border-color: var(--ink);
+}
+.kk-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+@media (max-width: 900px) {
+  .lembar .kk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .kk-gantung {
+    order: 0;
+    height: 420px;
+    min-height: 0;
+    margin-inline: 0;
+  }
+  /* Di HP nama modulnya hanya di belakang kartu, tidak di belakang tulisan. */
+  .lembar .kk .kk-nama {
+    bottom: auto;
+    height: 420px;
+  }
+  .kk-teks {
+    padding-block: 8px 56px;
+  }
+  .kk-teks > p {
+    font-size: var(--t-1);
   }
 }

@@ -8,10 +8,13 @@ import { Gestur } from './Gestur.tsx'
 import { Penutup } from './Penutup.tsx'
 import { Selam } from './Selam.tsx'
 import { TabelMateri } from './TabelMateri.tsx'
-import { Lapis, useGulirHalus, useTema } from './gerak.tsx'
+import { Lapis, useBertahap, useGulirHalus, useTema } from './gerak.tsx'
 import { Tiga } from './Tiga.tsx'
+import { muatSesi, useSesi } from '../akun/sesi.ts'
+import { TombolAkun } from '../akun/Tanda.tsx'
 import { DAFTAR } from '../modul/daftar.ts'
 import { baca, lanjutkan, nyala } from '../modul/kemajuan.ts'
+import { KartuAkun } from './KartuAkun.tsx'
 import { Kemajuanmu } from './Kemajuanmu.tsx'
 import { PintuLab } from './komponen.tsx'
 import { Permainan } from './Permainan.tsx'
@@ -43,18 +46,19 @@ function Tegak({ children }: { children: ReactNode }) {
   )
 }
 
-function Navigasi({ gelap, onGelap }: { gelap: boolean; onGelap: () => void }) {
+function Navigasi({ gelap, onGelap, lengkap }: { gelap: boolean; onGelap: () => void; /** Semua bagiannya sudah terpasang. */ lengkap: boolean }) {
   const { scrollYProgress } = useScroll()
   const [di, setDi] = useState('')
   // Tautan bagian yang sedang melintasi tengah layar ditandai.
   useEffect(() => {
+    if (!lengkap) return
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => setDi((lama) => (e.isIntersecting ? e.target.id : lama === e.target.id ? '' : lama))),
       { rootMargin: '-45% 0px -54%' },
     )
     BAGIAN.forEach(([id]) => io.observe(document.getElementById(id)!))
     return () => io.disconnect()
-  }, [])
+  }, [lengkap])
   return (
     <nav className="nav" aria-label="Utama">
       <a className="merek" href="#magnet">
@@ -74,6 +78,7 @@ function Navigasi({ gelap, onGelap }: { gelap: boolean; onGelap: () => void }) {
       <button type="button" className="tema menu" popoverTarget="menu" aria-label="Menu">
         <FontAwesomeIcon icon={faBars} aria-hidden />
       </button>
+      <TombolAkun />
       <motion.i className="nav-kemajuan" style={{ scaleX: scrollYProgress }} aria-hidden />
     </nav>
   )
@@ -85,6 +90,8 @@ const ISI_PINTU: Record<Subjek, [nama: string, rentang: string]> = {
   kimia: ['Kimia', 'dari atom sampai polimer'],
 }
 const JARAK = [10, -60, -130]
+/** Banyaknya bagian yang dipasang bertahap di bawah pembuka. */
+const BANYAK = 8
 const bacaModul = () => DAFTAR.map((m) => ({ ...m, k: baca(m.id) }))
 
 /** Soalnya dimuat saat siswa mendekat, karena membawa seluruh isi modul. */
@@ -108,7 +115,12 @@ export function Beranda() {
   const [mapel, setMapel] = useState<Subjek | null>(null)
   const [modul, setModul] = useState(bacaModul)
   const lanjut = lanjutkan(modul)
+  const sesi = useSesi()
+  const n = useBertahap(BANYAK)
   useGulirHalus()
+  // Kemajuan dari akunnya baru lengkap setelah server menjawab.
+  useEffect(() => void muatSesi(), [])
+  useEffect(() => setModul(bacaModul()), [sesi.keadaan, sesi.akun?.nama])
   // Tombol kembali bisa menampilkan halaman yang tersimpan, jadi lampunya dibaca ulang.
   useEffect(() => {
     const lagi = () => setModul(bacaModul())
@@ -121,68 +133,78 @@ export function Beranda() {
       <a className="tombol lompat" href="#lab">
         Lewati pembuka
       </a>
-      <Navigasi gelap={gelap} onGelap={balikTema} />
+      <Navigasi gelap={gelap} onGelap={balikTema} lengkap={n === BANYAK} />
       <Selam gelap={gelap} lanjut={lanjut} />
       <div className="permukaan">
         <main className="lembar">
-          <section id="lab" className="blok">
-            <Lapis jarak={150} putar={9} className="hias hias-lab">
-              <Tiga isi="molekul" />
-            </Lapis>
-            <h2>Tiga lab untuk seluruh IPA SMA</h2>
-            <p className="pengantar">Setiap konsep yang kamu kuasai menyalakan satu lampu, sampai seluruh kampus terang.</p>
-            <div className="pintu-baris">
-              {(Object.keys(ISI_PINTU) as Subjek[]).map((subjek, i) => {
-                const [nama, rentang] = ISI_PINTU[subjek]
-                const punya = modul.filter((m) => m.subjek === subjek)
-                // Satu pintu per lab. Pintunya membuka modul pertama yang lampunya belum lengkap.
-                const m = punya.find((m) => nyala(m.k) < m.bagian.length) ?? punya[0]
-                return (
-                  <Lapis key={subjek} jarak={JARAK[i]}>
-                    <PintuLab subjek={subjek} nama={nama} isi={`${jumlah(subjek)} topik, ${rentang}`} modul={m.judul.toLowerCase()} nyala={nyala(m.k)} dari={m.bagian.length} mulai={`/${m.id}.html`} onLihat={() => setMapel(subjek)} />
-                  </Lapis>
-                )
-              })}
-            </div>
-          </section>
-
-          <Gestur />
-
-          <Permainan modul={modul} />
-
-          <section id="materi" className="blok">
-            <Lapis jarak={50} putar={-12} className="hias hias-materi">
-              <Tiga isi="magnet" />
-            </Lapis>
-            <h2>Tabel periodik materi</h2>
-            <p className="pengantar">{PETA.length} topik IPA SMA. Pilih satu untuk melihat cara mempelajarinya.</p>
-            <TabelMateri subjek={mapel} onSubjek={setMapel} />
-          </section>
-
-          <section id="kuis" className="blok">
-            <h2>Kuis yang menjelaskan alasannya</h2>
-            <p className="pengantar">Tidak ada batas waktu. Jawaban yang keliru pun mendapat penjelasan, lalu kamu boleh mencoba lagi.</p>
-            <Tegak>
-              <KuisDekat />
-            </Tegak>
-          </section>
-
-          <section id="vira" className="blok">
-            <h2>Bingung? Tanya Vira</h2>
-            <p className="pengantar">Dari istilah sampai rumus. Vira menuntunmu selangkah demi selangkah.</p>
-            <div className="dua">
-              <Lapis jarak={-24}>
-                <PanelVira />
+          {n > 0 && (
+            <section id="lab" className="blok">
+              <Lapis jarak={150} putar={9} className="hias hias-lab">
+                <Tiga isi="molekul" />
               </Lapis>
-              <Lapis jarak={46}>
-                <Kemajuanmu modul={modul} lanjut={lanjut} />
-              </Lapis>
-            </div>
-          </section>
+              <h2>Tiga lab untuk seluruh IPA SMA</h2>
+              <p className="pengantar">Setiap konsep yang kamu kuasai menyalakan satu lampu, sampai seluruh kampus terang.</p>
+              <div className="pintu-baris">
+                {(Object.keys(ISI_PINTU) as Subjek[]).map((subjek, i) => {
+                  const [nama, rentang] = ISI_PINTU[subjek]
+                  const punya = modul.filter((m) => m.subjek === subjek)
+                  // Satu pintu per lab. Pintunya membuka modul pertama yang lampunya belum lengkap.
+                  const m = punya.find((m) => nyala(m.k) < m.bagian.length) ?? punya[0]
+                  return (
+                    <Lapis key={subjek} jarak={JARAK[i]}>
+                      <PintuLab subjek={subjek} nama={nama} isi={`${jumlah(subjek)} topik, ${rentang}`} modul={m.judul.toLowerCase()} nyala={nyala(m.k)} dari={m.bagian.length} mulai={`/${m.id}.html`} onLihat={() => setMapel(subjek)} />
+                    </Lapis>
+                  )
+                })}
+              </div>
+            </section>
+          )}
 
-          <TanyaJawab />
+          {n > 1 && <Gestur />}
+
+          {n > 2 && <Permainan modul={modul} sesi={sesi} />}
+
+          {n > 3 && <KartuAkun sesi={sesi} />}
+
+          {n > 4 && (
+            <section id="materi" className="blok">
+              <Lapis jarak={50} putar={-12} className="hias hias-materi">
+                <Tiga isi="magnet" />
+              </Lapis>
+              <h2>Tabel periodik materi</h2>
+              <p className="pengantar">{PETA.length} topik IPA SMA. Pilih satu untuk melihat cara mempelajarinya.</p>
+              <TabelMateri subjek={mapel} onSubjek={setMapel} />
+            </section>
+          )}
+
+          {n > 5 && (
+            <section id="kuis" className="blok">
+              <h2>Kuis yang menjelaskan alasannya</h2>
+              <p className="pengantar">Tidak ada batas waktu. Jawaban yang keliru pun mendapat penjelasan, lalu kamu boleh mencoba lagi.</p>
+              <Tegak>
+                <KuisDekat />
+              </Tegak>
+            </section>
+          )}
+
+          {n > 6 && (
+            <section id="vira" className="blok">
+              <h2>Bingung? Tanya Vira</h2>
+              <p className="pengantar">Dari istilah sampai rumus. Vira menuntunmu selangkah demi selangkah.</p>
+              <div className="dua">
+                <Lapis jarak={-24}>
+                  <PanelVira />
+                </Lapis>
+                <Lapis jarak={46}>
+                  <Kemajuanmu modul={modul} lanjut={lanjut} akun={sesi.akun} />
+                </Lapis>
+              </div>
+            </section>
+          )}
+
+          {n > 7 && <TanyaJawab />}
         </main>
-        <Penutup />
+        {n > 7 && <Penutup />}
       </div>
     </MotionConfig>
   )

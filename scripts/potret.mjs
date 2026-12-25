@@ -1,6 +1,7 @@
 // Memotret model 3D menjadi gambar di public/brand: gambar cadangan, logo navigasi, dan ikon.
 // Jalankan setelah mengubah model: npm run dev, lalu di terminal lain: npm run potret
 // Hanya gambar pratinjau tautan (pembuka halaman depan): npm run potret -- pratinjau
+// Hanya wajah teman-teman Vira untuk akun: npm run potret -- teman
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -13,7 +14,7 @@ const chrome = spawn(CHROME, ['--headless=new', '--enable-gpu', '--remote-debugg
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms))
 
 /** Dijalankan di dalam halaman. */
-async function potret() {
+async function potret(pilihan) {
   const { pasang } = await import('/src/scenes/studio.ts')
   const jepret = async (nama, w, h, pose) => {
     const c = document.createElement('canvas')
@@ -30,6 +31,16 @@ async function potret() {
   }
   const hasil = {}
   const simpan = (nama, c) => (hasil[nama] = c.toDataURL(nama.endsWith('png') ? 'image/png' : 'image/webp', 0.9).split(',')[1])
+  if (pilihan === 'teman') {
+    const { buatTeman } = await import('/src/scenes/teman.ts')
+    const { RUPA } = await import('/src/akun/aturan.ts')
+    for (const r of RUPA) {
+      const t = buatTeman(r, 'laptop')
+      t.diam()
+      simpan(`rupa-${r}.webp`, await jepret({ grup: t.grup, kotak: [3.35, 3.35, 0.3], awal: [0, -0.12], detak() {} }, 160, 160))
+    }
+    return hasil
+  }
   for (const pose of ['tunjuk', 'pikir', 'sorak', 'laptop']) simpan(`vira-${pose}.webp`, await jepret('vira', 430, 470, pose))
   simpan('kromosom.webp', await jepret('kromosom', 396, 312))
   simpan('magnet.webp', await jepret('magnet', 440, 430))
@@ -84,17 +95,19 @@ try {
     await kirim('Emulation.setDeviceMetricsOverride', { width: 1300, height: 1400, deviceScaleFactor: 1.5, mobile: false })
     await kirim('Page.navigate', { url: `${ASAL}/gaya.html` })
     await tidur(2500)
-    const r = await kirim('Runtime.evaluate', { expression: `(${potret})()`, awaitPromise: true, returnByValue: true })
+    const r = await kirim('Runtime.evaluate', { expression: `(${potret})('${process.argv[2] ?? ''}')`, awaitPromise: true, returnByValue: true })
     if (!r.result?.value) throw new Error(JSON.stringify(r.exceptionDetails ?? r))
     for (const [nama, isi] of Object.entries(r.result.value)) tulis(nama, isi)
   }
-  await kirim('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false })
-  await kirim('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] })
-  await kirim('Page.navigate', { url: ASAL })
-  await tidur(5000)
-  await kirim('Runtime.evaluate', { expression: `document.head.append(Object.assign(document.createElement('style'), { textContent: '.nav, .hero-aksi, .pemilih, .penggaris, .kata-vira, .hero-petunjuk, .sel-label { display: none !important } ::-webkit-scrollbar { display: none }' }))` })
-  await tidur(500)
-  tulis('pratinjau.jpg', (await kirim('Page.captureScreenshot', { format: 'jpeg', quality: 86 })).data)
+  if (process.argv[2] !== 'teman') {
+    await kirim('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false })
+    await kirim('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] })
+    await kirim('Page.navigate', { url: ASAL })
+    await tidur(5000)
+    await kirim('Runtime.evaluate', { expression: `document.head.append(Object.assign(document.createElement('style'), { textContent: '.nav, .hero-aksi, .pemilih, .penggaris, .kata-vira, .hero-petunjuk, .sel-label { display: none !important } ::-webkit-scrollbar { display: none }' }))` })
+    await tidur(500)
+    tulis('pratinjau.jpg', (await kirim('Page.captureScreenshot', { format: 'jpeg', quality: 86 })).data)
+  }
 } finally {
   chrome.kill()
   await tidur(500)

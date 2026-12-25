@@ -2,7 +2,9 @@
 
 Situs belajar Biologi, Fisika, dan Kimia SMA, kelas X sampai XII, dengan model 3D yang bisa digerakkan lewat mouse, layar sentuh, atau keyboard. Permainan Jelajah Sel, Nyalakan Kota, Rakit Molekul, Misi Oralit, Pabrik Insulin, Jejak Energi, Kereta Es Krim, Penjinak Petir, Kapal Tujuh Gelombang, Kota Cahaya Lambat, Robot Penjaga Penyu, dan Peracik Aroma juga bisa dikendalikan dengan gerakan tangan di depan kamera. Siswa yang bingung bisa bertanya ke Vira, tutor AI yang menjawab dengan bahan dari modul yang sedang dibuka.
 
-**Status:** Fase 2. Dua belas modul sudah bisa dipelajari: pembelahan sel, induksi magnet, bentuk molekul, transpor membran, sintesis protein, metabolisme, termodinamika, medan listrik, gelombang elektromagnetik, relativitas, elektrokimia, dan kimia organik. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah dibuat, tetapi belum pernah dijalankan dengan Gemini sungguhan.
+Tanpa akun, siswa bisa mencoba satu modul beserta permainannya selama tiga jam, sekali saja. Dengan akun, semua modul terbuka, kemajuannya ikut ke perangkat lain, dan poinnya masuk papan peringkat. Akunnya cukup nama pengguna dan kata sandi, tanpa email.
+
+**Status:** Fase 2. Dua belas modul sudah bisa dipelajari: pembelahan sel, induksi magnet, bentuk molekul, transpor membran, sintesis protein, metabolisme, termodinamika, medan listrik, gelombang elektromagnetik, relativitas, elektrokimia, dan kimia organik. Belum ada materi yang diperiksa guru, dan belum ada siswa yang mencobanya. AI Vira sudah dibuat, tetapi belum pernah dijalankan dengan Gemini sungguhan. Akun dan papan peringkat sudah dibuat, tetapi belum pernah dijalankan di Vercel.
 
 ## Menjalankan
 
@@ -16,6 +18,8 @@ npm run dev
 | Alamat | Isi |
 | --- | --- |
 | `http://localhost:5173/` | Halaman depan |
+| `http://localhost:5173/daftar.html` dan `/masuk.html` | Membuat akun, masuk, dan memulihkan akun |
+| `http://localhost:5173/dasbor.html` | Ringkasan, papan peringkat (`#peringkat`), dan profil (`#profil`) |
 | `http://localhost:5173/pembelahan-sel.html` | Modul pembelahan sel |
 | `http://localhost:5173/jelajah-sel.html` | Permainan Jelajah Sel, bagian dari modul pembelahan sel |
 | `http://localhost:5173/induksi-magnet.html` | Modul induksi magnet |
@@ -44,7 +48,27 @@ npm run dev
 | `http://localhost:5173/gaya.html` | Warna, huruf, loader, dan lencana (hanya untuk pengembangan, tidak ikut dibangun) |
 | `http://localhost:5173/spike-gestur.html` | Percobaan cubit dan geser (hanya untuk pengembangan) |
 
+Akun di komputermu tersimpan di folder `.data`, yang tidak ikut masuk repositori. Hapus foldernya untuk mulai dari kosong.
+
 Setelah mengubah model 3D, perbarui gambar diamnya selagi `npm run dev` berjalan: `npm run potret`.
+
+## Memasang di Vercel
+
+1. Di Vercel, pilih Add New, Project, lalu impor repositori ini. Setelan bawaannya sudah benar, jadi langsung Deploy. Halamannya sudah tampil, tetapi akun belum bisa dibuat.
+2. Buka tab Storage di proyek itu, pasang **Neon** (Postgres), pilih wilayah **Singapore**, lalu sambungkan ke proyeknya. `DATABASE_URL` terisi sendiri. Tabelnya dibuat otomatis saat akun pertama didaftarkan.
+3. Di Settings, Environment Variables, isi `GEMINI_API_KEY`. Tanpa kunci, Vira mengutip materi SAVIRA.
+4. Buka Deployments, lalu pilih Redeploy pada yang terbaru. Variabel baru hanya terbaca setelah langkah ini.
+5. Coba buat satu akun, jawab satu soal, lalu buka papan peringkat.
+
+Postgres lain juga bisa, asalkan `DATABASE_URL` diisi. Wilayah fungsinya `sin1` di [vercel.json](vercel.json); letakkan basis datanya di wilayah yang sama supaya cepat.
+
+| Bagian | Berkas |
+| --- | --- |
+| Daftar, masuk, pulihkan, profil, dan coba tanpa akun | [server/akun.ts](server/akun.ts) |
+| Kemajuan, penilaian poin, dan papan peringkat | [server/belajar.ts](server/belajar.ts) |
+| Tabel basis data | [server/db.ts](server/db.ts) |
+| Batas percobaan masuk dan pendaftaran | [server/batas.ts](server/batas.ts) |
+| Aturan nama, kata sandi, poin, dan pangkat | [src/akun/aturan.ts](src/akun/aturan.ts) |
 
 ## Menyalakan AI Vira
 
@@ -76,7 +100,7 @@ npm run build
 
 1. Tulis isinya mengikuti [jenis.ts](src/modul/jenis.ts). Contoh lengkapnya [pembelahan-sel/isi.ts](src/modul/pembelahan-sel/isi.ts).
 2. Buat model 3D, kendali, dan alat kecilnya, lalu gabungkan di `utama.tsx` sebagai `Lab`.
-3. Tambah berkas HTML-nya di [vite.config.ts](vite.config.ts), dan daftarkan di [semua.ts](src/modul/semua.ts) serta ringkasannya di [daftar.ts](src/modul/daftar.ts). Halaman depan, tabel materi, kemajuan, dan Vira membaca dari sana.
+3. Tambah berkas HTML-nya di folder utama, dan daftarkan di [semua.ts](src/modul/semua.ts) serta ringkasannya di [daftar.ts](src/modul/daftar.ts). Halaman depan, tabel materi, kemajuan, dan Vira membaca dari sana.
 4. Jalankan `npm test`. Isi modul diperiksa otomatis, dan ringkasannya harus sama dengan aslinya.
 
 ### Menambah permainan
@@ -85,7 +109,7 @@ Permainan tidak wajib. Mesinnya satu untuk semua, di [src/modul/jelajah](src/mod
 
 1. Misi, langkah, dan pertanyaannya di `aturan.ts`. Contohnya [Nyalakan Kota](src/modul/induksi-magnet/jelajah/aturan.ts).
 2. Ruang 3D-nya di `ruang.ts`, lalu gabungkan di `utama.tsx` sebagai `Permainan`.
-3. Berkas HTML-nya di [vite.config.ts](vite.config.ts), dan `jelajah` di data modulnya supaya pintu masuknya tampil di sampul modul.
+3. Berkas HTML-nya di folder utama, dan `jelajah` di data modulnya supaya pintu masuknya tampil di sampul modul.
 4. Uji `aturan.test.ts` yang memanggil [periksa.test.ts](src/modul/jelajah/periksa.test.ts). Isinya memeriksa bahwa semua ruang bisa diselesaikan dan semua gerakannya dilatih dulu.
 
 ## Dokumen

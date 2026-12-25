@@ -3,6 +3,8 @@
 import { bacaSse } from '../src/vira/sse.ts'
 
 const ALAMAT = 'https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse'
+/** Dipakai kalau GEMINI_MODEL tidak diisi, jadi kunci saja sudah cukup. */
+export const MODEL_BAWAAN = 'gemini-3.8-flash'
 const TERBLOKIR = ['safety', 'jailbreak', 'prohibited_content', 'blocklist']
 
 export class AiGagal extends Error {

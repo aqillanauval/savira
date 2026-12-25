@@ -19,9 +19,11 @@ type SoalProps = {
   lanjut: string
   /** Dipanggil sekali, untuk kesempatan pertama. */
   onJawab: (benar: boolean, petunjuk: boolean) => void
+  /** Dipanggil setiap jawaban dikunci, untuk dinilai server. Kuis contoh di halaman depan tidak dinilai. */
+  onKunci?: (pilih: number, petunjuk: boolean) => void
   onLanjut: () => void
 }
-export function SoalKartu({ s, judul, ke, dari, sekali = false, lanjut, onJawab, onLanjut }: SoalProps) {
+export function SoalKartu({ s, judul, ke, dari, sekali = false, lanjut, onJawab, onKunci, onLanjut }: SoalProps) {
   const id = useId()
   const [pilih, setPilih] = useState<number | null>(null)
   const [keliru, setKeliru] = useState<number[]>([])
@@ -32,6 +34,7 @@ export function SoalKartu({ s, judul, ke, dari, sekali = false, lanjut, onJawab,
 
   const kunci = () => {
     const tepat = pilih === s.benar
+    onKunci?.(pilih!, petunjuk)
     if (!keliru.length) onJawab(tepat, petunjuk)
     if (!tepat) setKeliru([...keliru, pilih!])
     if (tepat || sekali) setSelesai(true)

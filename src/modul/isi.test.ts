@@ -4,6 +4,7 @@ import { PETA } from '../materi/peta.ts'
 import type { Soal } from './jenis.ts'
 import { DAFTAR } from './daftar.ts'
 import { SEMUA } from './semua.ts'
+import { POIN } from '../akun/aturan.ts'
 
 /** Semua teks di dalam data, beserta jalurnya. */
 function* teks(x: unknown, jalur = ''): Generator<[string, string]> {
@@ -14,12 +15,13 @@ function* teks(x: unknown, jalur = ''): Generator<[string, string]> {
 test('ringkasan di halaman depan sama dengan modul aslinya', () => {
   assert.deepEqual(
     DAFTAR,
-    SEMUA.map(({ id, simbol, judul, subjek, bagian, jelajah: j }) => ({
+    SEMUA.map(({ id, simbol, judul, subjek, bagian, uji, jelajah: j }) => ({
       id,
       simbol,
       judul,
       subjek,
       bagian: bagian.map((b) => ({ id: b.id, judul: b.judul })),
+      poin: bagian.flatMap((b) => b.soal).length * POIN.soal + uji.length * POIN.uji + j!.ruang * POIN.ruang,
       permainan: { judul: j!.judul, alamat: j!.alamat, gambar: j!.gambar, ruang: j!.ruang },
     })),
   )
